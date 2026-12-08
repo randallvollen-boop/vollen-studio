@@ -1,0 +1,795 @@
+{
+  "schema_version": 1,
+  "id": "xai_grok",
+  "display_name": "Grok Imagine (xAI)",
+  "base_url": "https://api.x.ai/v1",
+  "key_account": "XAI_API_KEY",
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer ",
+  "key_check_path": "/api-key",
+  "static_headers": {},
+  "enabled": true,
+  "allow_private_network": false,
+  "timeout_s": 1800,
+  "poll_interval_s": 5,
+  "cost_unknown": false,
+  "max_request_body_bytes": 35000000,
+  "max_parallel": 2,
+  "operations": [
+    {
+      "operation": "t2v",
+      "media_type": "video",
+      "submission_mode": "async",
+      "models": [
+        {
+          "id": "grok-imagine-video-1.5-lite",
+          "engine_id": "lite",
+          "label": "Lite",
+          "durations_s": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "resolutions": [
+            "480p",
+            "720p"
+          ],
+          "aspect_ratios": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "5:2"
+          ],
+          "sound_choice": true
+        },
+        {
+          "id": "grok-imagine-video-1.5",
+          "engine_id": "standard",
+          "label": "Standard",
+          "durations_s": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "resolutions": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "aspect_ratios": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "5:2"
+          ],
+          "sound_choice": true
+        }
+      ],
+      "inputs": [],
+      "submit_method": "POST",
+      "submit_path": "/videos/generations",
+      "request_template": {
+        "model": "{model}",
+        "prompt": "{prompt}",
+        "duration": "{duration}",
+        "resolution": "{resolution}",
+        "aspect_ratio": "{aspect_ratio}",
+        "generate_audio": "{sound}"
+      },
+      "request_id_selector": "request_id",
+      "poll": {
+        "method": "GET",
+        "path": "/videos",
+        "append_request_id": true,
+        "body_template": null,
+        "status_selector": "status",
+        "status_map": {
+          "pending": "running",
+          "done": "completed"
+        },
+        "default_failure_code": "video_failed",
+        "retry_after_s": 5,
+        "max_elapsed_s": 600,
+        "cancel_method": null,
+        "cancel_path": null
+      },
+      "result_selectors": {
+        "model": "model",
+        "duration": "video.duration",
+        "respect_moderation": "video.respect_moderation"
+      },
+      "download_url_selector": "video.url",
+      "usage_cost_selector": "usage.cost_in_usd_ticks",
+      "download_policy": {
+        "allowed_hosts": [
+          "vidgen.x.ai"
+        ],
+        "max_bytes": 209715200,
+        "media_types": [
+          "video/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {},
+        "ticks_per_second_by_model_resolution": {
+          "grok-imagine-video-1.5-lite": {
+            "480p": 200000000,
+            "720p": 400000000
+          },
+          "grok-imagine-video-1.5": {
+            "480p": 800000000,
+            "720p": 1400000000,
+            "1080p": 2500000000
+          }
+        },
+        "min_billable_ticks": 300000000
+      }
+    },
+    {
+      "operation": "i2v",
+      "media_type": "video",
+      "submission_mode": "async",
+      "models": [
+        {
+          "id": "grok-imagine-video-1.5-lite",
+          "engine_id": "lite",
+          "label": "Lite",
+          "durations_s": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "resolutions": [
+            "480p",
+            "720p"
+          ],
+          "aspect_ratios": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "5:2"
+          ],
+          "sound_choice": true
+        },
+        {
+          "id": "grok-imagine-video-1.5",
+          "engine_id": "standard",
+          "label": "Standard",
+          "durations_s": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "resolutions": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "aspect_ratios": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "5:2"
+          ],
+          "sound_choice": true
+        }
+      ],
+      "inputs": [
+        {
+          "role": "start_frame",
+          "required": true,
+          "max_count": 1,
+          "normalize_image": "png"
+        }
+      ],
+      "submit_method": "POST",
+      "submit_path": "/videos/generations",
+      "request_template": {
+        "model": "{model}",
+        "prompt": "{prompt}",
+        "duration": "{duration}",
+        "resolution": "{resolution}",
+        "image": {
+          "url": "{input.start_frame.data_url}"
+        },
+        "aspect_ratio": "{aspect_ratio}",
+        "generate_audio": "{sound}"
+      },
+      "request_id_selector": "request_id",
+      "poll": {
+        "method": "GET",
+        "path": "/videos",
+        "append_request_id": true,
+        "body_template": null,
+        "status_selector": "status",
+        "status_map": {
+          "pending": "running",
+          "done": "completed"
+        },
+        "default_failure_code": "video_failed",
+        "retry_after_s": 5,
+        "max_elapsed_s": 600,
+        "cancel_method": null,
+        "cancel_path": null
+      },
+      "result_selectors": {
+        "model": "model",
+        "duration": "video.duration",
+        "respect_moderation": "video.respect_moderation"
+      },
+      "download_url_selector": "video.url",
+      "usage_cost_selector": "usage.cost_in_usd_ticks",
+      "download_policy": {
+        "allowed_hosts": [
+          "vidgen.x.ai"
+        ],
+        "max_bytes": 209715200,
+        "media_types": [
+          "video/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {},
+        "ticks_per_second_by_model_resolution": {
+          "grok-imagine-video-1.5-lite": {
+            "480p": 200000000,
+            "720p": 400000000
+          },
+          "grok-imagine-video-1.5": {
+            "480p": 800000000,
+            "720p": 1400000000,
+            "1080p": 2500000000
+          }
+        },
+        "min_billable_ticks": 300000000
+      }
+    },
+    {
+      "operation": "first_last",
+      "media_type": "video",
+      "submission_mode": "async",
+      "models": [
+        {
+          "id": "grok-imagine-video-1.5",
+          "engine_id": "standard",
+          "label": "Standard",
+          "durations_s": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "resolutions": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "sound_choice": true
+        }
+      ],
+      "inputs": [
+        {
+          "role": "start_frame",
+          "required": true,
+          "max_count": 1,
+          "normalize_image": "png"
+        },
+        {
+          "role": "end_frame",
+          "required": true,
+          "max_count": 1,
+          "normalize_image": "png"
+        }
+      ],
+      "submit_method": "POST",
+      "submit_path": "/videos/generations",
+      "request_template": {
+        "model": "{model}",
+        "prompt": "{prompt}",
+        "duration": "{duration}",
+        "resolution": "{resolution}",
+        "image": {
+          "url": "{input.start_frame.data_url}"
+        },
+        "last_frame": {
+          "url": "{input.end_frame.data_url}"
+        },
+        "generate_audio": "{sound}"
+      },
+      "request_id_selector": "request_id",
+      "poll": {
+        "method": "GET",
+        "path": "/videos",
+        "append_request_id": true,
+        "body_template": null,
+        "status_selector": "status",
+        "status_map": {
+          "pending": "running",
+          "done": "completed"
+        },
+        "default_failure_code": "video_failed",
+        "retry_after_s": 5,
+        "max_elapsed_s": 600,
+        "cancel_method": null,
+        "cancel_path": null
+      },
+      "result_selectors": {
+        "model": "model",
+        "duration": "video.duration",
+        "respect_moderation": "video.respect_moderation"
+      },
+      "download_url_selector": "video.url",
+      "usage_cost_selector": "usage.cost_in_usd_ticks",
+      "download_policy": {
+        "allowed_hosts": [
+          "vidgen.x.ai"
+        ],
+        "max_bytes": 209715200,
+        "media_types": [
+          "video/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {},
+        "ticks_per_second_by_model_resolution": {
+          "grok-imagine-video-1.5": {
+            "480p": 800000000,
+            "720p": 1400000000,
+            "1080p": 2500000000
+          }
+        },
+        "min_billable_ticks": 0
+      }
+    },
+    {
+      "operation": "extend",
+      "media_type": "video",
+      "submission_mode": "async",
+      "models": [
+        {
+          "id": "grok-imagine-video",
+          "engine_id": "standard",
+          "label": "Standard",
+          "durations_s": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "resolutions": [
+            "480p",
+            "720p",
+            "1080p"
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "role": "source_video",
+          "required": true,
+          "max_count": 1,
+          "max_seconds": 15,
+          "normalize_image": "preserve"
+        }
+      ],
+      "submit_method": "POST",
+      "submit_path": "/videos/extensions",
+      "request_template": {
+        "model": "{model}",
+        "prompt": "{prompt}",
+        "duration": "{duration}",
+        "video": {
+          "url": "{input.source_video.data_url}"
+        }
+      },
+      "request_id_selector": "request_id",
+      "poll": {
+        "method": "GET",
+        "path": "/videos",
+        "append_request_id": true,
+        "body_template": null,
+        "status_selector": "status",
+        "status_map": {
+          "pending": "running",
+          "done": "completed"
+        },
+        "default_failure_code": "video_failed",
+        "retry_after_s": 5,
+        "max_elapsed_s": 600,
+        "cancel_method": null,
+        "cancel_path": null
+      },
+      "result_selectors": {
+        "model": "model",
+        "duration": "video.duration",
+        "respect_moderation": "video.respect_moderation"
+      },
+      "download_url_selector": "video.url",
+      "usage_cost_selector": "usage.cost_in_usd_ticks",
+      "download_policy": {
+        "allowed_hosts": [
+          "vidgen.x.ai"
+        ],
+        "max_bytes": 209715200,
+        "media_types": [
+          "video/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {},
+        "ticks_per_second_by_model_resolution": {
+          "grok-imagine-video": {
+            "480p": 1000000000,
+            "720p": 1000000000,
+            "1080p": 1000000000
+          }
+        },
+        "min_billable_ticks": 0
+      }
+    },
+    {
+      "operation": "restyle",
+      "media_type": "video",
+      "submission_mode": "async",
+      "models": [
+        {
+          "id": "grok-imagine-video",
+          "engine_id": "standard",
+          "label": "Standard",
+          "flavor": "Grok edit",
+          "durations_s": [],
+          "resolutions": [
+            "480p",
+            "720p"
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "role": "source_video",
+          "required": true,
+          "max_count": 1,
+          "max_seconds": 8.7,
+          "normalize_image": "preserve"
+        }
+      ],
+      "submit_method": "POST",
+      "submit_path": "/videos/edits",
+      "request_template": {
+        "model": "{model}",
+        "prompt": "{prompt}",
+        "video": {
+          "url": "{input.source_video.data_url}"
+        }
+      },
+      "request_id_selector": "request_id",
+      "poll": {
+        "method": "GET",
+        "path": "/videos",
+        "append_request_id": true,
+        "body_template": null,
+        "status_selector": "status",
+        "status_map": {
+          "pending": "running",
+          "done": "completed"
+        },
+        "default_failure_code": "video_failed",
+        "retry_after_s": 5,
+        "max_elapsed_s": 600,
+        "cancel_method": null,
+        "cancel_path": null
+      },
+      "result_selectors": {
+        "model": "model",
+        "duration": "video.duration",
+        "respect_moderation": "video.respect_moderation"
+      },
+      "download_url_selector": "video.url",
+      "usage_cost_selector": "usage.cost_in_usd_ticks",
+      "download_policy": {
+        "allowed_hosts": [
+          "vidgen.x.ai"
+        ],
+        "max_bytes": 209715200,
+        "media_types": [
+          "video/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {},
+        "ticks_per_second_by_model_resolution": {
+          "grok-imagine-video": {
+            "480p": 1000000000,
+            "720p": 1000000000,
+            "1080p": 1000000000
+          }
+        },
+        "min_billable_ticks": 0
+      }
+    },
+    {
+      "operation": "refs",
+      "media_type": "video",
+      "submission_mode": "async",
+      "models": [
+        {
+          "id": "grok-imagine-video-1.5",
+          "engine_id": "standard",
+          "label": "Standard",
+          "durations_s": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "resolutions": [
+            "480p",
+            "720p"
+          ],
+          "aspect_ratios": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "5:2"
+          ],
+          "max_reference_images": 14,
+          "voices": [
+            "carina",
+            "zagan",
+            "helix",
+            "orion",
+            "luna",
+            "iris",
+            "altair",
+            "zenith",
+            "perseus",
+            "helios",
+            "lux",
+            "kepler",
+            "rigel",
+            "cosmo",
+            "celeste",
+            "ursa",
+            "sirius",
+            "lumen",
+            "castor",
+            "naksh",
+            "atlas",
+            "ara",
+            "eve",
+            "leo",
+            "rex",
+            "sal"
+          ],
+          "max_voices": 3,
+          "prompt_reference_style": "zero_tags",
+          "sound_choice": true,
+          "request_template": {
+            "model": "{model}",
+            "prompt": "{prompt}",
+            "duration": "{duration}",
+            "resolution": "{resolution}",
+            "reference_images": "{input.reference_images.data_urls}",
+            "aspect_ratio": "{aspect_ratio}",
+            "reference_audios": "{voices}",
+            "generate_audio": "{sound}"
+          }
+        },
+        {
+          "id": "grok-imagine-video",
+          "engine_id": "classic",
+          "label": "Classic",
+          "durations_s": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "resolutions": [
+            "480p",
+            "720p"
+          ],
+          "aspect_ratios": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "21:9",
+            "5:2"
+          ],
+          "max_reference_images": 7,
+          "prompt_reference_style": "zero_tags",
+          "request_template": {
+            "model": "{model}",
+            "prompt": "{prompt}",
+            "duration": "{duration}",
+            "resolution": "{resolution}",
+            "reference_images": "{input.reference_images.data_urls}",
+            "aspect_ratio": "{aspect_ratio}"
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "role": "reference_images",
+          "required": true,
+          "max_count": 14,
+          "normalize_image": "png",
+          "as_object_list_key": "url"
+        }
+      ],
+      "submit_method": "POST",
+      "submit_path": "/videos/generations",
+      "request_template": {
+        "model": "{model}",
+        "prompt": "{prompt}",
+        "duration": "{duration}",
+        "resolution": "{resolution}",
+        "reference_images": "{input.reference_images.data_urls}"
+      },
+      "request_id_selector": "request_id",
+      "poll": {
+        "method": "GET",
+        "path": "/videos",
+        "append_request_id": true,
+        "body_template": null,
+        "status_selector": "status",
+        "status_map": {
+          "pending": "running",
+          "done": "completed"
+        },
+        "default_failure_code": "video_failed",
+        "retry_after_s": 5,
+        "max_elapsed_s": 600,
+        "cancel_method": null,
+        "cancel_path": null
+      },
+      "result_selectors": {
+        "model": "model",
+        "duration": "video.duration",
+        "respect_moderation": "video.respect_moderation"
+      },
+      "download_url_selector": "video.url",
+      "usage_cost_selector": "usage.cost_in_usd_ticks",
+      "download_policy": {
+        "allowed_hosts": [
+          "vidgen.x.ai"
+        ],
+        "max_bytes": 209715200,
+        "media_types": [
+          "video/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {},
+        "ticks_per_second_by_model_resolution": {
+          "grok-imagine-video-1.5": {
+            "480p": 800000000,
+            "720p": 1400000000,
+            "1080p": 2500000000
+          },
+          "grok-imagine-video": {
+            "480p": 1000000000,
+            "720p": 1000000000
+          }
+        },
+        "min_billable_ticks": 300000000
+      }
+    }
+  ]
+}

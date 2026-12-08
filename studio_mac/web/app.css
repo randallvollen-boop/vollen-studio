@@ -1,0 +1,3809 @@
+/* Studio Mac — phone-first shell, cards, sheets and overlays.
+   Tokens (colours, spacing, radii, motion) come from tokens.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--studio-surface-0);
+  color: var(--studio-text-1);
+  font-family: var(--studio-font-sans);
+  font-size: var(--studio-font-md);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+img, video, canvas, svg { max-width: 100%; }
+
+/* The hidden attribute always wins: a control that is hidden is gone. */
+[hidden] { display: none !important; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: var(--studio-focus-width) solid var(--studio-focus-ring);
+  outline-offset: var(--studio-focus-offset);
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  z-index: var(--studio-z-toast);
+  padding: var(--studio-space-3) var(--studio-space-4);
+  background: var(--studio-accent-fill);
+  color: var(--studio-on-accent);
+  border-radius: var(--studio-radius-sm);
+}
+.skip-link:focus {
+  position: fixed;
+  left: var(--studio-space-3);
+  top: var(--studio-space-3);
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+}
+
+/* ── shell ─────────────────────────────────────────────────────────────── */
+
+#app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  padding-bottom: calc(var(--studio-bottom-nav-height) + var(--studio-safe-bottom) + var(--studio-space-6));
+}
+
+#route-view {
+  min-width: 0;
+  padding: var(--studio-space-5) var(--studio-page-gutter) var(--studio-space-8);
+  outline: none;
+}
+
+#desktop-rail { display: none; }
+
+#phone-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--studio-z-nav);
+  display: flex;
+  background: var(--studio-surface-1);
+  border-top: var(--studio-border-width) solid var(--studio-border);
+  padding: var(--studio-space-1) var(--studio-space-2) calc(var(--studio-space-1) + var(--studio-safe-bottom));
+}
+
+.dock-list {
+  display: flex;
+  width: 100%;
+  gap: var(--studio-space-1);
+}
+
+.dock-item {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--studio-touch-target);
+  display: inline-flex;
+  /* Five items share a phone's width: a word never breaks in two. */
+  white-space: nowrap;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  gap: var(--studio-space-1);
+  padding: var(--studio-space-2) var(--studio-space-1);
+  background: none;
+  border: 0;
+  border-radius: var(--studio-radius-sm);
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+  cursor: pointer;
+}
+.dock-item[aria-current="page"] {
+  color: var(--studio-accent-text);
+  background: var(--studio-accent-soft);
+}
+
+@media (min-width: 768px) {
+  #app-shell {
+    grid-template-columns: var(--studio-rail-width) minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+  #desktop-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--studio-space-2);
+    padding: var(--studio-space-5) var(--studio-space-3);
+    border-right: var(--studio-border-width) solid var(--studio-border);
+    background: var(--studio-surface-1);
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+  #phone-dock { display: none; }
+  #route-view { padding: var(--studio-space-7) var(--studio-space-8); }
+}
+
+.rail-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-2) var(--studio-space-3) var(--studio-space-4);
+  font-weight: var(--studio-weight-semibold);
+  color: var(--studio-text-1);
+}
+.rail-list { display: flex; flex-direction: column; gap: var(--studio-space-1); }
+.rail-item {
+  min-height: var(--studio-touch-target);
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-2) var(--studio-space-3);
+  background: none;
+  border: 0;
+  border-radius: var(--studio-radius-sm);
+  color: var(--studio-text-2);
+  text-align: left;
+  cursor: pointer;
+}
+.rail-item[aria-current="page"] {
+  color: var(--studio-accent-text);
+  background: var(--studio-accent-soft);
+  font-weight: var(--studio-weight-medium);
+}
+
+/* The badge of the Gallery: the failures that are not looked at yet. */
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--studio-status-danger-fill);
+  color: var(--studio-on-danger);
+  font-size: var(--studio-font-xs);
+  line-height: 1;
+}
+.nav-badge[hidden] { display: none; }
+.dock-item { position: relative; }
+.dock-item .nav-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1rem;
+  height: 1rem;
+}
+
+/* The Agent stays beside the changing route view, never inside it. */
+.agent-panel { display: none; min-width: 0; }
+.agent-toggle[aria-pressed="true"] { color: var(--studio-accent-text); background: var(--studio-accent-soft); }
+@media (min-width: 700px) {
+  #app-shell.agent-panel-open {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 390px);
+  }
+  .agent-panel.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--studio-space-3);
+    /* A fixed height that stays put while the page scrolls: the parts
+       inside share it, and the input row always has its room. */
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    padding: var(--studio-space-5) var(--studio-space-4);
+    overflow: hidden;
+    border-left: var(--studio-border-width) solid var(--studio-border);
+    background: var(--studio-surface-1);
+  }
+}
+.agent-panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--studio-space-2); }
+/* The conversation scrolls on its own and always keeps some room; the
+   cards scroll inside their own share; the input row never shrinks. */
+.agent-panel-head { flex: none; }
+.agent-lines { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--studio-space-2); min-height: 96px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+.agent-line { overflow-wrap: anywhere; padding: var(--studio-space-2) var(--studio-space-3); border-radius: var(--studio-radius-sm); color: var(--studio-text-1); background: var(--studio-surface-2); }
+.agent-line--operator { background: var(--studio-accent-soft); }
+.agent-line--narration, .agent-line--notice { color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+.agent-line--notice { background: var(--studio-status-warn-soft); }
+.agent-quick { margin-top: var(--studio-space-2); }
+.agent-choices, .agent-ready-host { display: flex; flex: 0 1 auto; flex-direction: column; gap: var(--studio-space-2); min-height: 0; max-height: 34dvh; overflow-y: auto; overscroll-behavior: contain; }
+.agent-choices:empty, .agent-ready-host:empty { display: none; }
+.agent-choice { padding: var(--studio-space-3); border: var(--studio-border-width) solid var(--studio-border); border-radius: var(--studio-radius-sm); }
+/* The empty panel: four ways to start. Each one fills the input with a
+   sentence; none of them sends. */
+.agent-starters { display: flex; flex: none; flex-wrap: wrap; gap: var(--studio-space-2); }
+.agent-starter {
+  min-height: var(--studio-btn-height-sm);
+  padding: var(--studio-space-1) var(--studio-space-3);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-surface-2);
+  color: var(--studio-text-1);
+  font: inherit;
+  font-size: var(--studio-font-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.agent-starter:hover { background: var(--studio-surface-3); }
+.agent-ready { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+.agent-composer { display: flex; flex: none; flex-direction: column; gap: var(--studio-space-2); }
+.agent-composer .textarea { width: 100%; max-width: 100%; resize: vertical; }
+@media (max-width: 699px) {
+  .agent-panel.is-open {
+    position: fixed;
+    z-index: calc(var(--studio-z-nav) + 1);
+    left: 0;
+    right: 0;
+    bottom: calc(var(--studio-bottom-nav-height) + var(--studio-safe-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: var(--studio-space-3);
+    height: min(78dvh, 680px);
+    padding: var(--studio-space-4) var(--studio-page-gutter);
+    overflow: hidden;
+    border-top: var(--studio-border-width) solid var(--studio-border);
+    border-radius: var(--studio-radius-md) var(--studio-radius-md) 0 0;
+    background: var(--studio-surface-1);
+    box-shadow: var(--studio-shadow-3);
+  }
+}
+@media (min-width: 768px) {
+  #app-shell.agent-panel-open {
+    grid-template-columns: var(--studio-rail-width) minmax(0, 1fr) minmax(300px, 390px);
+  }
+}
+
+/* ── screens ───────────────────────────────────────────────────────────── */
+
+.screen { display: flex; flex-direction: column; gap: var(--studio-space-4); max-width: var(--studio-form-max); }
+.screen--wide { max-width: var(--studio-content-max); }
+
+.screen-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--studio-space-3);
+  flex-wrap: nowrap;
+}
+.screen-header > div { min-width: 0; flex: 1 1 auto; }
+.screen-header > button, .screen-header > a { flex: none; }
+/* The buttons that sit at the right of a header. */
+.screen-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--studio-space-2);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.screen-header > .screen-header-actions { flex: 0 1 auto; }
+/* A row of buttons under a heading: one line, and no button cut short. */
+.screen-actions-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--studio-space-2);
+}
+.screen-actions-row > .ds-btn { flex: none; white-space: nowrap; }
+/* A row with long names in it: the buttons wrap rather than run off the
+   screen. */
+.screen-actions-row--wrap { flex-wrap: wrap; }
+.screen-title {
+  margin: 0;
+  font-size: var(--studio-font-2xl);
+  line-height: var(--studio-line-xl);
+  font-weight: var(--studio-weight-bold);
+}
+.screen-title:focus { outline: none; }
+.screen-subtitle { margin: var(--studio-space-1) 0 0; color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+
+.section-title {
+  margin: 0 0 var(--studio-space-2);
+  font-size: var(--studio-font-lg);
+  font-weight: var(--studio-weight-semibold);
+}
+
+/* ── banners and states ────────────────────────────────────────────────── */
+
+.system-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-1);
+  padding: var(--studio-space-3) var(--studio-space-4);
+  border-radius: var(--studio-radius-md);
+  border: var(--studio-border-width) solid var(--studio-border);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-sm);
+}
+.system-banner--warn {
+  background: var(--studio-status-warn-soft);
+  color: var(--studio-status-warn);
+  border-color: transparent;
+}
+.system-banner--danger {
+  background: var(--studio-status-danger-soft);
+  color: var(--studio-status-danger);
+  border-color: transparent;
+}
+
+/* The support banner used by the standalone guide pages. Support links in
+   the main application otherwise live only in Settings > About. */
+.donate-banner-host { min-height: 48px; }
+.donate-banner {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-2) var(--studio-space-3);
+  border: var(--studio-border-width) solid var(--studio-accent);
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-accent-soft);
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-sm);
+}
+.donate-banner-mark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--studio-accent-text);
+}
+.donate-banner-mark .brand-mark-svg { width: 100%; height: 100%; }
+.donate-banner-text { flex: 1 1 auto; font-weight: var(--studio-weight-semibold); }
+.donate-banner-actions { display: flex; flex: none; gap: var(--studio-space-1); }
+.donate-banner-link { background: var(--studio-surface-1); }
+.donate-banner-close {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--studio-radius-xs);
+  background: transparent;
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.donate-banner-close:hover { background: var(--studio-surface-2); color: var(--studio-text-1); }
+@media (max-width: 480px) {
+  .donate-banner-host, .donate-banner { min-height: 96px; }
+  .donate-banner {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 28px;
+    grid-template-areas: "mark text close" ". actions actions";
+    gap: var(--studio-space-1) var(--studio-space-2);
+  }
+  .donate-banner-mark { grid-area: mark; }
+  .donate-banner-text { grid-area: text; }
+  .donate-banner-actions { grid-area: actions; }
+  .donate-banner-close { grid-area: close; }
+}
+
+.status {
+  padding: var(--studio-space-2) var(--studio-space-3);
+  border-radius: var(--studio-radius-sm);
+  font-size: var(--studio-font-sm);
+  color: var(--studio-text-2);
+}
+.status--ok { background: var(--studio-status-success-soft); color: var(--studio-status-success); }
+.status--warn { background: var(--studio-status-warn-soft); color: var(--studio-status-warn); }
+.status--error { background: var(--studio-status-danger-soft); color: var(--studio-status-danger); }
+
+.empty-state {
+  padding: var(--studio-space-6) var(--studio-space-4);
+  text-align: center;
+  color: var(--studio-text-2);
+  background: var(--studio-surface-1);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+}
+
+.error-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-4);
+  background: var(--studio-status-danger-soft);
+  color: var(--studio-status-danger);
+  border-radius: var(--studio-radius-md);
+}
+
+.skeleton {
+  height: var(--studio-space-8);
+  border-radius: var(--studio-radius-md);
+  background: linear-gradient(90deg, var(--studio-surface-2), var(--studio-surface-3), var(--studio-surface-2));
+  background-size: 200% 100%;
+  animation: skeleton-shimmer var(--studio-motion-shimmer) linear infinite;
+}
+@keyframes skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+/* ── the queue ────────────────────────────────────────────────────────── */
+
+/* The small button in the header: what runs now and what waits. */
+.queue-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--studio-space-1);
+  flex: none;
+  padding: 0 var(--studio-space-2);
+  min-height: 32px;
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-pill);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+  font-weight: var(--studio-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.screen-header + .queue-pill { align-self: flex-start; margin-top: calc(var(--studio-space-2) * -1); }
+.queue-pill:hover { background: var(--studio-surface-2); }
+.queue-pill .ds-icon { width: 14px; height: 14px; flex: none; }
+.queue-pill-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) {
+  .queue-pill { max-width: 46vw; }
+}
+
+/* The line under a tile that waits for its turn. */
+.queue-waiting {
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+}
+
+/* The sheet of the queue: one row per job. */
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+}
+.queue-row {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-2);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+}
+.queue-row-picture {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: var(--studio-radius-sm);
+  object-fit: cover;
+  background: var(--studio-media-bg);
+}
+.queue-row-tool {
+  width: 48px;
+  flex: none;
+  color: var(--studio-text-3);
+  font-size: var(--studio-font-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.queue-row-words { flex: 1 1 auto; min-width: 0; }
+.queue-row-prompt {
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.queue-row-state {
+  color: var(--studio-text-3);
+  font-size: var(--studio-font-xs);
+}
+.queue-row-cancel { flex: none; }
+/* A row that opens the details of its job. */
+.queue-row[role="button"] { cursor: pointer; }
+.queue-row[role="button"]:hover { background: var(--studio-surface-2); }
+/* The details of one job, in the place of the list of the queue. */
+.queue-detail { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+.row[role="button"] { cursor: pointer; }
+
+/* ── the details of one job ───────────────────────────────────────────── */
+
+/* The sheet that says what a job was run with, and how long it takes.
+   It is small and simple: it has to fit a phone. */
+.job-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+}
+.job-detail-status {
+  font-size: var(--studio-font-lg);
+  font-weight: var(--studio-weight-semibold);
+  color: var(--studio-text-1);
+}
+.job-detail-line {
+  font-size: var(--studio-font-sm);
+  color: var(--studio-text-2);
+}
+.job-detail-line--quiet {
+  font-size: var(--studio-font-xs);
+  color: var(--studio-text-3);
+}
+/* The settings in two columns: the name on the left, the value on the
+   right. */
+.job-detail-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+  margin-top: var(--studio-space-2);
+}
+.job-detail-row {
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  gap: var(--studio-space-3);
+  align-items: baseline;
+}
+.job-detail-key {
+  font-size: var(--studio-font-xs);
+  color: var(--studio-text-3);
+}
+.job-detail-value {
+  font-size: var(--studio-font-sm);
+  color: var(--studio-text-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.job-detail-prompt-text {
+  margin: 0;
+  font-size: var(--studio-font-sm);
+  color: var(--studio-text-1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.job-detail-attached { margin-top: var(--studio-space-2); }
+.job-detail-attached-title { margin: 0 0 var(--studio-space-2); }
+.job-detail-thumbnails { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); }
+.job-detail-attachment {
+  width: 5.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.job-detail-thumbnail {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--studio-space-1);
+  border-radius: var(--studio-radius-control);
+  object-fit: cover;
+  background: var(--studio-surface-2);
+}
+.job-detail-attachment-text {
+  margin-top: var(--studio-space-2);
+  font-size: var(--studio-font-xs);
+  color: var(--studio-text-2);
+  overflow-wrap: anywhere;
+}
+
+/* ── buttons ───────────────────────────────────────────────────────────── */
+
+/* The original Studio's compact button (C01): 40px tall on a desktop,
+   44px on a phone, a 1px border, a small radius and a 16px icon that
+   leads the words. */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--studio-btn-gap);
+  min-height: var(--studio-btn-height-md);
+  padding: 0 var(--studio-btn-padding-x);
+  border-radius: var(--studio-radius-control);
+  border: var(--studio-border-width) solid var(--studio-border-strong);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  font-size: var(--studio-btn-font-size);
+  font-weight: var(--studio-weight-medium);
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  max-width: 100%;
+}
+/* A long name is cut short, never pushed off the screen. */
+.ds-btn .btn-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ds-btn--sm {
+  min-height: var(--studio-btn-height-sm);
+  padding: 0 var(--studio-space-2);
+  font-size: 12px;
+}
+.ds-btn--lg {
+  min-height: var(--studio-btn-height-lg);
+  padding: 0 var(--studio-space-4);
+  font-size: var(--studio-font-sm);
+}
+.ds-btn--primary {
+  background: var(--studio-accent-fill);
+  border-color: var(--studio-accent-fill);
+  color: var(--studio-on-accent);
+}
+.ds-btn--secondary { background: var(--studio-surface-1); }
+.ds-btn--ghost { background: none; border-color: transparent; color: var(--studio-accent-text); }
+.ds-btn--danger {
+  background: var(--studio-status-danger-fill);
+  border-color: var(--studio-status-danger-fill);
+  color: var(--studio-on-danger);
+}
+.ds-btn:hover { background: var(--studio-surface-2); }
+.ds-btn--primary:hover { background: var(--studio-accent-hover); border-color: var(--studio-accent-hover); color: var(--studio-on-accent-hover); }
+.ds-btn--ghost:hover { background: var(--studio-accent-soft); }
+.ds-btn--danger:hover { background: var(--studio-status-danger); border-color: var(--studio-status-danger); }
+.ds-btn[disabled], .ds-btn[aria-disabled="true"] {
+  opacity: var(--studio-opacity-disabled-icon);
+  cursor: not-allowed;
+}
+.ds-btn[disabled]:hover, .ds-btn[aria-disabled="true"]:hover { background: var(--studio-surface-1); }
+.ds-btn--block { width: 100%; }
+
+/* The icon that leads a button (C01): 16px, 6px from the words. */
+.ds-btn .ds-icon, .ds-btn .ic {
+  width: var(--studio-btn-icon-size);
+  height: var(--studio-btn-icon-size);
+  flex: none;
+}
+.ds-btn--sm .ds-icon, .ds-btn--sm .ic {
+  width: 14px;
+  height: 14px;
+}
+
+/* The icon button (C02): 40px on a desktop, 44px on a phone. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--studio-icon-button-size);
+  height: var(--studio-icon-button-size);
+  flex: none;
+  border-radius: var(--studio-radius-control);
+  border: var(--studio-border-width) solid var(--studio-border);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  cursor: pointer;
+  text-decoration: none;
+}
+.icon-btn:hover { background: var(--studio-surface-2); }
+.icon-btn[disabled], .icon-btn[aria-disabled="true"] {
+  opacity: var(--studio-opacity-disabled-icon);
+  cursor: not-allowed;
+}
+
+/* On a phone the controls are taller to reach, but tighter to look at. */
+@media (max-width: 640px) {
+  .ds-btn { padding: var(--studio-space-2) var(--studio-space-3); }
+  .ds-btn--sm { padding: 0 var(--studio-space-2); }
+  .chip { padding: 0 var(--studio-space-3); }
+}
+
+/* ── icons ─────────────────────────────────────────────────────────────── */
+
+.ds-icon { width: var(--studio-icon-md); height: var(--studio-icon-md); flex: none; }
+.ds-icon--sm { width: var(--studio-icon-sm); height: var(--studio-icon-sm); }
+.ds-icon--lg { width: var(--studio-icon-lg); height: var(--studio-icon-lg); }
+
+/* ── cards and grids ───────────────────────────────────────────────────── */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-4);
+  background: var(--studio-surface-1);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+}
+
+.tool-grid {
+  /* The placeholders of Tools while its list is read. */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--studio-space-3);
+}
+@media (min-width: 900px) {
+  .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Tools has its own measure: two columns of rows, not the width of the
+   widest screen. */
+.screen[data-screen="tools"] { max-width: 1180px; }
+
+/* Tools: first what was made last, then the groups as compact rows.
+   Each group sets --hue once; its rows take the icon ink and the soft
+   icon square from it. */
+.tools-recent { margin-bottom: var(--studio-space-4); }
+.tools-recent-title,
+.tool-group-title {
+  margin: 0;
+  font-size: var(--studio-font-lg);
+  line-height: var(--studio-line-lg, 1.4);
+  font-weight: var(--studio-weight-semibold);
+  color: var(--studio-text-1);
+}
+.tools-recent-title { margin-bottom: var(--studio-space-4); }
+.tools-recent-empty { margin: 0; color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--studio-space-5);
+}
+.recent-card {
+  display: block;
+  overflow: hidden;
+  color: var(--studio-text-1);
+  text-decoration: none;
+  background: var(--studio-surface-1);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-lg);
+  box-shadow: var(--studio-shadow-1);
+  transition: transform var(--studio-motion-slow) var(--studio-ease-out),
+    box-shadow var(--studio-motion-slow) var(--studio-ease-out),
+    border-color var(--studio-motion-normal);
+}
+.recent-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--studio-shadow-2);
+  border-color: var(--studio-border-strong);
+}
+.recent-card:focus-visible {
+  outline: var(--studio-focus-width) solid var(--studio-focus-ring);
+  outline-offset: var(--studio-focus-offset);
+}
+.recent-thumb {
+  --hue: var(--studio-accent-text);
+  --hue-soft: var(--studio-accent-soft);
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--hue-soft);
+  color: var(--hue);
+}
+.recent-thumb--picture { --hue: var(--studio-hue-picture); --hue-soft: var(--studio-hue-picture-soft); }
+.recent-thumb--video { --hue: var(--studio-hue-video); --hue-soft: var(--studio-hue-video-soft); }
+.recent-thumb--people { --hue: var(--studio-hue-people); --hue-soft: var(--studio-hue-people-soft); }
+.recent-thumb--sound { --hue: var(--studio-hue-sound); --hue-soft: var(--studio-hue-sound-soft); }
+.recent-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.recent-glyph .ds-icon { width: 40px; height: 40px; }
+.recent-badge {
+  position: absolute;
+  left: var(--studio-space-3);
+  top: var(--studio-space-3);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  box-shadow: var(--studio-shadow-1);
+}
+.recent-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-3) var(--studio-space-4) var(--studio-space-4);
+}
+.recent-name { font-weight: var(--studio-weight-semibold); font-size: var(--studio-font-md); min-width: 0; overflow-wrap: anywhere; }
+.recent-time { color: var(--studio-text-2); font-size: var(--studio-font-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.tool-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--studio-space-8) var(--studio-space-9);
+  align-items: start;
+}
+.tool-group { --hue: var(--studio-accent-text); --hue-soft: var(--studio-accent-soft); }
+.tool-group--picture { --hue: var(--studio-hue-picture); --hue-soft: var(--studio-hue-picture-soft); }
+.tool-group--video { --hue: var(--studio-hue-video); --hue-soft: var(--studio-hue-video-soft); }
+.tool-group--people { --hue: var(--studio-hue-people); --hue-soft: var(--studio-hue-people-soft); }
+.tool-group--sound { --hue: var(--studio-hue-sound); --hue-soft: var(--studio-hue-sound-soft); }
+.tool-group-title {
+  margin-bottom: var(--studio-space-2);
+  padding-bottom: var(--studio-space-3);
+  border-bottom: var(--studio-border-width) solid var(--studio-border);
+}
+.tool-list { list-style: none; margin: 0; padding: 0; }
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-3);
+  min-height: 64px;
+  padding: var(--studio-space-2) var(--studio-space-3);
+  margin: 0 calc(var(--studio-space-3) * -1);
+  border-radius: var(--studio-radius-md);
+  color: var(--studio-text-1);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--studio-motion-normal);
+}
+.tool-row:hover { background: var(--studio-surface-1); }
+.tool-row:active { background: var(--studio-surface-2); }
+.tool-row:focus-visible {
+  outline: var(--studio-focus-width) solid var(--hue);
+  outline-offset: var(--studio-focus-offset);
+}
+.tool-row-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--studio-radius-md);
+  background: var(--hue-soft);
+  color: var(--hue);
+}
+.tool-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.tool-row-label { font-weight: var(--studio-weight-semibold); font-size: var(--studio-font-md); overflow-wrap: anywhere; }
+.tool-row-hint { color: var(--studio-text-2); font-size: var(--studio-font-sm); line-height: var(--studio-line-sm); }
+.tool-row-text .tool-row-note {
+  align-items: baseline;
+  margin-top: var(--studio-space-1);
+  color: var(--studio-status-warn);
+  font-size: var(--studio-font-xs);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tool-row-note .dot { align-self: flex-start; margin-top: 5px; }
+.tool-row.is-unavailable .tool-row-icon { background: var(--studio-surface-2); color: var(--studio-text-2); }
+.tool-row.is-unavailable .tool-row-label,
+.tool-row.is-unavailable .tool-row-hint { color: var(--studio-text-2); }
+
+/* Where it runs: a dot and words, never colour alone. */
+.run-place {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--studio-space-2);
+  padding: 3px var(--studio-space-3);
+  border-radius: var(--studio-radius-pill);
+  background: var(--studio-surface-2);
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+  font-weight: var(--studio-weight-medium, 500);
+  white-space: nowrap;
+}
+.run-place-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.run-place--mac { color: var(--studio-status-success); }
+.run-place--net { color: var(--studio-status-neutral); }
+.run-place--key { color: var(--studio-status-info); }
+.run-place--pay { color: var(--studio-status-warn); }
+/* The pill, and the quiet line under it: where the tool runs by default,
+   and what else it may use. */
+.run-place-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--studio-space-1);
+  flex: none;
+}
+.run-place-stack .field-hint { white-space: nowrap; }
+.tools-legend {
+  grid-column: 1 / -1;
+  margin: var(--studio-space-4) 0 0;
+  max-width: 68ch;
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+}
+
+@media (max-width: 1100px) {
+  .tool-groups { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  /* A phone (the dock is at the bottom below 768px): Recent is one strip to swipe, and the groups are one
+     column of rows. The run-place drops under the words. */
+  .recent-list {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--studio-space-4);
+    gap: var(--studio-space-3);
+    margin: 0 calc(var(--studio-space-4) * -1);
+    padding: 0 var(--studio-space-4) var(--studio-space-2);
+  }
+  .recent-item { flex: 0 0 78%; scroll-snap-align: start; }
+  .tool-groups { gap: var(--studio-space-7); }
+  .tool-row { flex-wrap: wrap; row-gap: var(--studio-space-2); }
+  .tool-row-text { flex: 1 1 calc(100% - 56px); }
+  .run-place-stack { margin-left: 52px; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recent-card, .tool-row { transition: none; }
+  .recent-card:hover { transform: none; }
+}
+
+/* The photo edits: a plain list of what may be done to a picture. Every
+   one of them is a title and a sentence, and no icon: six of the same
+   pencil said nothing at all. */
+.recipe-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+}
+.recipe-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-1);
+  width: 100%;
+  padding: var(--studio-space-3) var(--studio-space-4);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.recipe-row:hover { background: var(--studio-surface-2); }
+.recipe-row-title {
+  font-weight: var(--studio-weight-semibold);
+  font-size: var(--studio-font-md);
+}
+.recipe-row-hint { color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+
+/* Edit video keeps the four choices together, with their engines below. */
+.recipe-list.edit-video-choices { display: grid; gap: var(--studio-space-4); }
+.edit-video-choices > li { min-width: 0; }
+.edit-video-choices .recipe-row { margin-bottom: var(--studio-space-2); }
+.edit-video-choices .recipe-row.is-on {
+  background: var(--studio-accent-soft);
+  border-color: var(--studio-accent);
+}
+.edit-video-choices .field-label { margin-top: var(--studio-space-2); }
+@media (min-width: 700px) {
+  .recipe-list.edit-video-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The cards of the libraries: one card for each library, with the
+   number of things it holds and a few of its newest pictures. They are
+   what Libraries opens with, and they take the place of the strip of
+   tabs. */
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--studio-space-3);
+}
+@media (min-width: 700px) {
+  .library-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .library-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.library-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "icon" "label" "count" "thumbs";
+  gap: var(--studio-space-1);
+  align-items: start;
+  justify-items: start;
+  padding: var(--studio-space-4);
+  background: var(--studio-surface-1);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  color: var(--studio-text-1);
+  text-align: left;
+  cursor: pointer;
+}
+.library-card:hover { background: var(--studio-surface-2); }
+/* A library that holds nothing waits at the end of the row, dimmed: the
+   ones that are in use come first. */
+.library-card.is-empty { opacity: var(--studio-opacity-disabled-icon); }
+.library-card-icon { grid-area: icon; color: var(--studio-accent-text); }
+.library-card-label { grid-area: label; font-weight: var(--studio-weight-semibold); font-size: var(--studio-font-md); overflow-wrap: anywhere; }
+.library-card-count { grid-area: count; color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+/* The newest pictures of the library, in one row under the number. */
+.library-card-thumbs {
+  grid-area: thumbs;
+  display: flex;
+  gap: var(--studio-space-1);
+  width: 100%;
+  margin-top: var(--studio-space-2);
+}
+.library-card-thumbs img {
+  width: 33%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-media-bg);
+  display: block;
+}
+.library-grid > .skeleton { height: 132px; }
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--studio-space-3);
+}
+@media (min-width: 560px) { .media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .media-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* The name of a group of LoRAs: it stands above the whole row of them. */
+.media-grid > .settings-group-title { grid-column: 1 / -1; }
+
+.media-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-1);
+  padding: 0;
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  color: var(--studio-text-2);
+}
+.media-tile img {
+  width: 100%;
+  aspect-ratio: var(--studio-media-ratio);
+  object-fit: cover;
+  background: var(--studio-media-bg);
+  display: block;
+}
+.media-tile-meta {
+  padding: var(--studio-space-1) var(--studio-space-2) var(--studio-space-2);
+  font-size: var(--studio-font-xs);
+}
+
+/* A clip on a tile: the poster frame, and how long the clip is. */
+.media-tile-frame { position: relative; display: block; }
+.media-tile-frame img {
+  width: 100%;
+  aspect-ratio: var(--studio-media-ratio);
+  object-fit: cover;
+  background: var(--studio-media-bg);
+  display: block;
+}
+.media-tile-film {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--studio-media-ratio);
+  background: var(--studio-media-bg);
+  color: var(--studio-text-3);
+}
+/* A tile whose picture cannot be shown: it says so, in the place of the
+   picture. */
+.media-tile-nopreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 4rem;
+  padding: var(--studio-space-2);
+  background: var(--studio-media-bg);
+  color: var(--studio-text-3);
+  font-size: var(--studio-font-xs);
+  text-align: center;
+}
+.media-tile-badge {
+  position: absolute;
+  right: var(--studio-space-2);
+  bottom: var(--studio-space-2);
+  padding: 1px 6px;
+  border-radius: var(--studio-radius-pill);
+  background: rgba(0, 0, 0, .62);
+  color: #fff;
+  font-size: var(--studio-font-xs);
+  line-height: 1.5;
+}
+.media-tile-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .62);
+  color: #fff;
+  pointer-events: none;
+}
+.viewer-more {
+  position: absolute;
+  top: var(--studio-space-3);
+  right: calc(var(--studio-space-3) + 48px);
+  z-index: 3;
+}
+
+/* The player in the sheet of a clip. */
+.preview-video {
+  width: 100%;
+  max-height: 46dvh;
+  border-radius: var(--studio-radius-md);
+  background: #000;
+  display: block;
+}
+
+/* A video in the import list: the name and where it comes from. */
+.video-candidate {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-3);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+  cursor: pointer;
+}
+.video-candidate input[type="checkbox"] { width: 24px; height: 24px; flex: none; }
+.video-candidate-text { min-width: 0; }
+.video-candidate-text > div { overflow-wrap: anywhere; }
+.video-candidate-host { color: var(--studio-text-3); font-size: var(--studio-font-xs); }
+
+/* A setting with a switch: the words on the left, the switch on the right. */
+.settings-toggle, .switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--studio-space-3);
+  min-height: var(--studio-control-md);
+  cursor: pointer;
+}
+.settings-toggle-label, .switch-row-label { min-width: 0; }
+.settings-toggle input[type="checkbox"], .switch-row input[type="checkbox"] { width: 24px; height: 24px; flex: none; }
+/* A model of a service: the box first, then its name, read left to right. */
+.settings-model { justify-content: flex-start; }
+.settings-model .settings-toggle-label { flex: 1; text-align: left; }
+
+/* ── steps, chips and fields ───────────────────────────────────────────── */
+
+.step {
+  background: var(--studio-surface-1);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  overflow: hidden;
+}
+.step > summary {
+  min-height: var(--studio-touch-target);
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-3) var(--studio-space-4);
+  cursor: pointer;
+  font-weight: var(--studio-weight-medium);
+  list-style: none;
+}
+.step > summary::-webkit-details-marker { display: none; }
+.step > summary::after { content: "▾"; margin-left: auto; color: var(--studio-text-3); }
+.step[open] > summary::after { content: "▴"; }
+.step-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-3);
+  padding: 0 var(--studio-space-4) var(--studio-space-4);
+}
+
+/* The chip (C03): a small pill, 28px tall, that turns to an accent
+   tint when it is chosen. */
+.chips { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); }
+/* One row that scrolls sideways: the chips of a filter never take two
+   lines on a phone. */
+.chips--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: var(--studio-space-1);
+}
+.chips--scroll > * { flex: none; }
+.chips--scroll::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--studio-chip-gap);
+  min-height: var(--studio-chip-height);
+  padding: 0 var(--studio-chip-padding-x);
+  border-radius: var(--studio-radius-pill);
+  border: var(--studio-border-width) solid var(--studio-border);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-2);
+  cursor: pointer;
+  font-size: var(--studio-chip-font-size);
+  font-weight: var(--studio-weight-medium);
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: 100%;
+}
+/* A long name is cut short, never pushed off the screen. */
+.chip .btn-label, .chip .chip-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip:hover { background: var(--studio-surface-2); }
+.chip.is-on {
+  background: var(--studio-accent-soft);
+  border-color: var(--studio-accent);
+  color: var(--studio-accent-text);
+}
+.chip .ds-icon { width: 14px; height: 14px; }
+.chip[disabled], .chip[aria-disabled="true"] {
+  opacity: var(--studio-opacity-disabled-icon);
+  cursor: not-allowed;
+}
+
+/* Keep primary actions, small buttons and chips easy to tap on phones. */
+@media (max-width: 640px) {
+  .ds-btn--primary,
+  .ds-btn--sm { min-height: var(--studio-touch-target); }
+  .chip,
+  .chip--sized { min-height: var(--studio-touch-target); }
+}
+
+/* A chip that can be taken away: the cross is a button of its own. */
+.chip--removable { padding-right: 4px; }
+.chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--studio-radius-pill);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.chip-remove:hover { background: var(--studio-surface-3); }
+.chip-remove .ds-icon { width: 12px; height: 12px; }
+
+/* The status (C04): a dot and a word. Never colour alone. */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--studio-font-sm);
+  font-weight: var(--studio-weight-medium);
+  color: var(--studio-status-neutral);
+  white-space: nowrap;
+}
+.status-badge .dot {
+  width: var(--studio-status-dot-size);
+  height: var(--studio-status-dot-size);
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.status-badge--ok { color: var(--studio-status-success); }
+.status-badge--warn { color: var(--studio-status-warn); }
+.status-badge--error { color: var(--studio-status-danger); }
+.status-badge--info { color: var(--studio-status-info); }
+.status-badge--off { color: var(--studio-status-neutral); }
+
+.field { display: flex; flex-direction: column; gap: var(--studio-space-2); }
+.field-label { font-size: var(--studio-font-sm); font-weight: var(--studio-weight-medium); }
+.field-hint { font-size: var(--studio-font-xs); color: var(--studio-text-2); }
+.input, .textarea, .select {
+  width: 100%;
+  min-height: var(--studio-touch-target);
+  padding: var(--studio-space-2) var(--studio-space-3);
+  border-radius: var(--studio-radius-sm);
+  border: var(--studio-border-width) solid var(--studio-border-strong);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+}
+.textarea { min-height: 120px; resize: vertical; font-family: inherit; }
+
+/* The words of a field that is still empty: they are read too, so they
+   keep the muted ink of the studio (text-2: 6.8:1 on the dark surface,
+   8:1 on the light one). */
+.input::placeholder, .textarea::placeholder, .select::placeholder {
+  color: var(--studio-text-2);
+  opacity: 1;
+}
+
+/* The instruction the operator may write: a taller box, and the whole
+   instruction as it would go out. */
+.settings-instructions .textarea { min-height: 11rem; font-size: var(--studio-font-sm); line-height: 1.4; }
+.settings-instructions .settings-instruction-preview { font-family: var(--studio-font-mono); font-size: var(--studio-font-xs, 12px); }
+
+.row { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); align-items: center; }
+.row--end { justify-content: flex-end; }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+/* ── tabs ──────────────────────────────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  gap: var(--studio-space-1);
+  border-bottom: var(--studio-border-width) solid var(--studio-border);
+  /* A name never breaks in the middle of a word: the strip scrolls. */
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tab {
+  min-height: var(--studio-touch-target);
+  padding: var(--studio-space-2) var(--studio-space-4);
+  background: none;
+  border: 0;
+  border-bottom: var(--studio-selected-width) solid transparent;
+  color: var(--studio-text-2);
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+/* On a phone the four main tabs and More fit without scrolling. */
+@media (max-width: 599px) {
+  .tab { padding-inline: var(--studio-space-2); }
+}
+.tab[aria-selected="true"] { color: var(--studio-accent-text); border-bottom-color: var(--studio-accent); }
+/* A tab that opens a menu carries a chevron beside its name. */
+.tab .ds-icon { vertical-align: middle; }
+
+/* ── overlays: dialogs and sheets ───────────────────────────────────────── */
+
+#overlay-root { position: relative; z-index: var(--studio-z-overlay); }
+
+dialog.sheet, dialog.viewer, dialog.settings-card, dialog.preset-editor {
+  border: 0;
+  max-width: 100%;
+  color: var(--studio-text-1);
+}
+dialog.preset-editor { max-height: 100dvh; }
+dialog::backdrop { background: var(--studio-overlay); }
+dialog:not([open]) { display: none; }
+
+/* A sheet: a panel with a name, a body that scrolls and the actions at
+   the bottom. An ordinary sheet is as tall as its content and stands at
+   the bottom of the screen; a workspace sheet (an editor, a picker, a
+   canvas) takes the whole screen. */
+.sheet {
+  --sheet-pad-x: var(--studio-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-4);
+  width: 100%;
+  max-width: 100%;
+  padding: var(--studio-space-6) var(--sheet-pad-x) calc(var(--studio-space-4) + var(--studio-safe-bottom));
+  background: var(--studio-surface-1);
+  overflow: hidden;
+}
+/* An ordinary sheet: a bottom sheet. The page behind it stays visible,
+   and the sheet is never more than 85dvh tall. */
+.sheet--auto {
+  inset-block-start: auto;
+  inset-block-end: 0;
+  margin: 0 auto;
+  max-height: var(--studio-sheet-auto-max-height);
+  border-radius: var(--studio-radius-lg) var(--studio-radius-lg) 0 0;
+}
+/* A workspace: the whole screen. */
+.sheet--full {
+  min-height: 100dvh;
+  max-height: 100dvh;
+}
+@media (min-width: 768px) {
+  .sheet {
+    --sheet-pad-x: var(--studio-space-6);
+    width: var(--studio-dialog-sm);
+    margin: auto;
+    max-height: var(--studio-sheet-max-height);
+    border-radius: var(--studio-radius-lg);
+    padding-bottom: var(--studio-space-4);
+  }
+  .sheet--auto {
+    inset-block-start: 0;
+    inset-block-end: 0;
+    margin: auto;
+    border-radius: var(--studio-radius-lg);
+  }
+  .sheet--full {
+    margin: auto;
+    border-radius: var(--studio-radius-lg);
+    min-height: 0;
+    max-height: var(--studio-sheet-max-height);
+  }
+}
+/* A sheet with a dock: the dock carries the safe area, so the sheet
+   itself does not need it. */
+.sheet--docked { padding-bottom: 0; }
+
+/* The chrome of a sheet: the name on the left, the Close on the right,
+   always in the same place. */
+.sheet-head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--studio-space-2);
+}
+/* The buttons of the header: the ⋯ and the Close, at the right. */
+.sheet-head-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--studio-space-1);
+}
+.sheet-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--studio-font-xl);
+  font-weight: var(--studio-weight-semibold);
+  line-height: 1.2;
+}
+.sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); }
+.confirm-danger-actions { flex-wrap: nowrap; }
+.confirm-danger-actions > .ds-btn { flex: 1 1 0; min-width: 0; }
+/* A sheet whose actions are a compact dock, like the viewer. */
+.sheet-actions--dock { flex-wrap: nowrap; gap: var(--studio-dock-gap); }
+
+/* The dock at the foot of a sheet: the actions of the thing, always
+   there, above the safe area of the phone. */
+.sheet-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--studio-z-sticky);
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: var(--studio-space-1);
+  margin: 0 calc(-1 * var(--sheet-pad-x));
+  padding: var(--studio-space-2) var(--sheet-pad-x) calc(var(--studio-space-2) + var(--studio-safe-bottom));
+  background: var(--studio-surface-1);
+  border-top: var(--studio-border-width) solid var(--studio-border);
+}
+
+/* The overflow: compact rows, without boxes. The dangerous row is the
+   last one, after a line. */
+.overflow-menu {
+  display: flex;
+  flex-direction: column;
+}
+.overflow-item {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-3);
+  width: 100%;
+  min-height: var(--studio-touch-target);
+  padding: var(--studio-space-2) var(--studio-space-1);
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: none;
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-md);
+  text-align: left;
+  cursor: pointer;
+}
+.overflow-item:hover { background: var(--studio-surface-2); }
+.overflow-item[disabled] {
+  color: var(--studio-text-3);
+  cursor: default;
+}
+.overflow-item[disabled]:hover { background: none; }
+.overflow-item[disabled] .ds-icon { color: var(--studio-text-3); }
+.overflow-item .ds-icon { color: var(--studio-text-2); flex: none; }
+.overflow-item-label { flex: 1 1 auto; }
+.overflow-item--danger { color: var(--studio-status-danger); }
+.overflow-item--danger .ds-icon { color: var(--studio-status-danger); }
+.overflow-separator {
+  height: 1px;
+  margin: var(--studio-space-2) 0;
+  background: var(--studio-border);
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-4);
+  width: min(var(--studio-dialog-sm), 100%);
+  padding: var(--studio-space-5);
+  background: var(--studio-surface-1);
+  border-radius: var(--studio-radius-lg);
+  overflow-y: auto;
+  max-height: 90dvh;
+}
+/* The card scrolls; its parts keep their height instead of being squeezed. */
+.settings-card > * { flex-shrink: 0; }
+/* Pinned near the top, so opening a section grows the card downward
+   instead of making it jump. */
+dialog.settings-card {
+  margin-top: max(var(--studio-space-4), 4dvh);
+  margin-bottom: auto;
+  max-height: calc(100dvh - 2 * max(var(--studio-space-4), 4dvh));
+}
+/* A quiet disclosure: a small "More" line, not a card. */
+.step--quiet { background: none; border: 0; border-radius: 0; overflow: visible; }
+.step--quiet > summary {
+  min-height: 32px;
+  padding: 0;
+  justify-content: flex-start;
+  gap: var(--studio-space-1);
+  font-size: var(--studio-font-sm);
+  color: var(--studio-text-2);
+}
+.step--quiet > summary::after { margin-left: 0; }
+.step--quiet > .step-body { padding: var(--studio-space-2) 0 0; }
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--studio-space-3);
+}
+.settings-group { display: flex; flex-direction: column; gap: var(--studio-space-2); }
+.settings-group-title {
+  font-size: var(--studio-font-xs);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--studio-text-3);
+}
+.settings-note { font-size: var(--studio-font-xs); color: var(--studio-text-2); }
+
+/* The strength of a LoRA: a row with a minus button, the value, and a
+   plus button. The value is said in two decimal places. */
+.lora-strength-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+}
+.lora-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  padding: 0;
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-pill);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-2);
+  cursor: pointer;
+  font-size: var(--studio-font-sm);
+  font-weight: var(--studio-weight-medium);
+  line-height: 1;
+  touch-action: manipulation;
+  user-select: none;
+}
+.lora-step:hover { background: var(--studio-surface-2); }
+.lora-strength-value {
+  min-width: 46px;
+  text-align: center;
+  font-size: var(--studio-font-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--studio-text-1);
+}
+
+/* The LoRAs that are on: one row each, with the name and the strength. */
+.lora-rows { display: flex; flex-direction: column; }
+.lora-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-1) 0;
+}
+.lora-row-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--studio-font-sm);
+  color: var(--studio-text-1);
+}
+
+.viewer {
+  /* Pinned to the screen, not the page: a picture opened halfway down the
+     gallery opens where the operator is looking. (A modal dialog is fixed by
+     the browser; "relative" here used to drop it at the top of the page.) */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-3);
+  width: min(var(--studio-dialog-md), 100%);
+  padding: var(--studio-space-4);
+  background: var(--studio-surface-1);
+  border-radius: var(--studio-radius-lg);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+.viewer-media { max-height: 62dvh; width: auto; align-self: center; border-radius: var(--studio-radius-sm); }
+
+/* The picture, with the walk-through buttons over its edges. */
+.viewer-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.viewer-edge {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--studio-radius-pill);
+  border: var(--studio-border-width) solid var(--studio-border);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  box-shadow: var(--studio-shadow-1);
+  cursor: pointer;
+}
+.viewer-edge--prev { left: 0; }
+.viewer-edge--next { right: 0; }
+.viewer-edge:hover { background: var(--studio-surface-2); }
+
+/* The X at the top right of the picture. */
+.viewer-close {
+  position: absolute;
+  top: var(--studio-space-2);
+  right: var(--studio-space-2);
+  z-index: 3;
+  background: var(--studio-surface-1);
+  box-shadow: var(--studio-shadow-1);
+}
+
+/* The action row (C02, the original's phone dock): the icon on top,
+   the word under it, every button the same width. */
+.action-dock {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--studio-dock-gap);
+  width: 100%;
+}
+.action-dock-item {
+  flex: 1 1 0;
+  min-width: var(--studio-touch-target);
+  min-height: var(--studio-touch-target);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--studio-space-1) 0;
+  border: 0;
+  border-radius: var(--studio-radius-control);
+  background: none;
+  color: var(--studio-text-2);
+  font-size: var(--studio-dock-label-size);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* The word under the icon: 12px, so that it can be read. A narrow
+   phone is answered by a shorter word, never by a smaller one. */
+.action-dock-label {
+  font-size: 12px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.action-dock-item .ds-icon { width: 20px; height: 20px; }
+.action-dock-item:hover { background: var(--studio-surface-2); }
+/* Where a picture or a clip comes from: the same three tiles on every
+   screen. */
+.source-picker { justify-content: flex-start; }
+/* A sound has one tile only, and it keeps the grid it stands in. */
+.source-picker--single .action-dock-item { flex: 0 0 auto; min-width: 7rem; }
+.action-dock-item--primary { color: var(--studio-accent-text); }
+.action-dock-item--danger { color: var(--studio-status-danger); }
+.action-dock-item[disabled] {
+  opacity: var(--studio-opacity-disabled-icon);
+  cursor: not-allowed;
+}
+/* The "Made from" line under the picture. Phone first: the whole line is
+   one tap target, at least 44px high. */
+.viewer-made-from {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  padding: 0 var(--studio-space-3);
+  color: var(--studio-text-muted, inherit);
+  font-size: var(--studio-font-sm, 0.875rem);
+}
+.viewer-made-from[hidden] { display: none; }
+.viewer-made-from-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 var(--studio-space-2);
+  border: 1px solid var(--studio-border, currentColor);
+  border-radius: var(--studio-radius-sm, 6px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.viewer-made-from-link:hover { background: var(--studio-surface-2); }
+.viewer-made-from-link:focus-visible { outline: 2px solid var(--studio-accent-text, currentColor); outline-offset: 2px; }
+.viewer-made-from-thumb { width: 32px; height: 32px; object-fit: cover; border-radius: 4px; flex: none; }
+.viewer-made-from-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.viewer-confirm {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--studio-space-2);
+  color: var(--studio-status-danger);
+}
+
+/* ── pickers ───────────────────────────────────────────────────────────── */
+
+/* The standard for choosing pictures: a grid like the gallery, three
+   across on a phone, more on a wider screen; buttons take the whole row.
+   A picker of words stays a list. */
+.picker-list { display: flex; flex-direction: column; gap: var(--studio-space-2); }
+.picker-private-toggle { display: inline-flex; align-items: center; gap: var(--studio-space-2); margin-bottom: var(--studio-space-3); font-size: var(--studio-font-sm, 0.875rem); }
+.picker-list--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+}
+.picker-list--grid.picker-list--sound {
+  grid-template-columns: minmax(0, 1fr);
+}
+.picker-list--grid > :not(.picker-item) { grid-column: 1 / -1; }
+.picker-list--grid > .picker-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--studio-space-1);
+  padding: var(--studio-space-1);
+}
+.picker-list--grid > .picker-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.picker-list--grid > .picker-item video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.picker-list--grid > .picker-item .picker-item-label {
+  font-size: var(--studio-text-xs, 0.75rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-3);
+  width: 100%;
+  min-height: var(--studio-touch-target);
+  padding: var(--studio-space-2);
+  background: var(--studio-surface-2);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-sm);
+  color: var(--studio-text-1);
+  cursor: pointer;
+  text-align: left;
+}
+.picker-item img {
+  width: var(--studio-reference-size-phone);
+  height: var(--studio-reference-size-phone);
+  object-fit: cover;
+  border-radius: var(--studio-radius-xs);
+  background: var(--studio-media-bg);
+  flex: none;
+}
+.picker-item-media {
+  position: relative;
+  display: block;
+  flex: none;
+}
+.picker-duration-badge {
+  position: absolute;
+  right: var(--studio-space-1);
+  bottom: var(--studio-space-1);
+  padding: 0.1rem 0.3rem;
+  border-radius: var(--studio-radius-xs);
+  background: color-mix(in srgb, var(--studio-media-bg) 82%, transparent);
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-xs);
+  line-height: 1.2;
+}
+.picker-duration-badge--warn {
+  background: var(--studio-status-warn-soft);
+  color: var(--studio-status-warn);
+}
+.picker-too-long {
+  color: var(--studio-status-warn);
+  font-size: var(--studio-font-xs);
+}
+.picker-item-label { min-width: 0; font-size: var(--studio-font-sm); }
+/* A picture that has been picked in a picker that takes several. */
+.picker-item.is-on {
+  background: var(--studio-accent-soft);
+  border-color: var(--studio-accent);
+  color: var(--studio-accent-text);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--studio-space-2);
+}
+.preview img, .preview canvas, .preview video {
+  max-width: 100%;
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-media-bg);
+}
+
+/* A sound that plays where it is: the voice of a job, and what was
+   taken away from it. */
+.preview-audio {
+  width: 100%;
+  display: block;
+}
+/* Clean voice has one way in: a dropped or picked sound/video, with the
+   video-only choice kept small beside it. */
+.clean-voice-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--studio-space-3);
+  flex-wrap: wrap;
+}
+.clean-voice-mode-head {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+}
+
+.clean-voice-help dt {
+  font-weight: 600;
+  margin-top: var(--studio-space-2);
+}
+
+.clean-voice-help dd {
+  margin: 0;
+}
+
+.clean-voice-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--studio-space-2);
+}
+
+.clean-voice-drop {
+  display: flex;
+  flex: 1 1 20rem;
+  min-height: 7rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--studio-space-1);
+  padding: var(--studio-space-4);
+  border: 2px dashed var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+  text-align: center;
+  cursor: pointer;
+}
+.clean-voice-drop:hover,
+.clean-voice-drop:focus-visible,
+.clean-voice-drop.is-over {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent-soft);
+  outline: none;
+}
+.clean-voice-mode {
+  flex: 0 1 15rem;
+  align-self: center;
+}
+/* One sound made by Clean voice, with the button that takes it away. */
+.voice-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-3) var(--studio-space-4);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+}
+.voice-result-title {
+  margin: 0;
+  font-size: var(--studio-font-sm);
+  font-weight: var(--studio-weight-semibold);
+}
+
+/* ── the shelf of prompts ──────────────────────────────────────────────── */
+
+/* The saved prompts as tiles, like the pickers of pictures. Two ways to
+   read the shelf: by the name of a prompt, or by the picture that
+   stands for it. A tap on a tile always means the one thing - use this
+   prompt - and the small button in its corner holds the rest. */
+.prompt-grid { list-style: none; margin: 0; padding: 0; }
+/* By name: two across on a phone, the name on its own lines under the
+   picture of the corner. */
+.prompt-grid--name {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 700px) {
+  .prompt-grid--name { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .prompt-grid--name { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.prompt-tile { position: relative; }
+/* The corner of the tile belongs to the small button: the name never
+   runs under it. */
+.picker-list--grid > .prompt-tile--name { padding-right: 2rem; }
+.prompt-tile-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--studio-space-1);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* The picture that stands for a prompt. */
+.picker-list--grid > .picker-item.prompt-tile--picture img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--studio-radius-xs);
+  background: var(--studio-media-bg);
+}
+/* The name of a prompt, on two lines when the tile is a word and not a
+   picture. */
+.picker-list--grid > .picker-item.prompt-tile--name .picker-item-label {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.prompt-tile-menu {
+  position: absolute;
+  top: var(--studio-space-1);
+  right: var(--studio-space-1);
+}
+/* The note that says where a prompt came from, like "Old studio". */
+.prompt-tile-note {
+  color: var(--studio-text-3);
+  font-size: var(--studio-font-xs, 0.75rem);
+}
+/* The line that says how far the prompt pictures have come. */
+.prompt-runner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--studio-space-2);
+}
+/* The first words of a prompt, in its sheet. */
+.prompt-excerpt {
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-md);
+  line-height: var(--studio-line-md);
+  overflow-wrap: anywhere;
+}
+
+/* ── the pictures of the word libraries ───────────────────────────────── */
+
+/* A tile of the poses in words or of the expressions: the picture that
+   stands for the thing, or a plain tile with its name when it has none,
+   and the name under it either way. */
+.cover-tile { padding: var(--studio-space-1); }
+.cover-tile-main {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--studio-space-1);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.picker-list--grid > .picker-item.cover-tile img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--studio-radius-xs);
+  background: var(--studio-media-bg);
+}
+/* The tile of a thing that has no picture yet: its name, and nothing
+   else. */
+.cover-tile-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: var(--studio-space-2);
+  border-radius: var(--studio-radius-xs);
+  background: var(--studio-surface-2);
+  color: var(--studio-text-2);
+  font-size: var(--studio-text-xs, 0.75rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+/* The words of a thing, in a sheet. */
+.cover-words {
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+  overflow-wrap: anywhere;
+}
+
+/* ── results ───────────────────────────────────────────────────────────── */
+
+.session-results { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+/* Quick Create: the form, then the pictures. On a wide screen the
+   pictures stand beside the form and stay in view while it scrolls. */
+.create-main { display: flex; flex-direction: column; gap: var(--studio-space-4); min-width: 0; }
+@media (min-width: 1200px) {
+  .screen.create-layout {
+    display: grid;
+    grid-template-columns: minmax(0, var(--studio-form-max)) minmax(360px, 1fr);
+    column-gap: var(--studio-space-7);
+    align-items: start;
+    max-width: var(--studio-content-max);
+  }
+  .create-layout > .session-results {
+    position: sticky;
+    top: var(--studio-space-4);
+    max-height: calc(100vh - 2 * var(--studio-space-4));
+    overflow-y: auto;
+  }
+}
+.create-steps { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+.create-picks { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+/* Quick Create on a desktop: the whole form fits the window. The form
+   column is exactly the window's height. The prompt box and the Make
+   picture bar are always in view: the prompt takes the room that is left,
+   and never less than a usable box. The picks pane above it gives way
+   first, and scrolls by itself when the operator opens more than fits.
+   Closed picks are pills as wide as their names; an open one takes the
+   full width. */
+@media (min-width: 1200px) and (min-height: 640px) {
+  #route-view:has(> .create-layout) { padding-bottom: var(--studio-space-5); }
+  .screen.create-layout {
+    /* The window less the view's own padding above (space-7 on a desktop)
+       and below. */
+    height: calc(100dvh - var(--studio-space-7) - var(--studio-space-5));
+    align-items: stretch;
+  }
+  .create-layout > .create-main {
+    gap: var(--studio-space-3);
+    min-height: 0;
+    overflow: hidden;
+  }
+  .create-layout > .session-results { max-height: 100%; top: 0; }
+  .create-main > * { flex: none; }
+  /* The status rows take no room while they have nothing to say. */
+  .create-main > :empty { display: none; }
+  .create-main > .create-picks {
+    flex: 0 1 auto;
+    min-height: 96px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: var(--studio-space-2);
+  }
+  .create-picks > .card { flex: none; }
+  .create-steps {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--studio-space-2);
+    flex: none;
+  }
+  .create-steps > .step { flex: 1 1 100%; min-width: 0; }
+  .create-steps > .step--pick:not([open]) { flex: 1 1 auto; }
+  .create-steps > .step--pick > summary {
+    min-height: 40px;
+    padding: var(--studio-space-2) var(--studio-space-3);
+    font-size: var(--studio-font-sm);
+    white-space: nowrap;
+  }
+  /* The starter: its chips and the Browse button share one row. */
+  .create-steps > .step--starter > summary { min-height: 40px; padding-block: var(--studio-space-2); }
+  .create-steps > .step--starter > .step-body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--studio-space-2);
+    padding-bottom: var(--studio-space-3);
+  }
+  .create-steps > .step--starter .starter-chips { flex: 1 1 0; min-width: 0; }
+  .create-steps > .step--starter > .step-body > .ds-btn { flex: none; }
+  .create-main > .create-prompt-field { flex: 1 0 auto; min-height: 200px; }
+  .create-prompt-field > .textarea { flex: 1 1 auto; min-height: 140px; resize: none; }
+}
+.result-card { display: flex; flex-direction: column; gap: var(--studio-space-2); }
+.result-card img { border-radius: var(--studio-radius-sm); }
+
+.compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--studio-space-3); }
+.compare figure { margin: 0; display: flex; flex-direction: column; gap: var(--studio-space-1); }
+.compare figcaption { font-size: var(--studio-font-xs); color: var(--studio-text-2); }
+.compare img { width: 100%; border-radius: var(--studio-radius-sm); }
+
+.crop-canvas { position: relative; touch-action: none; max-width: 640px; }
+.crop-canvas canvas { display: block; width: 100%; height: auto; border-radius: var(--studio-radius-sm); }
+.crop-handle {
+  position: absolute;
+  width: var(--studio-touch-target);
+  height: var(--studio-touch-target);
+  border: var(--studio-border-width) solid var(--studio-on-accent);
+  border-radius: var(--studio-radius-xs);
+  background: transparent;
+  padding: 0;
+  cursor: move;
+}
+.crop-handle::after {
+  content: "";
+  position: absolute;
+  inset: 35%;
+  background: var(--studio-on-accent);
+  border-radius: 2px;
+}
+
+/* ── frame from a video ────────────────────────────────────────────────── */
+
+.frame-stage video { max-width: 100%; display: block; }
+.frame-scrub { width: 100%; }
+.frame-steps { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); }
+
+/* ── toast ─────────────────────────────────────────────────────────────── */
+
+#toast-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--studio-bottom-nav-height) + var(--studio-safe-bottom) + var(--studio-space-3));
+  z-index: var(--studio-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--studio-space-2);
+  pointer-events: none;
+  padding: 0 var(--studio-space-4);
+}
+@media (min-width: 768px) {
+  #toast-root { bottom: var(--studio-space-5); }
+}
+.toast {
+  max-width: var(--studio-toast-max);
+  padding: var(--studio-space-2) var(--studio-space-4);
+  border-radius: var(--studio-radius-pill);
+  background: var(--studio-surface-3);
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-sm);
+  box-shadow: var(--studio-shadow-2);
+}
+.toast--error { background: var(--studio-status-danger-fill); color: var(--studio-on-danger); }
+
+/* ── the browser upscaler (vendored tool classes) ───────────────────────── */
+
+.hub-primary, .hub-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--studio-btn-gap);
+  min-height: var(--studio-btn-height-md);
+  padding: 0 var(--studio-btn-padding-x);
+  border-radius: var(--studio-radius-control);
+  border: var(--studio-border-width) solid var(--studio-border-strong);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  font-size: var(--studio-btn-font-size);
+  font-weight: var(--studio-weight-medium);
+  cursor: pointer;
+}
+.hub-primary {
+  background: var(--studio-accent-fill);
+  border-color: var(--studio-accent-fill);
+  color: var(--studio-on-accent);
+}
+.hub-secondary { background: var(--studio-surface-1); }
+.hub-primary:hover { background: var(--studio-accent-hover); border-color: var(--studio-accent-hover); color: var(--studio-on-accent-hover); }
+.hub-secondary:hover { background: var(--studio-surface-2); }
+
+.hub-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--studio-chip-gap);
+  min-height: var(--studio-chip-height);
+  padding: 0 var(--studio-chip-padding-x);
+  border-radius: var(--studio-radius-pill);
+  border: var(--studio-border-width) solid var(--studio-border);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-2);
+  cursor: pointer;
+  font-size: var(--studio-chip-font-size);
+  font-weight: var(--studio-weight-medium);
+}
+.hub-pill.is-on {
+  background: var(--studio-accent-soft);
+  border-color: var(--studio-accent);
+  color: var(--studio-accent-text);
+}
+
+.hub-uq-modes { display: flex; flex-direction: column; gap: var(--studio-space-2); }
+.hub-uq-mode { display: flex; flex-direction: column; gap: var(--studio-space-1); }
+.hub-uq-mode-note { color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+.hub-uq-note {
+  padding: var(--studio-space-2) var(--studio-space-3);
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-surface-2);
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-sm);
+}
+.hub-uq-size { color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+.hub-uq-cap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-3);
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-status-warn-soft);
+  color: var(--studio-status-warn);
+  font-size: var(--studio-font-sm);
+}
+.hub-uq-error {
+  padding: var(--studio-space-3);
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-status-danger-soft);
+  color: var(--studio-status-danger);
+  font-size: var(--studio-font-sm);
+}
+.hub-uq-actions { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); }
+.hub-uq-canvas { max-width: 100%; border-radius: var(--studio-radius-sm); }
+.hub-uq-licence { color: var(--studio-text-3); font-size: var(--studio-font-xs); }
+.hub-uq-picker { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); }
+
+/* ── settings screen ───────────────────────────────────────────────────── */
+
+.definition-list { display: flex; flex-direction: column; gap: var(--studio-space-2); }
+.definition-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-2) 0;
+  border-bottom: var(--studio-border-width) solid var(--studio-border);
+}
+.definition-row:last-child { border-bottom: 0; }
+.definition-term { color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+.definition-value { font-size: var(--studio-font-sm); text-align: right; }
+
+/* The bar that sticks to the bottom of the view, above the phone dock:
+   one full-width primary button and one icon button beside it, the way
+   the original's Quick screen does it. */
+.create-bar {
+  position: sticky;
+  bottom: calc(var(--studio-bottom-nav-height) + var(--studio-safe-bottom) + var(--studio-space-2));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-2) 0;
+  background: var(--studio-surface-0, var(--studio-bg, inherit));
+}
+.create-bar > .ds-btn--primary { flex: 1 1 auto; }
+/* The bar in two lines: the cost and the button on one, the one reason
+   why the clip cannot be made yet under them. */
+.create-bar--stack { flex-direction: column; align-items: stretch; gap: var(--studio-space-1); }
+.create-bar-line { display: flex; align-items: center; gap: var(--studio-space-2); width: 100%; }
+.create-bar-line > .ds-btn--primary { flex: 1 1 auto; }
+/* The one reason under the button. It is empty when there is nothing to
+   say, and it takes no room then. */
+.bar-reason { color: var(--studio-text-2); font-size: var(--studio-font-xs); }
+/* A small note in the bar, beside the button: the time it takes. */
+.bar-note {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+  text-align: right;
+}
+/* The note is a door: a tap opens the options, where the price and the
+   model are. */
+.bar-note--link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--studio-accent-text);
+  cursor: pointer;
+}
+/* A button that cannot do its work yet: it says so, and it still takes a
+   tap, so that it can say what is missing. */
+.ds-btn--not-ready { opacity: var(--studio-opacity-disabled-icon); }
+/* The pick tray: the chips above the button that sends them. */
+.pick-tray { flex-direction: column; align-items: stretch; }
+@media (min-width: 768px) { .create-bar { bottom: 0; } }
+
+/* The clip screen: the bar at the foot is sticky, so the room for it is
+   kept at the end of the page. The slots are never covered by it. */
+.animate-body {
+  padding-bottom: calc(var(--studio-bottom-nav-height) + var(--studio-safe-bottom) + 6rem);
+}
+
+/* Picture import: a tick box on each found picture. */
+.media-tile > input[type="checkbox"] { position: absolute; top: var(--studio-space-2); left: var(--studio-space-2); width: 24px; height: 24px; }
+
+/* ── the guide ─────────────────────────────────────────────────────────── */
+
+.guide-page { background: var(--studio-surface-0); }
+
+.guide-main {
+  max-width: var(--studio-reading-width);
+  margin: 0 auto;
+  padding: var(--studio-space-6) var(--studio-page-gutter) var(--studio-space-9);
+}
+
+.guide-back {
+  display: inline-block;
+  margin-bottom: var(--studio-space-4);
+  color: var(--studio-accent-text);
+  font-size: var(--studio-font-sm);
+}
+
+.guide-body { display: flex; flex-direction: column; gap: var(--studio-space-4); }
+.guide-body h1 { margin: 0; font-size: var(--studio-font-2xl); line-height: 1.2; }
+.guide-body h2 { margin: var(--studio-space-5) 0 0; font-size: var(--studio-font-xl); line-height: 1.25; }
+.guide-body h3 { margin: var(--studio-space-4) 0 0; font-size: var(--studio-font-lg); }
+.guide-body p { margin: 0; }
+.guide-body blockquote {
+  margin: 0;
+  padding: var(--studio-space-2) var(--studio-space-4);
+  border-left: 3px solid var(--studio-border-strong);
+  background: var(--studio-surface-1);
+  border-radius: var(--studio-radius-sm);
+  color: var(--studio-text-2);
+}
+.guide-body ul, .guide-body ol { margin: 0; padding-left: var(--studio-space-6); }
+.guide-body li { margin-bottom: var(--studio-space-1); }
+.guide-body code {
+  padding: 1px 5px;
+  border-radius: var(--studio-radius-xs);
+  background: var(--studio-surface-2);
+  font-family: var(--studio-font-mono);
+  font-size: var(--studio-font-sm);
+}
+.guide-body pre {
+  margin: 0;
+  padding: var(--studio-space-3);
+  overflow-x: auto;
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-2);
+}
+.guide-body pre code { padding: 0; background: none; }
+.guide-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--studio-font-sm);
+}
+.guide-body th, .guide-body td {
+  padding: var(--studio-space-2);
+  border-bottom: var(--studio-border-width) solid var(--studio-border);
+  text-align: left;
+  vertical-align: top;
+}
+.guide-body th { color: var(--studio-text-2); font-weight: var(--studio-weight-semibold); }
+.guide-body td:first-child, .guide-body th:first-child { min-width: 6em; word-break: normal; overflow-wrap: normal; hyphens: none; }
+@media (max-width: 560px) {
+  .guide-body table, .guide-body tbody, .guide-body tr, .guide-body td { display: block; width: 100%; }
+  .guide-body thead { display: none; }
+  .guide-body tr { padding: var(--studio-space-2) 0; border-bottom: var(--studio-border-width) solid var(--studio-border); }
+  .guide-body td { padding: 0 0 var(--studio-space-1); border-bottom: 0; min-width: 0; }
+  .guide-body td:first-child { font-weight: var(--studio-weight-semibold); }
+}
+.guide-body a { color: var(--studio-accent-text); }
+
+/* ── the one line above the Generate bar ───────────────────────────────── */
+
+.quick-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--studio-space-2);
+  width: 100%;
+  padding: var(--studio-space-2) var(--studio-space-3);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.quick-summary-name { color: var(--studio-text-1); font-weight: var(--studio-weight-semibold); }
+.quick-summary-dot { color: var(--studio-text-3); }
+
+/* A size chip: the shape first, the pixels second, on one line. */
+.chip--sized {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  border-radius: var(--studio-radius-pill);
+}
+.chip-label { font-weight: var(--studio-weight-medium); }
+.chip-note { color: var(--studio-text-3); font-size: var(--studio-font-xs); }
+.chip--sized.is-on .chip-note { color: var(--studio-accent-text); opacity: 0.9; }
+
+/* ── the toast, with an action ─────────────────────────────────────────── */
+
+.toast { display: flex; align-items: center; gap: var(--studio-space-3); pointer-events: auto; }
+.toast-action {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: var(--studio-weight-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ── the failures that must not be lost ────────────────────────────────── */
+
+/* The failures wait at the top of the window: they belong to no screen,
+   and they stay until the operator deals with them. */
+.failure-notices {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: var(--studio-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-3) var(--studio-space-4);
+  pointer-events: none;
+}
+.failure-notices[hidden] { display: none; }
+.failure-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--studio-space-3);
+  width: 100%;
+  max-width: var(--studio-toast-max);
+  padding: var(--studio-space-3) var(--studio-space-4);
+  border-radius: var(--studio-radius-md);
+  border: var(--studio-border-width) solid var(--studio-border);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-sm);
+  box-shadow: var(--studio-shadow-2);
+  pointer-events: auto;
+}
+.failure-notice-title { font-weight: var(--studio-weight-semibold); }
+.failure-notice-reason { color: var(--studio-text-2); }
+
+/* ── the gallery: favourites and the viewer ─────────────────────────────── */
+
+.tile-wrap { position: relative; display: flex; }
+.tile-wrap > .media-tile { flex: 1 1 auto; min-width: 0; }
+.tile-star {
+  position: absolute;
+  top: var(--studio-space-1);
+  right: var(--studio-space-1);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--studio-radius-pill);
+  box-shadow: var(--studio-shadow-1);
+  background: var(--studio-surface-1);
+}
+.tile-star .ds-icon { width: 16px; height: 16px; }
+.tile-lock {
+  position: absolute;
+  top: var(--studio-space-1);
+  left: var(--studio-space-1);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--studio-radius-pill);
+  box-shadow: var(--studio-shadow-1);
+  background: var(--studio-surface-1);
+  opacity: 0.55;
+}
+.tile-lock.is-on { opacity: 1; color: var(--studio-accent-text); }
+.tile-lock .ds-icon { width: 16px; height: 16px; }
+.prompt-tile-chip { width: 28px; height: 28px; }
+.picker-list--grid > .prompt-tile--name { padding-left: 2rem; }
+.chip-manage-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--studio-space-1);
+}
+.chip-manage-name { flex: 1 1 8rem; }
+.chip-toggle { opacity: 0.55; }
+.chip-toggle.is-on { opacity: 1; color: var(--studio-accent-text); }
+.gallery-private-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--studio-space-1);
+  margin: var(--studio-space-1) 0 var(--studio-space-2);
+  color: var(--studio-text-2);
+}
+.gallery-private-box {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-1);
+  margin-left: var(--studio-space-2);
+}
+.media-tile-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  aspect-ratio: 4 / 5;
+  background: var(--studio-media-bg);
+  padding: 2px;
+}
+.media-tile-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--studio-surface-1);
+  min-height: 0;
+}
+.media-tile-input img { width: 100%; height: 100%; object-fit: cover; }
+.media-tile-input .media-tile-play { transform: scale(0.7); }
+.media-tile-more { font-weight: 600; color: var(--studio-text-2); }
+.media-tile-where { font-weight: 600; }
+.media-tile-prompt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--studio-text-2);
+}
+
+/* The pager under the grid: the page that is on now, and the way to the
+   pages beside it. */
+.gallery-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-3) 0;
+}
+/* One page only: the pager is taken away. */
+.gallery-pager[hidden] { display: none; }
+.gallery-pager-count {
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+  white-space: nowrap;
+}
+.gallery-pager-gap {
+  color: var(--studio-text-3);
+  padding: 0 var(--studio-space-1);
+}
+
+/* The ComfyUI folder: the name of the folder under each tile, and the
+   rows that say what the picture is in the viewer. */
+.tile-folder {
+  color: var(--studio-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.comfy-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+}
+/* The ComfyUI folder is a folder of files: the queue of this studio has
+   nothing to say in it. */
+.screen.is-comfy .queue-pill { display: none; }
+.screen.is-comfy .gallery-private-toggle { display: none; }
+
+/* ── the card builder ──────────────────────────────────────────────────── */
+
+.card-builder-placeholder {
+  padding: var(--studio-space-4);
+  border: var(--studio-border-width) dashed var(--studio-border-strong);
+  border-radius: var(--studio-radius-md);
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+  text-align: center;
+}
+
+/* ── settings: the folded parts ────────────────────────────────────────── */
+
+.settings-summary {
+  color: var(--studio-text-1);
+  font-weight: var(--studio-weight-semibold);
+  cursor: pointer;
+}
+
+/* ── settings: the four groups ─────────────────────────────────────────── */
+
+/* The one line that says what happened. It never moves the layout. */
+.settings-status {
+  min-height: 1.25em;
+  font-weight: var(--studio-weight-medium);
+}
+
+/* A group is a card that opens and closes. */
+.settings-group-card > .settings-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+}
+
+.settings-group-body {
+  padding-top: var(--studio-space-3);
+}
+
+/* A card inside a group: it sits a little quieter. */
+.settings-group-body > .card {
+  padding: var(--studio-space-3);
+}
+
+/* Copy / Clear sit tight under the prompt box. */
+.prompt-tools { margin-top: calc(var(--studio-space-3) * -1); gap: var(--studio-space-1); }
+.prompt-clear { justify-content: flex-end; margin-top: var(--studio-space-1); gap: var(--studio-space-1); }
+
+/* ── the picture options: the groups of one sheet ─────────────────────── */
+
+/* The options of one picture: the groups under each other. */
+.picture-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-4);
+}
+
+/* ── settings: the first screen is a list of rows ──────────────────────── */
+
+/* The name of a group, above its rows. */
+.settings-group-head { margin-bottom: var(--studio-space-1); }
+.settings-group-heading {
+  margin: 0;
+  font-size: var(--studio-font-sm);
+  font-weight: var(--studio-weight-semibold);
+  color: var(--studio-text-2);
+}
+/* A group that waits folded: the name is the whole of it until it is
+   opened. */
+.settings-group-card--folded > .settings-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  margin-bottom: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.settings-group-card--folded > .settings-group-head::-webkit-details-marker {
+  display: none;
+}
+.settings-group-card--folded[open] > .settings-group-head {
+  margin-bottom: var(--studio-space-2);
+}
+.settings-group-card--folded > .settings-group-head::after {
+  content: '›';
+  color: var(--studio-text-3);
+  transform: rotate(90deg);
+}
+.settings-group-card--folded[open] > .settings-group-head::after {
+  transform: rotate(-90deg);
+}
+
+/* The rows of a group, one under the other. */
+.settings-rows { display: flex; flex-direction: column; }
+
+/* A row: what it is, what it is now, and the chevron that says there is
+   more behind it. The whole row is the button. */
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-3);
+  width: 100%;
+  min-height: var(--studio-touch-target);
+  padding: var(--studio-space-3) var(--studio-space-1);
+  border: 0;
+  border-bottom: var(--studio-border-width) solid var(--studio-border);
+  background: none;
+  color: var(--studio-text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.settings-row:last-child { border-bottom: 0; }
+.settings-row:hover { background: var(--studio-surface-2); }
+.settings-row-text { flex: 1 1 auto; min-width: 0; }
+.settings-row-title {
+  display: block;
+  font-weight: var(--studio-weight-medium);
+}
+.settings-row-value {
+  display: block;
+  font-size: var(--studio-font-sm);
+  color: var(--studio-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.settings-row-chevron {
+  flex: none;
+  font-size: var(--studio-font-lg);
+  line-height: 1;
+  color: var(--studio-text-3);
+}
+/* The row that cannot be taken back. */
+.settings-row--danger .settings-row-title { color: var(--studio-status-danger); }
+
+/* ── the Advisor: the words that changed ──────────────────────────────── */
+
+.advisor-diff {
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+  padding: var(--studio-space-3);
+  font-size: var(--studio-font-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The words that came: marked. The words that went: struck through. */
+.advisor-diff ins {
+  background: var(--studio-accent-soft);
+  color: var(--studio-accent-text);
+  text-decoration: none;
+  border-radius: var(--studio-radius-xs);
+  padding: 0 2px;
+}
+
+.advisor-diff del {
+  background: var(--studio-surface-2);
+  color: var(--studio-text-2);
+  border-radius: var(--studio-radius-xs);
+  padding: 0 2px;
+}
+
+.advisor-notes {
+  margin: 0;
+  padding-left: var(--studio-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-1);
+  font-size: var(--studio-font-sm);
+  color: var(--studio-text-2);
+}
+
+/* Tiny pictures in chips and pick summaries: which picture, at a glance. */
+.chip-thumb {
+  width: 28px; height: 28px; flex: none; object-fit: cover;
+  border-radius: var(--studio-radius-xs); background: var(--studio-surface-2);
+}
+.chip--removable { gap: var(--studio-space-1); padding-left: 4px; }
+.chip-number {
+  font-size: var(--studio-font-xs); font-weight: var(--studio-weight-medium);
+  color: var(--studio-text-2); white-space: nowrap;
+}
+.picker-summary { display: flex; align-items: center; gap: var(--studio-space-2); }
+
+/* Size chips carry only their name; the pixels sit behind the info button. */
+.size-head { align-items: center; gap: var(--studio-space-1); }
+.icon-btn--sm { width: 32px; height: 32px; min-height: 32px; }
+
+/* The expression row under the Character pick: the chips of the
+   operator's own list, and the way into it. The word poses under the
+   Pose pick are laid out the same way. */
+.expression-row, .word-pose-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+}
+/* The chips wrap; the button keeps its own width. */
+.expression-row > .ds-btn, .word-pose-row > .ds-btn { align-self: flex-start; }
+
+/* The label of a picker, with the small switch at its right end: the
+   words of the operator's own list, or the pictures that stand for
+   them. */
+.picker-label-line {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  min-height: var(--studio-space-5);
+}
+.picker-label-line > .field-label { flex: 1 1 auto; min-width: 0; }
+.picker-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  flex: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: var(--studio-font-xs);
+  color: var(--studio-text-2);
+}
+.picker-view-toggle:hover { color: var(--studio-text-1); }
+.picker-view-toggle-label { white-space: nowrap; }
+/* The switch itself: small, quiet until it is on, and then the accent
+   of the studio. */
+.picker-view-switch {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 18px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--studio-surface-3);
+  transition: background var(--studio-motion-fast) ease;
+}
+.picker-view-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition: transform var(--studio-motion-fast) ease;
+}
+.picker-view-toggle.is-on .picker-view-switch {
+  background: var(--studio-accent, #2F6F6B);
+}
+.picker-view-toggle.is-on .picker-view-switch::after { transform: translateX(14px); }
+.picker-view-toggle.is-on { color: var(--studio-accent-text, #2F6F6B); }
+
+/* The Character step holds one slot or two: the picture of the person,
+   the buttons that choose it, and the row of expressions under it. */
+.character-slots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-3);
+}
+.character-slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+}
+/* The quiet line that says how much room the two characters leave in
+   the picture limit. */
+.character-room { margin-top: var(--studio-space-1); }
+
+/* The expression library and the poses in words: a grid of pictures,
+   like the shelf of the prompts. The tiles carry the picture that
+   stands for the thing, or its name when it has none. */
+.expression-grid, .word-pose-grid {
+  gap: var(--studio-space-2);
+}
+.expression-entry, .word-pose-entry {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-3) var(--studio-space-4);
+}
+.expression-words, .word-pose-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-1);
+  flex: 1 1 60%;
+  min-width: 0;
+}
+/* The words of a thing, when the name is the way in: a tap on the name
+   opens the thing. */
+.expression-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.expression-label, .word-pose-label { font-weight: var(--studio-weight-medium); }
+.expression-phrase, .word-pose-phrase {
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+  overflow-wrap: anywhere;
+}
+
+/* The Pose tab holds two things: the pose pictures and the poses in
+   words. The strip says which one is open. */
+.pose-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--studio-space-2);
+}
+
+
+/* The cut of a card into panels: the picture with the lines of the cut
+   on it. The lines show where the card will be cut. */
+.pose-cut-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: var(--studio-space-2);
+}
+.pose-cut-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pose-cut-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pose-cut-lines line {
+  stroke: var(--studio-accent-text, #2F6F6B);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ── the brand ───────────────────────────────────────────────────────────── */
+
+/* The lockup: the V, then the rest of the name.
+   The mark is about one and a half times the cap height of the word, and
+   the baseline of the word sits at 78% of the height of the mark, so the
+   V stands over the word the way the signed-off lockup does. */
+.brand-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--studio-text-1);
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand-mark {
+  display: inline-block;
+  height: 1.08em;
+  width: auto;
+  position: relative;
+  top: 0.238em;
+  color: var(--studio-accent);
+}
+.brand-mark-svg { display: block; height: 100%; width: auto; }
+.brand-word {
+  margin-left: -0.12em;
+  font-weight: var(--studio-weight-semibold);
+  letter-spacing: -0.01em;
+}
+.brand-subline {
+  margin: var(--studio-space-1) 0 0;
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+}
+
+/* ── the About row and its sheet ─────────────────────────────────────────── */
+
+/* The row at the bottom of the Settings screen. */
+.settings-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--studio-space-1);
+  width: 100%;
+  padding: var(--studio-space-4);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  text-align: left;
+  cursor: pointer;
+}
+.settings-about:hover { background: var(--studio-surface-2); }
+.settings-about-title { font-weight: var(--studio-weight-semibold); }
+.settings-about-credit {
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+}
+
+/* The sheet: the name, the licence, and the ways to help. */
+.about-sheet { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+.about-head { display: flex; flex-direction: column; gap: var(--studio-space-1); }
+.about-head .brand-lockup { font-size: var(--studio-font-2xl); }
+.about-subline {
+  margin: 0;
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+}
+.about-version {
+  margin: 0;
+  color: var(--studio-text-3);
+  font-size: var(--studio-font-sm);
+}
+.about-text { margin: 0; }
+.about-fine {
+  margin: 0;
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+}
+.about-links { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); }
+.about-link { color: var(--studio-accent-text); }
+.about-mail { color: var(--studio-accent-text); }
+.about-donate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-4);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-1);
+}
+.about-donate-title { font-weight: var(--studio-weight-semibold); }
+.about-qr {
+  display: block;
+  width: 120px;
+  height: auto;
+  border-radius: var(--studio-radius-sm);
+  background: #ffffff;
+}
+
+/* ── the express setup: the walkthrough of a fresh install ───────────── */
+
+/* Where the walkthrough is: the step and its name. */
+.setup-progress {
+  margin: 0;
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+}
+
+/* The steps of the walkthrough, one under the other. */
+.setup-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-4);
+}
+
+/* What is in one step. */
+.setup-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-3);
+}
+
+/* One cloud service: its key and its two buttons. */
+.setup-service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+}
+
+/* What works now: one line per job. */
+.setup-results {
+  display: flex;
+  flex-direction: column;
+}
+
+.setup-result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-2) 0;
+  border-bottom: var(--studio-border-width) solid var(--studio-border);
+}
+
+.setup-result:last-child { border-bottom: 0; }
+.setup-result-job { color: var(--studio-text-1); }
+.setup-result-what {
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-sm);
+  text-align: right;
+}
+
+/* ── the first-run tutorial: one step at a time ───────────────────────── */
+
+/* A link to the other screen of a step: the picture that is kept is
+   made somewhere else. */
+.tutorial-link {
+  color: var(--studio-accent-text);
+  align-self: flex-start;
+}
+
+/* The small link from a service row to the provider's own console. */
+.settings-row-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--studio-text-3);
+  cursor: pointer;
+}
+.settings-row-link:hover, .settings-row-link:focus-visible { color: var(--studio-text-1); }
+
+/* ── Settings > Refusals ───────────────────────────────────────────────── */
+.settings-refusal {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  padding: var(--studio-space-3); border-radius: var(--studio-radius-md);
+  border: var(--studio-border-width) solid var(--studio-border);
+  background: var(--studio-surface-2); color: inherit; font: inherit;
+}
+.settings-refusal-title { font-weight: var(--studio-weight-semibold); }
+.settings-refusal-meaning { margin-top: var(--studio-space-1); }
+.settings-refusal-code { margin-top: var(--studio-space-1); font-size: var(--studio-font-sm); color: var(--studio-text-2); }
+
+/* Picture and video details (Gallery): dense, two columns on a wide
+   screen, so the recipe reads without scrolling. */
+.recipe-dense { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+@media (min-width: 768px) {
+  dialog.sheet.recipe-sheet { width: min(880px, 92vw); }
+  .recipe-dense {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--studio-space-2) var(--studio-space-6);
+  }
+  .recipe-dense > .field {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--studio-space-2);
+  }
+  .recipe-dense > .recipe-wide,
+  .recipe-dense > .status,
+  .recipe-dense > .field-hint,
+  .recipe-dense > video { grid-column: 1 / -1; }
+  .recipe-dense > video { max-height: 40vh; }
+}
+/* Recipes read left to right on a desk, and down on a phone. */
+.recipe-list { display: flex; flex-direction: column; gap: var(--studio-space-2); margin-top: var(--studio-space-4); }
+.recipe-list-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--studio-space-2); align-items: center; }
+.recipe-list-item .field-hint { grid-column: 1; }
+.recipe-list-open { justify-content: flex-start; padding-left: 0; font-weight: var(--studio-weight-semibold); }
+.recipe-cards { display: flex; flex-direction: column; gap: var(--studio-space-2); margin: var(--studio-space-4) 0; min-width: 0; }
+.recipe-card { display: flex; flex-direction: column; gap: var(--studio-space-2); padding: var(--studio-space-3); border: var(--studio-border-width) solid var(--studio-border); border-radius: var(--studio-radius-md); background: var(--studio-surface-1); min-width: 0; }
+.recipe-card-type { font-size: var(--studio-font-xs); font-weight: var(--studio-weight-semibold); text-transform: uppercase; color: var(--studio-text-2); }
+.recipe-card-summary { margin: 0; color: var(--studio-text-2); font-size: var(--studio-font-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recipe-inputs, .recipe-card-actions, .recipe-join-picks { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); align-items: center; }
+.recipe-needs { width: 100%; padding: var(--studio-space-2); border: var(--studio-border-width) dashed var(--studio-border-strong); border-radius: var(--studio-radius-sm); color: var(--studio-text-2); font-size: var(--studio-font-sm); }
+.recipe-frame-last, .recipe-check { display: flex; gap: var(--studio-space-2); align-items: center; }
+.recipe-arrow { align-self: center; color: var(--studio-text-3); font-size: var(--studio-font-lg); transform: rotate(90deg); }
+.recipe-thumb { width: 72px; height: 54px; object-fit: cover; border-radius: var(--studio-radius-sm); background: var(--studio-surface-2); }
+.recipe-add-choices { display: grid; gap: var(--studio-space-2); }
+.recipe-title { display: flex; align-items: center; gap: var(--studio-space-1); min-width: 0; }
+.recipe-title-text { margin: 0; font-size: var(--studio-font-md); font-weight: var(--studio-weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recipe-no-engine { margin: 0; }
+@media (min-width: 768px) {
+  .recipe-cards { flex-direction: row; align-items: stretch; overflow-x: auto; padding-bottom: var(--studio-space-2); }
+  .recipe-card { width: min(300px, 75vw); flex: 0 0 min(300px, 75vw); }
+  .recipe-arrow { flex: 0 0 auto; transform: none; }
+}
+/* A card may ask the recipe to wait after it, and keeps every result it
+   made so the operator can pick one of them. */
+.recipe-pause { display: flex; gap: var(--studio-space-2); align-items: center; font-size: var(--studio-font-sm); color: var(--studio-text-2); }
+.recipe-takes { border-top: var(--studio-border-width) solid var(--studio-border); padding-top: var(--studio-space-2); min-width: 0; }
+.recipe-takes-summary { cursor: pointer; font-size: var(--studio-font-sm); color: var(--studio-text-2); }
+.recipe-takes-list { display: flex; flex-direction: column; gap: var(--studio-space-1); margin-top: var(--studio-space-2); }
+.recipe-take { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); align-items: center; min-width: 0; }
+.recipe-take-name { font-size: var(--studio-font-sm); font-weight: var(--studio-weight-semibold); }
+.recipe-take-kept { font-size: var(--studio-font-xs); color: var(--studio-text-2); }
+.recipe-take-thumb { width: 48px; height: 36px; object-fit: cover; border-radius: var(--studio-radius-sm); background: var(--studio-surface-2); }
+.recipe-takes-picks { display: flex; flex-wrap: wrap; gap: var(--studio-space-2); align-items: center; margin-top: var(--studio-space-2); }
+/* Two results side by side: they fit a sheet on a desk and on a phone. */
+.recipe-compare { display: flex; flex-direction: column; gap: var(--studio-space-3); min-width: 0; }
+.recipe-compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--studio-space-3); }
+.recipe-compare-side { display: flex; flex-direction: column; gap: var(--studio-space-2); min-width: 0; }
+.recipe-compare-name { margin: 0; font-size: var(--studio-font-sm); font-weight: var(--studio-weight-semibold); }
+.recipe-compare-media { min-width: 0; }
+.recipe-compare-image, .recipe-compare-video { width: 100%; max-width: 100%; height: auto; object-fit: contain; border-radius: var(--studio-radius-sm); background: var(--studio-surface-2); }
+.recipe-compare-video { max-height: 40vh; }
+.recipe-compare-kept { margin: 0; font-size: var(--studio-font-sm); color: var(--studio-text-2); }
+/* The Make of the Ready card stays in sight while the card scrolls. */
+.agent-ready-host .agent-ready > .ds-btn--primary { position: sticky; bottom: 0; }
+/* A done action of the Agent: a tap shows where it happened. */
+.agent-line--link { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+/* A line that is a place is a real button, dressed as the line it was. */
+button.agent-line--link {
+  display: block;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+}
+button.agent-line--link:hover { text-decoration-style: solid; }
+/* The marks of a reply: bold, italic, code, a list and a link. */
+.agent-marked { display: flex; flex-direction: column; gap: var(--studio-space-2); }
+.agent-paragraph { margin: 0; }
+/* The list keeps its markers: the items are list items, not blocks. */
+.agent-list { margin: 0; padding-left: 1.25rem; }
+.agent-list-item { margin: 0; }
+.agent-list-item + .agent-list-item { margin-top: var(--studio-space-1); }
+.agent-bold { font-weight: var(--studio-weight-semibold); }
+.agent-italic { font-style: italic; }
+.agent-code {
+  padding: 0 0.2em;
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-surface-3);
+  font-family: var(--studio-font-mono);
+  font-size: 0.92em;
+}
+.agent-link { color: var(--studio-accent-text); text-underline-offset: 3px; }
+/* A screen named in the words: a small button that opens it. */
+.agent-chip {
+  display: inline-block;
+  margin: 0 0.15em;
+  padding: 0 var(--studio-space-2);
+  border: var(--studio-border-width) solid var(--studio-border-strong);
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-surface-3);
+  color: var(--studio-text-1);
+  font: inherit;
+  font-size: var(--studio-font-sm);
+  line-height: 1.6;
+  cursor: pointer;
+}
+.agent-chip:hover { background: var(--studio-accent-soft); }
+/* The end of a reply that was too long to show at once. */
+.agent-cut { color: var(--studio-text-2); }
+/* The Agent points at a control or Settings section: a moment's outline. */
+.agent-highlight {
+  outline: 2px solid var(--studio-accent, #2F6F6B);
+  outline-offset: 4px;
+  border-radius: var(--studio-radius-md, 8px);
+  transition: outline-color 0.3s ease;
+}
+
+/* ── the Video page: Create video, Edit video, Motion control ──────────────
+   Two columns on a desktop: the form card and the workspace (History, How
+   it works). A phone stacks them, the form first. Our tokens only. */
+
+.screen.video-page { max-width: var(--studio-content-max); }
+.video-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--studio-space-4);
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .video-columns { grid-template-columns: minmax(340px, 420px) minmax(0, 1fr); }
+}
+.video-form,
+.video-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-4);
+  background: var(--studio-surface-1);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-lg);
+  min-width: 0;
+}
+.video-workspace { min-height: 480px; }
+.video-form .animate-body { display: flex; flex-direction: column; gap: var(--studio-space-3); padding-bottom: 0; }
+.video-form .animate-body[hidden], .video-motion-soon[hidden] { display: none; }
+.video-form .card { padding: var(--studio-space-3); background: var(--studio-surface-2); }
+
+/* The tabs of the form. */
+.video-tabs { margin: calc(var(--studio-space-1) * -1) 0 0; }
+.video-tabs .tab { padding-inline: var(--studio-space-2); font-size: var(--studio-font-sm); }
+.video-soon-badge {
+  margin-left: var(--studio-space-1);
+  padding: 0 var(--studio-space-1);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-pill);
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+}
+.video-motion-soon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-6) var(--studio-space-4);
+  border: var(--studio-border-width) dashed var(--studio-border-strong);
+  border-radius: var(--studio-radius-md);
+  text-align: center;
+}
+.video-soon-title { font-size: var(--studio-font-lg); font-weight: var(--studio-weight-semibold); }
+
+/* The engine card: the engine that makes the thing, the service it runs
+   on and what it costs. Every screen that may change its engine shows this
+   card at the top of its form. */
+.engine-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--studio-space-3);
+  padding: var(--studio-space-3);
+  background: var(--studio-accent-soft);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+}
+.engine-card-words { min-width: 0; }
+.engine-card-name {
+  color: var(--studio-accent-text);
+  font-size: var(--studio-font-lg);
+  font-weight: var(--studio-weight-semibold);
+  overflow-wrap: anywhere;
+}
+.engine-card-where {
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+  overflow-wrap: anywhere;
+}
+
+/* The engine card of a card of a recipe: the same card every screen shows,
+   but small enough to sit at the top of a card of the row. */
+.recipe-engine-card {
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-2);
+}
+.recipe-engine-card .engine-card-name { font-size: var(--studio-font-sm); }
+.recipe-engine-card .ds-btn { flex: none; }
+
+/* The drop boxes: Start frame, End frame, reference media, the clip to edit. */
+.video-drop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--studio-space-2);
+}
+.video-drop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+  min-width: 0;
+  padding: var(--studio-space-3);
+  background: var(--studio-surface-2);
+  border: var(--studio-border-width) dashed var(--studio-border-strong);
+  border-radius: var(--studio-radius-md);
+}
+.video-drop--large { min-height: 140px; justify-content: center; }
+.video-drop.is-muted { opacity: 0.6; }
+.video-drop-head {
+  display: flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  min-width: 0;
+  font-weight: var(--studio-weight-medium);
+}
+.video-drop--large .video-drop-head { justify-content: center; }
+.video-drop-label { min-width: 0; flex: 1 1 auto; white-space: nowrap; }
+.video-drop-grid .video-drop-head { flex-wrap: wrap; row-gap: var(--studio-space-1); }
+.video-drop--large .video-drop-label { flex: 0 1 auto; }
+.video-drop-badge {
+  flex: none;
+  padding: 0 var(--studio-space-2);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-pill);
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+  font-weight: var(--studio-weight-normal);
+}
+.video-drop .source-picker { flex-wrap: wrap; }
+.video-drop .preview img, .video-drop .preview video { max-height: 160px; object-fit: contain; }
+.video-ref-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--studio-space-2);
+}
+.video-ref-picks .preview img, .video-ref-picks .preview video { max-height: 96px; }
+
+/* The sound pill inside the prompt box. */
+.video-sound-pills { gap: var(--studio-space-2); flex-wrap: wrap; }
+.video-sound-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--studio-space-1);
+  min-height: var(--studio-chip-height);
+  padding: 0 var(--studio-chip-padding-x);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-pill);
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+  font-size: var(--studio-chip-font-size);
+  cursor: pointer;
+}
+.video-sound-pill[aria-pressed="true"],
+.video-sound-pill[aria-expanded="true"] {
+  border-color: var(--studio-accent);
+  background: var(--studio-accent-soft);
+  color: var(--studio-accent-text);
+}
+
+/* The settings, two by two. */
+.video-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--studio-space-2);
+}
+.video-setting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-half, 2px);
+  min-width: 0;
+  padding: var(--studio-space-2) var(--studio-space-3);
+  background: var(--studio-surface-2);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+}
+.video-setting-title { color: var(--studio-text-2); font-size: var(--studio-font-xs); }
+.video-setting-value { font-weight: var(--studio-weight-medium); }
+.video-setting-select {
+  width: 100%;
+  min-height: var(--studio-control-sm, 32px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--studio-text-1);
+  font-weight: var(--studio-weight-medium);
+  cursor: pointer;
+}
+.video-setting:focus-within { border-color: var(--studio-accent); }
+
+/* The action in the form is not a sticky bar: it ends the card. */
+.video-form .create-bar { position: static; padding: 0; background: none; }
+.video-form .create-bar-line { flex-direction: column; align-items: stretch; }
+.video-form .bar-note { text-align: right; }
+.video-form .create-bar-line > .ds-btn--primary { min-height: var(--studio-btn-height-lg); }
+.video-clear-row { justify-content: space-between; }
+
+/* The workspace: History and How it works. */
+.video-segments {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: var(--studio-space-1);
+  padding: var(--studio-space-1);
+  background: var(--studio-surface-2);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+}
+.video-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--studio-space-2);
+  min-height: var(--studio-touch-target);
+  padding: 0 var(--studio-space-3);
+  border: 0;
+  border-radius: var(--studio-radius-sm);
+  background: none;
+  color: var(--studio-text-2);
+  cursor: pointer;
+}
+.video-segment[aria-selected="true"] { background: var(--studio-accent-soft); color: var(--studio-accent-text); }
+.video-workspace-panel { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+.video-history-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--studio-space-2);
+  flex-wrap: wrap;
+}
+.video-history-title {
+  color: var(--studio-text-2);
+  font-size: var(--studio-font-xs);
+  font-weight: var(--studio-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.video-history-tools { display: flex; align-items: center; gap: var(--studio-space-2); flex-wrap: wrap; }
+.video-history-filter {
+  min-height: var(--studio-btn-height-sm, 32px);
+  padding: 0 var(--studio-space-2);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-control, var(--studio-radius-sm));
+  background: var(--studio-surface-1);
+  color: var(--studio-text-1);
+}
+.video-live { display: flex; flex-direction: column; gap: var(--studio-space-3); }
+.video-live:empty { display: none; }
+.video-live .card[data-testid="animate-result"] { max-width: 520px; }
+.video-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--studio-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.video-history[data-view="list"] .video-history-grid { grid-template-columns: minmax(0, 1fr); }
+.video-history[data-view="list"] .video-history-card { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: var(--studio-space-3); }
+.video-history[data-view="list"] .video-history-media { grid-row: span 3; }
+.video-history-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--studio-space-2);
+  min-width: 0;
+  padding: 0 0 var(--studio-space-3);
+  background: var(--studio-surface-2);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  overflow: hidden;
+}
+.video-history-card > :not(.video-history-media) { margin-inline: var(--studio-space-3); }
+.video-history-card > .ds-btn { align-self: flex-start; }
+.video-history-media {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: var(--studio-media-bg);
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+}
+.video-history-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-history-badge {
+  position: absolute;
+  top: var(--studio-space-2);
+  left: var(--studio-space-2);
+  padding: 0 var(--studio-space-2);
+  border-radius: var(--studio-radius-sm);
+  background: var(--studio-surface-0);
+  color: var(--studio-text-1);
+  font-size: var(--studio-font-xs);
+  font-weight: var(--studio-weight-semibold);
+  text-transform: uppercase;
+}
+.video-history-prompt {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--studio-font-sm);
+  min-height: 1em;
+}
+.video-history-when { color: var(--studio-text-2); font-size: var(--studio-font-xs); }
+
+/* How it works: three steps. */
+.video-how { display: flex; flex-direction: column; align-items: center; gap: var(--studio-space-2); padding: var(--studio-space-6) 0; text-align: center; }
+.video-how-title { margin: 0; font-size: var(--studio-font-2xl); }
+.video-how-lead { margin: 0; color: var(--studio-text-2); }
+.video-how-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--studio-space-4);
+  width: 100%;
+  margin: var(--studio-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+@media (min-width: 768px) { .video-how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.video-how-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--studio-space-2);
+  background: var(--studio-surface-2);
+  border: var(--studio-border-width) solid var(--studio-border);
+  border-radius: var(--studio-radius-md);
+  color: var(--studio-text-2);
+}
+.video-how-step-title { font-weight: var(--studio-weight-semibold); }
+.video-ideas > summary {
+  min-height: var(--studio-touch-target);
+  display: flex;
+  align-items: center;
+  color: var(--studio-accent-text);
+  cursor: pointer;
+}
+.video-ideas > .card { margin-top: var(--studio-space-2); }
+@media (max-width: 767px) {
+  .video-how { padding: var(--studio-space-3) 0; }
+  .video-how-art { aspect-ratio: auto; height: 72px; }
+  .video-form, .video-workspace { padding: var(--studio-space-3); }
+  .video-workspace { min-height: 0; }
+}
+@media (min-width: 1024px) {
+  .video-workspace { position: sticky; top: var(--studio-space-4); max-height: calc(100vh - 2 * var(--studio-space-4)); overflow-y: auto; }
+}
+
+/* ── the Video page, phone pass ───────────────────────────────────────────
+   One short Create form: an empty box is one tap target that opens the
+   picker sheet, Sound and music is folded behind its pill, what is rarely
+   used is in More, and the workspace is a sheet of its own on a phone. */
+
+/* The header: the title, the guide and the gear in one compact row. */
+.video-header { align-items: center; }
+.video-header .screen-header-actions { flex-wrap: nowrap; flex: none; }
+.video-history-open { display: none; position: relative; }
+.video-history-running {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--studio-space-1);
+  border-radius: var(--studio-radius-pill);
+  background: var(--studio-accent);
+  color: var(--studio-surface-0);
+  font-size: var(--studio-font-xs);
+  font-weight: var(--studio-weight-semibold);
+}
+.video-history-running[hidden] { display: none; }
+
+/* An empty box: the whole box is the button. */
+.video-drop--tap { padding: 0; gap: 0; }
+.video-drop--tap > .field-hint { padding: 0 var(--studio-space-3) var(--studio-space-2); }
+.video-drop-tap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--studio-space-1);
+  width: 100%;
+  min-height: 84px;
+  padding: var(--studio-space-2);
+  border: 0;
+  border-radius: var(--studio-radius-md);
+  background: none;
+  color: var(--studio-text-1);
+  font: inherit;
+  font-weight: var(--studio-weight-medium);
+  cursor: pointer;
+}
+.video-drop-tap:hover { background: var(--studio-accent-soft); }
+.video-drop-tap .video-drop-label { flex: 0 1 auto; }
+.video-drop--large.video-drop--tap { min-height: 0; }
+.video-drop--large .video-drop-tap { min-height: 104px; }
+.video-drop--refs .video-drop-tap {
+  flex-direction: row;
+  justify-content: flex-start;
+  min-height: 48px;
+  gap: var(--studio-space-2);
+  padding: var(--studio-space-2) var(--studio-space-3);
+}
+.video-drop--refs .video-drop-tap .video-drop-label { flex: 1 1 auto; text-align: left; }
+.video-drop--refs.video-drop--tap { gap: 0; }
+.video-drop > .ds-btn { align-self: flex-start; }
+
+/* The tools under the words: Improve, the sound pills and More. */
+.prompt-tools { flex-wrap: wrap; gap: var(--studio-space-2); }
+.video-sound-pills { display: contents; }
+.bar-reason:empty { display: none; }
+
+/* The engines of a kind are chips, not ovals: a short name on a tall
+   pill reads as an egg. One line, the height of a chip. */
+@media (max-width: 640px) {
+  [data-testid="animate-choices-card"] .chip,
+  [data-testid="animate-choices-card"] .chip--sized {
+    min-height: var(--studio-chip-height);
+    height: var(--studio-chip-height);
+    padding-block: 0;
+    align-items: center;
+  }
+}
+
+/* The label of a box in a grid says the box in two lines when the box
+   is half a phone wide. It wraps, and it sits in the middle. */
+.video-drop-grid .video-drop-label {
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  /* The big box is the clip to edit: it needs room, not a page of it. */
+  .video-drop--large { min-height: 96px; }
+  .video-drop--large .video-drop-tap { min-height: 96px; }
+  /* The boxes of a grid are half a phone wide: they stay tight. */
+  .video-drop-grid .video-drop { padding: var(--studio-space-2); }
+  .video-drop-grid .video-drop--tap { padding: 0; }
+  .video-drop-grid .video-drop-tap { padding: var(--studio-space-2); min-height: 64px; }
+  /* The form of a phone is a column of tight cards. */
+  .video-form .card { padding: var(--studio-space-2); gap: var(--studio-space-2); }
+  .video-form .animate-body { gap: var(--studio-space-2); }
+  .engine-card { padding: var(--studio-space-2); }
+  .video-setting { padding: var(--studio-space-2); }
+}
+
+@media (max-width: 1023px) {
+  .video-header .screen-subtitle { display: none; }
+  .video-history-open { display: inline-flex; }
+  .video-workspace { display: none; }
+}
+
+/* ── the title card ─────────────────────────────────────────────────────── */
+
+/* The engine card of the title card screen is the card of every screen
+   now: the same box, the same two lines, the same Change. The screen keeps
+   its own name on it, for the one rule of its own: the Change button keeps
+   its room, and the name of the service takes the rest of the card. */
+.title-card-engine .ds-btn { flex: none; }
+
+/* The four ideas: one row that scrolls on a phone, so that the words of
+   the box are never pushed out of sight. */
+.title-card-ideas {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: var(--studio-space-1);
+}
+.title-card-ideas::-webkit-scrollbar { display: none; }
+
+/* The shape of the card: wide or tall. */
+.title-card-shape {
+  display: flex;
+  gap: var(--studio-space-2);
+}
+.title-card-shape > .ds-btn { flex: 1 1 0; justify-content: center; }
+.title-card-shape > .ds-btn.is-on {
+  background: var(--studio-accent-soft);
+  border-color: var(--studio-accent-text);
+  color: var(--studio-accent-text);
+}
+
+/* The card plays in a frame of its own. The frame keeps its own size, and
+   the box around it is as big as the card and no bigger. */
+.title-card-stage {
+  width: 100%;
+  border-radius: var(--studio-radius-md);
+  overflow: hidden;
+  background: var(--studio-surface-2);
+}
+.title-card-stage > iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+}
+
+/* The clip that came out of the card. */
+.title-card-clip {
+  display: block;
+  width: 100%;
+  border-radius: var(--studio-radius-md);
+  background: var(--studio-surface-2);
+}

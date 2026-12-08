@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "id": "wavespeed",
+  "display_name": "WaveSpeed",
+  "base_url": "https://api.wavespeed.ai/api/v3",
+  "key_account": "WAVESPEED_API_KEY",
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer ",
+  "key_check_path": "/balance",
+  "static_headers": {},
+  "enabled": false,
+  "allow_private_network": false,
+  "timeout_s": 1800,
+  "poll_interval_s": 3,
+  "max_request_body_bytes": 36700160,
+  "cost_unknown": false,
+  "max_parallel": 2,
+  "error_map": {
+    "401": {
+      "code": "connector_unauthorized",
+      "message": "The WaveSpeed key was refused."
+    },
+    "403": {
+      "code": "connector_unauthorized",
+      "message": "WaveSpeed refused this Mac: check the key's IP limits."
+    },
+    "429": {
+      "code": "connector_busy",
+      "message": "WaveSpeed is busy. Try again in a minute."
+    }
+  },
+  "operations": [
+    {
+      "operation": "t2i",
+      "media_type": "image",
+      "submission_mode": "sync",
+      "models": [
+        {
+          "id": "google/nano-banana-2.1/text-to-image",
+          "engine_id": "nano_banana_21",
+          "label": "Nano Banana 2.1",
+          "aspect_ratios": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16"
+          ],
+          "default_aspect_ratio": "1:1"
+        }
+      ],
+      "inputs": [],
+      "submit_method": "POST",
+      "submit_path": "/google/nano-banana-2.1/text-to-image",
+      "request_template": {
+        "prompt": "{prompt}",
+        "aspect_ratio": "{aspect_ratio}",
+        "output_format": "png",
+        "enable_sync_mode": true,
+        "enable_base64_output": true
+      },
+      "inline_base64_selector": "data.outputs.0",
+      "result_selectors": {},
+      "usage_cost_selector": null,
+      "download_url_selector": null,
+      "download_policy": {
+        "allowed_hosts": [
+          "api.wavespeed.ai"
+        ],
+        "max_bytes": 20971520,
+        "media_types": [
+          "image/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {
+          "google/nano-banana-2.1/text-to-image": 400000000
+        },
+        "ticks_per_second_by_model_resolution": {},
+        "min_billable_ticks": 0
+      }
+    },
+    {
+      "operation": "edit",
+      "media_type": "image",
+      "submission_mode": "sync",
+      "models": [
+        {
+          "id": "google/nano-banana-2.1/edit",
+          "engine_id": "nano_banana_21_edit",
+          "label": "Nano Banana 2.1 Edit",
+          "aspect_ratios": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16"
+          ],
+          "default_aspect_ratio": "1:1"
+        }
+      ],
+      "inputs": [
+        {
+          "role": "reference_image",
+          "required": true,
+          "max_count": 4,
+          "normalize_image": "png"
+        }
+      ],
+      "submit_method": "POST",
+      "submit_path": "/google/nano-banana-2.1/edit",
+      "request_template": {
+        "prompt": "{prompt}",
+        "images": "{input.reference_image.data_urls}",
+        "aspect_ratio": "{aspect_ratio}",
+        "output_format": "png",
+        "enable_sync_mode": true,
+        "enable_base64_output": true
+      },
+      "inline_base64_selector": "data.outputs.0",
+      "result_selectors": {},
+      "usage_cost_selector": null,
+      "download_url_selector": null,
+      "download_policy": {
+        "allowed_hosts": [
+          "api.wavespeed.ai"
+        ],
+        "max_bytes": 20971520,
+        "media_types": [
+          "image/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {
+          "google/nano-banana-2.1/edit": 480000000
+        },
+        "ticks_per_second_by_model_resolution": {},
+        "min_billable_ticks": 0
+      }
+    }
+  ]
+}

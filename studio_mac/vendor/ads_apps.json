@@ -1,0 +1,926 @@
+{
+  "photo": [
+    {
+      "id": "ad-static-ad",
+      "name": "Static Ad",
+      "summary": "Your product on a clean ad layout, with room for a headline.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "backdrop",
+          "type": "select",
+          "label": "Backdrop",
+          "default": "The backdrop is a clean white sweep.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The backdrop is a clean white sweep.",
+              "label": "White sweep"
+            },
+            {
+              "value": "The backdrop is a soft grey paper.",
+              "label": "Grey paper"
+            },
+            {
+              "value": "The backdrop is a warm sand-coloured wall.",
+              "label": "Sand wall"
+            },
+            {
+              "value": "The backdrop is a deep blue colour block.",
+              "label": "Blue block"
+            }
+          ]
+        },
+        {
+          "id": "mood",
+          "type": "select",
+          "label": "Mood",
+          "default": "The mood is calm and premium.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The mood is calm and premium.",
+              "label": "Calm"
+            },
+            {
+              "value": "The mood is bright and playful.",
+              "label": "Bright"
+            },
+            {
+              "value": "The mood is crisp and confident.",
+              "label": "Crisp"
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "type": "text",
+          "label": "Headline",
+          "required": true,
+          "default": "NEW SEASON",
+          "help": "Six words or fewer. It is set exactly as you type it."
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A clean advertisement layout for the product from <ref_image_0>. The product stands large and sharp, with plenty of empty space beside it for a headline. {backdrop} {mood} A headline reading \"{headline}\" sits at the top in a plain sans-serif face, high contrast, spelled exactly like that. The light is soft and even, with a gentle shadow under the product and a faint rim light along its far edge. The camera looks straight on from slightly above, everything sharp from front to back. Keep the product as it is: same shape, same colours, same label and logo. No extra text, no price, no invented badges. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-lifestyle-shot",
+      "name": "Lifestyle Shot",
+      "summary": "Your product used in a real moment, in an editorial style.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "setting",
+          "type": "select",
+          "label": "Setting",
+          "default": "The scene is a sunlit kitchen at home.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The scene is a sunlit kitchen at home.",
+              "label": "Kitchen"
+            },
+            {
+              "value": "The scene is a quiet office desk.",
+              "label": "Office"
+            },
+            {
+              "value": "The scene is a busy city street.",
+              "label": "Street"
+            },
+            {
+              "value": "The scene is a park on a windy day.",
+              "label": "Park"
+            }
+          ]
+        },
+        {
+          "id": "moment",
+          "type": "select",
+          "label": "Moment",
+          "default": "The moment is an ordinary morning.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The moment is an ordinary morning.",
+              "label": "Morning"
+            },
+            {
+              "value": "The moment is a slow weekend afternoon.",
+              "label": "Afternoon"
+            },
+            {
+              "value": "The moment is the end of a long day.",
+              "label": "Evening"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "An editorial photograph of the product from <ref_image_0> being used in a real moment. A person holds it and uses it, hands and fingers natural, the face not the focus. {setting} {moment} The light is natural and warm, coming from a window. The camera is close but not too close, with a shallow depth of field so the room stays soft. The product is clearly readable: same shape, same colours, same label and logo. No text, no stickers, no watermarks. {details}"
+        }
+      ]
+    }
+  ],
+  "video": [
+    {
+      "id": "ad-singing-ads",
+      "name": "Singing Ad",
+      "summary": "A presenter sings a short jingle about your product to camera.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "place",
+          "type": "select",
+          "label": "Place",
+          "default": "The place is a bright kitchen.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The place is a bright kitchen.",
+              "label": "Kitchen"
+            },
+            {
+              "value": "The place is a sunny street.",
+              "label": "Street"
+            },
+            {
+              "value": "The place is a small studio.",
+              "label": "Studio"
+            },
+            {
+              "value": "The place is a shop floor.",
+              "label": "Shop"
+            }
+          ]
+        },
+        {
+          "id": "mood",
+          "type": "select",
+          "label": "Mood",
+          "default": "The mood is joyful and warm.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The mood is joyful and warm.",
+              "label": "Joyful"
+            },
+            {
+              "value": "The mood is playful and bright.",
+              "label": "Playful"
+            },
+            {
+              "value": "The mood is sincere and calm.",
+              "label": "Sincere"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A cheerful advertisement clip. A warm, natural person stands in front of the camera and sings a short original jingle about the product from <ref_image_0>: two rhyming lines that name one benefit, the words clear and matched to the mouth. {place} {mood} The camera starts on a medium close-up of the singer, cuts to a quick close view of the product in their hands, pulls back to a wider shot with a few people smiling out of focus behind, and ends on a close hero view of the product. The light is bright and natural, coming from the side. The sound is the singer's own voice with a little room sound behind it. No backing track and no known tune. Keep the product as it is in the picture: same shape, same colours, same label and logo. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-ugc-selfie",
+      "name": "UGC Selfie",
+      "summary": "A creator films a selfie with your product, phone-camera look.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "place",
+          "type": "select",
+          "label": "Place",
+          "default": "The place is a bedroom.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The place is a bedroom.",
+              "label": "Bedroom"
+            },
+            {
+              "value": "The place is a kitchen.",
+              "label": "Kitchen"
+            },
+            {
+              "value": "The place is a car.",
+              "label": "Car"
+            },
+            {
+              "value": "The place is a bathroom.",
+              "label": "Bathroom"
+            }
+          ]
+        },
+        {
+          "id": "energy",
+          "type": "select",
+          "label": "Energy",
+          "default": "The energy is chatty and relaxed.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The energy is chatty and relaxed.",
+              "label": "Chatty"
+            },
+            {
+              "value": "The energy is excited and upbeat.",
+              "label": "Excited"
+            },
+            {
+              "value": "The energy is plain and honest.",
+              "label": "Plain"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A short clip that looks like a phone selfie. A real person holds the product from <ref_image_0> close to their face and talks straight into the phone camera about why they like it. The face is lit by the screen and the room, with mild grain and a little motion blur. {place} {energy} The camera is the front phone camera, slightly wide, held at arm's length with small hand movements, one take without cuts. The light is the room's own light, flat and imperfect. The sound is the person's voice and the room behind it, no music. The label and logo on the product stay sharp, and the hands look natural. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-talking-object",
+      "name": "Talking Object",
+      "summary": "Your product comes alive and talks to the viewer.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "place",
+          "type": "select",
+          "label": "Place",
+          "default": "The place is a kitchen counter.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The place is a kitchen counter.",
+              "label": "Counter"
+            },
+            {
+              "value": "The place is a shop shelf.",
+              "label": "Shelf"
+            },
+            {
+              "value": "The place is a worktop by a window.",
+              "label": "Worktop"
+            },
+            {
+              "value": "The place is a plain studio shelf.",
+              "label": "Studio"
+            }
+          ]
+        },
+        {
+          "id": "voice",
+          "type": "select",
+          "label": "Voice",
+          "default": "The voice is bright and cheeky.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The voice is bright and cheeky.",
+              "label": "Cheeky"
+            },
+            {
+              "value": "The voice is warm and friendly.",
+              "label": "Warm"
+            },
+            {
+              "value": "The voice is calm and dry.",
+              "label": "Dry"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A clip where the product from <ref_image_0> comes alive and talks to the viewer. It stays the product of the picture, with the same shape, the same colours, the same label and logo, and it gains a friendly cartoon face that speaks with accurate lip movement. {place} {voice} The character spots the viewer, tells one self-aware joke, gives the one benefit that matters, and finishes on a confident little pose. The camera stays at eye level and pushes in slowly. The light is ordinary daylight from the room. The sound is the voice of the character and the room around it, no music and no known tune. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-micro-drama",
+      "name": "Micro Drama",
+      "summary": "A short emotional story where your product turns the moment around.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "problem",
+          "type": "select",
+          "label": "Problem",
+          "default": "A parent looks tired at the end of a long day.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "A parent looks tired at the end of a long day.",
+              "label": "Tired parent"
+            },
+            {
+              "value": "A deadline has just been missed in the office.",
+              "label": "Missed deadline"
+            },
+            {
+              "value": "A queue in the shop is not moving.",
+              "label": "Long queue"
+            },
+            {
+              "value": "A child will not settle down to sleep.",
+              "label": "Restless child"
+            }
+          ]
+        },
+        {
+          "id": "tone",
+          "type": "select",
+          "label": "Tone",
+          "default": "The tone is warm and hopeful.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The tone is warm and hopeful.",
+              "label": "Warm"
+            },
+            {
+              "value": "The tone is quiet and tender.",
+              "label": "Quiet"
+            },
+            {
+              "value": "The tone is tense, then relieved.",
+              "label": "Tense"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A vertical short film in four beats. {problem} A close reaction shot, tight on a face. The product from <ref_image_0> comes into the scene without any fuss and turns the moment around. The tension breaks, the faces soften, and the product is left alone in a clear hero view. {tone} The camera is handheld with slow push-ins and a shallow focus, the light is soft and practical, the colour grade a little muted. The sound is room tone and one short line of dialogue where the story turns. Keep the product as it is in the picture. No health, money or safety claims, and nothing frightening. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-inside-the-body",
+      "name": "Inside the Body",
+      "summary": "A playful animated journey inside the body, showing what your product does.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "journey",
+          "type": "select",
+          "label": "Journey",
+          "default": "The journey runs along a warm pink bloodstream.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The journey runs along a warm pink bloodstream.",
+              "label": "Bloodstream"
+            },
+            {
+              "value": "The journey crosses a field of soft blue cells.",
+              "label": "Cells"
+            },
+            {
+              "value": "The journey travels down a gentle winding tunnel.",
+              "label": "Tunnel"
+            }
+          ]
+        },
+        {
+          "id": "feeling",
+          "type": "select",
+          "label": "Feeling",
+          "default": "The feeling is awake and energised.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The feeling is awake and energised.",
+              "label": "Energised"
+            },
+            {
+              "value": "The feeling is calm and rested.",
+              "label": "Rested"
+            },
+            {
+              "value": "The feeling is light and clear.",
+              "label": "Light"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A playful animated clip that goes inside a body and shows, in simple friendly images, what the product from <ref_image_0> does. Cute rounded cells and molecules ride along like a slow fairground ride, over warm translucent surfaces with a soft glow. {journey} {feeling} The camera glides after them, then pulls back out to a clear hero view of the product on a table. The sound is a friendly narrator and soft whooshes. Nothing gory: no wounds, no needles, no organs in distress. It shows a feeling, not a treatment, and makes no claim that it cures anything. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-doll-story",
+      "name": "Doll Story",
+      "summary": "Collectible dolls in a pastel world find your product.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "world",
+          "type": "select",
+          "label": "World",
+          "default": "The world is a pastel sweet shop.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The world is a pastel sweet shop.",
+              "label": "Sweet shop"
+            },
+            {
+              "value": "The world is a tiny pastel bedroom.",
+              "label": "Bedroom"
+            },
+            {
+              "value": "The world is a mint and pink garden.",
+              "label": "Garden"
+            }
+          ]
+        },
+        {
+          "id": "feeling",
+          "type": "select",
+          "label": "Feeling",
+          "default": "The feeling is cosy and pleased.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The feeling is delighted and sweet.",
+              "label": "Delighted"
+            },
+            {
+              "value": "The feeling is cosy and pleased.",
+              "label": "Cosy"
+            },
+            {
+              "value": "The feeling is surprised and happy.",
+              "label": "Surprised"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A clip that looks like the best of toy photography. Two or three collectible vinyl dolls live in a tiny pastel world and find the product from <ref_image_0>, scaled to their size but with the same colours, the same shape and the same logo. They are delighted by it and pass it between them. {world} {feeling} The camera uses a macro lens with a very shallow focus, soft diffused light and shiny plastic highlights, the movement slow and careful, with sparkly bokeh behind. The sound is a quiet room, tiny taps and the dolls talking, no music. The product stays recognisable throughout. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-crochet-story",
+      "name": "Crochet Story",
+      "summary": "A knitted world where a yarn character uses your product.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "world",
+          "type": "select",
+          "label": "World",
+          "default": "The world is a woolly forest of soft stitches.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The world is a woolly forest of soft stitches.",
+              "label": "Forest"
+            },
+            {
+              "value": "The world is a tiny knitted kitchen.",
+              "label": "Kitchen"
+            },
+            {
+              "value": "The world is a workshop of buttons and needles.",
+              "label": "Workshop"
+            }
+          ]
+        },
+        {
+          "id": "feeling",
+          "type": "select",
+          "label": "Feeling",
+          "default": "The feeling is cosy and warm.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The feeling is cosy and warm.",
+              "label": "Cosy"
+            },
+            {
+              "value": "The feeling is patient and gentle.",
+              "label": "Patient"
+            },
+            {
+              "value": "The feeling is pleased and satisfied.",
+              "label": "Pleased"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A handmade clip in a world made of yarn. The product from <ref_image_0> stays real: the same shape, the same colours and the same label as in the picture. Every other thing in the world is knitted or crocheted, with stitches, fibres, felt patches and button eyes. The clip opens on the product, already in the first frame, sharp and warmly lit, and a small yarn character sets out to find it. {world} {feeling} The woolly world moves around the product while the product itself stays still and unchanged. The movement is stop-motion, a little uneven, as if filmed on fewer frames, with a macro-lens depth of field. The sound is soft wool rustling and needles clicking, no music and nobody speaking. The last beat holds on the product in a clear hero view, still and well lit for the final second. No words, captions or logos appear on screen. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-claymation-story",
+      "name": "Claymation Story",
+      "summary": "Clay figures on tiny sets tell a small story with your product.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "set",
+          "type": "select",
+          "label": "Set",
+          "default": "The set is a miniature kitchen.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The set is a miniature kitchen.",
+              "label": "Kitchen"
+            },
+            {
+              "value": "The set is a tiny workshop bench.",
+              "label": "Workshop"
+            },
+            {
+              "value": "The set is a pocket-sized garden.",
+              "label": "Garden"
+            }
+          ]
+        },
+        {
+          "id": "mood",
+          "type": "select",
+          "label": "Mood",
+          "default": "The mood is cheerful and busy.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The mood is cheerful and busy.",
+              "label": "Busy"
+            },
+            {
+              "value": "The mood is warm and homely.",
+              "label": "Homely"
+            },
+            {
+              "value": "The mood is playful and silly.",
+              "label": "Silly"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A claymation stop-motion clip. Every figure and every prop is shaped by hand from clay, and the fingerprints and the tool marks are still on it. The movement is a little jerky, as if filmed frame by frame. A small clay figure is hard at work on something, and the product from <ref_image_0>, made of clay too but plainly the same product, with the same colours and the same logo, helps out. {set} {mood} The camera stays close, on a miniature set lit by a small warm lamp, with a shallow focus like a macro lens. The sound is soft room tone and the tiny taps of clay, no music. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-cartoon-story",
+      "name": "Cartoon Story",
+      "summary": "Bright 3D cartoon characters tell a simple story with your product.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "world",
+          "type": "select",
+          "label": "World",
+          "default": "The world is a bright little city street.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The world is a bright little city street.",
+              "label": "Street"
+            },
+            {
+              "value": "The world is a cosy village square.",
+              "label": "Village"
+            },
+            {
+              "value": "The world is a playful workshop.",
+              "label": "Workshop"
+            }
+          ]
+        },
+        {
+          "id": "mood",
+          "type": "select",
+          "label": "Mood",
+          "default": "The mood is funny and warm.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The mood is funny and warm.",
+              "label": "Funny"
+            },
+            {
+              "value": "The mood is bright and celebratory.",
+              "label": "Celebratory"
+            },
+            {
+              "value": "The mood is gentle and kind.",
+              "label": "Kind"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A polished 3D animated clip. Big readable cartoon characters, rounded stylised sets, saturated colour and soft global light. A little character runs into a little difficulty, and the product from <ref_image_0>, in its real colours with the same logo shape, solves it in a cheerful way, and everyone celebrates at the end. {world} {mood} The camera moves gently, with a small low-angle reveal of the product, and no fast shaking. The sound is characters talking and small everyday noises, no music. The last shot holds the product in full view. {details}"
+        }
+      ]
+    },
+    {
+      "id": "ad-cinematic-story",
+      "name": "Cinematic Story",
+      "summary": "Film-grade brand storytelling, with your product as the hero.",
+      "group": "Ads",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "image",
+          "label": "Product photo",
+          "required": true
+        },
+        {
+          "id": "scale",
+          "type": "select",
+          "label": "Scale",
+          "default": "The scale is a vast empty hall.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The scale is a vast empty hall.",
+              "label": "Hall"
+            },
+            {
+              "value": "The scale is a rain-slick city street at night.",
+              "label": "Street"
+            },
+            {
+              "value": "The scale is a desert plain at dusk.",
+              "label": "Desert"
+            }
+          ]
+        },
+        {
+          "id": "tone",
+          "type": "select",
+          "label": "Tone",
+          "default": "The tone is cold and epic.",
+          "options": [
+            {
+              "value": "",
+              "label": "Any"
+            },
+            {
+              "value": "The tone is cold and epic.",
+              "label": "Epic"
+            },
+            {
+              "value": "The tone is warm and human.",
+              "label": "Human"
+            },
+            {
+              "value": "The tone is dark and mysterious.",
+              "label": "Mysterious"
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "type": "text",
+          "label": "Extra direction",
+          "help": "Added at the end of the app's prompt."
+        }
+      ],
+      "templates": [
+        {
+          "input": "details",
+          "template": "A film-grade brand film. The product from <ref_image_0> stands alone in the space from the first second, already in the frame and lit cleanly: the same shape, the same colours and the same label as in the picture. {scale} {tone} One slow camera move carries the whole clip, a long steady push in, and it ends on the product, large and sharp in the centre. The light is volumetric, with haze and dust in the beam, and the frame is wide with a soft flare. The colour grade leans teal in the shadows and warm in the highlights. The sound is deep room tone and a low swell, no melody. The final second holds still on the product, well lit and alone in the shot. No words, captions or logos appear on screen. {details}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "picture_from_words",
+    "name": "Make a picture from words",
+    "words": [
+      "make a picture",
+      "new picture",
+      "picture from words",
+      "generate an image",
+      "make an image",
+      "draw a picture",
+      "picture"
+    ],
+    "screen": "#create",
+    "capabilities": [
+      "t2i"
+    ],
+    "default": "t2i"
+  },
+  {
+    "id": "picture_from_a_picture",
+    "name": "Make a new picture from one you have",
+    "words": [
+      "new picture from this one",
+      "start from this picture",
+      "start from a picture",
+      "another version of this picture",
+      "variation of a picture"
+    ],
+    "screen": "#create",
+    "mode": "picture",
+    "choice": "edit",
+    "capabilities": [
+      "edit"
+    ],
+    "how": "Create > Start from this: pick the picture, then say what the new one should be.",
+    "default": "edit"
+  },
+  {
+    "id": "picture_edit",
+    "name": "Change a picture",
+    "words": [
+      "edit a picture",
+      "edit the picture",
+      "change a picture",
+      "change the picture",
+      "edit a photo",
+      "photo edit",
+      "redraw"
+    ],
+    "screen": "#photo-edits",
+    "mode": "free",
+    "capabilities": [
+      "edit"
+    ],
+    "default": "edit"
+  },
+  {
+    "id": "picture_remove",
+    "name": "Take something out of a picture",
+    "words": [
+      "remove from the picture",
+      "take out of the picture",
+      "erase from the photo",
+      "remove from the photo",
+      "remove an object",
+      "take it out of the picture",
+      "remove the person"
+    ],
+    "screen": "#photo-edits",
+    "mode": "remove",
+    "capabilities": [
+      "edit"
+    ],
+    "how": "Photo edits > Remove an object: say what to take out of the picture.",
+    "default": "edit"
+  },
+  {
+    "id": "picture_new_style",
+    "name": "Give a picture a new style",
+    "words": [
+      "make it a cartoon",
+      "as a cartoon",
+      "as anime",
+      "watercolor",
+      "oil painting",
+      "change the style of the picture",
+      "picture style"
+    ],
+    "screen": "#photo-edits",
+    "mode": "cartoon",
+    "capabilities": [
+      "edit"
+    ],
+    "how": "Photo edits > Change the style: pick a look or an artist, or name another style.",
+    "default": "edit"
+  },
+  {
+    "id": "picture_expression",
+    "name": "Change the expression",
+    "words": [
+      "change the expression",
+      "make them smile",
+      "make her smile",
+      "make him smile",
+      "make them laugh",
+      "look serious"
+    ],
+    "screen": "#photo-edits",
+    "mode": "expression",
+    "capabilities": [
+      "edit"
+    ],
+    "how": "Photo edits > Change expression: pick an expression or type one.",
+    "default": "edit"
+  },
+  {
+    "id": "picture_hair",
+    "name": "Change the hair colour",
+    "words": [
+      "hair colour",
+      "hair color",
+      "change the hair",
+      "dye the hair",
+      "new hair colour"
+    ],
+    "screen": "#photo-edits",
+    "mode": "hair",
+    "capabilities": [
+      "edit"
+    ],
+    "how": "Photo edits > Hair colour: pick a colour or type one.",
+    "default": "edit"
+  },
+  {
+    "id": "picture_restore",
+    "name": "Restore an old picture",
+    "words": [
+      "restore an old photo",
+      "restore the picture",
+      "fix scratches",
+      "old photo",
+      "colourise",
+      "colorize"
+    ],
+    "screen": "#photo-edits",
+    "mode": "restore",
+    "capabilities": [
+      "edit"
+    ],
+    "how": "Photo edits > Restore old picture: fixes scratches and adds colour.",
+    "default": "edit"
+  },
+  {
+    "id": "clip_from_words",
+    "name": "Make a clip from words",
+    "words": [
+      "make a clip",
+      "animate a clip",
+      "new clip",
+      "clip from words",
+      "make a video",
+      "video from words",
+      "clip"
+    ],
+    "screen": "#animate",
+    "mode": "t2v",
+    "capabilities": [
+      "t2v"
+    ],
+    "default": "t2v"
+  },
+  {
+    "id": "clip_from_picture",
+    "name": "Make a clip from a picture",
+    "words": [
+      "animate a picture",
+      "animate this picture",
+      "clip from a picture",
+      "make a clip from a picture",
+      "picture to clip",
+      "turn a picture into a clip"
+    ],
+    "screen": "#animate",
+    "mode": "i2v",
+    "capabilities": [
+      "i2v"
+    ],
+    "default": "i2v"
+  },
+  {
+    "id": "first_last_frame",
+    "name": "Make a clip from a first and a last picture",
+    "words": [
+      "first and last frame",
+      "first and last picture",
+      "start and end frame",
+      "first last frame"
+    ],
+    "screen": "#animate",
+    "mode": "first_last",
+    "capabilities": [
+      "first_last"
+    ],
+    "default": "first_last"
+  },
+  {
+    "id": "clip_with_references",
+    "name": "Keep the same character in a clip",
+    "words": [
+      "same character",
+      "reference pictures",
+      "with references",
+      "keep the same person",
+      "consistent character"
+    ],
+    "screen": "#animate",
+    "mode": "refs",
+    "capabilities": [
+      "refs"
+    ],
+    "how": "To animate a character from a reference card: Animate > the references mode, pick the card as a reference picture (not the start frame), and say 'Preserve the exact facial identity, body proportions and appearance from <Picture 1>' plus what they wear.",
+    "default": "refs"
+  },
+  {
+    "id": "character_swap",
+    "name": "Put another person in the clip",
+    "words": [
+      "character swap",
+      "swap the person",
+      "replace the person",
+      "face swap",
+      "swap",
+      "put another person in the clip",
+      "put a person in the clip"
+    ],
+    "screen": "#edit-video",
+    "choice": "character_swap",
+    "capabilities": [
+      "replace"
+    ],
+    "how": "Edit video > Character swap: the picture you pick is the person you want in the clip.",
+    "also": [
+      {
+        "capability": "restyle",
+        "connector": "xai_grok",
+        "engine": "standard",
+        "label": "Grok edit",
+        "how": "Edit video > Change with words (Grok edit): say 'replace <who> with <new person>'. Grok's edit takes no reference picture; describe the new person in words."
+      }
+    ],
+    "default": "replace"
+  },
+  {
+    "id": "change_clip_with_words",
+    "name": "Change the clip with words",
+    "words": [
+      "change the clip with words",
+      "change a clip with words",
+      "say what to change",
+      "change with words",
+      "words change"
+    ],
+    "screen": "#edit-video",
+    "choice": "words_change",
+    "capabilities": [
+      "restyle"
+    ],
+    "how": "Edit video > Change with words: say what should change; the rest of the clip stays.",
+    "default": "restyle"
+  },
+  {
+    "id": "extend",
+    "name": "Carry the clip on",
+    "words": [
+      "extend the clip",
+      "continue the clip",
+      "carry on",
+      "make it longer"
+    ],
+    "screen": "#edit-video",
+    "mode": "extend",
+    "capabilities": [
+      "extend"
+    ],
+    "default": "extend"
+  },
+  {
+    "id": "motion_reference",
+    "name": "Give a picture the moves of a clip",
+    "words": [
+      "motion reference",
+      "the moves of the clip",
+      "picture does the moves",
+      "your picture does the moves"
+    ],
+    "screen": "#edit-video",
+    "mode": "motion_ref",
+    "capabilities": [
+      "motion_ref"
+    ],
+    "how": "Edit video > More > Motion reference: your picture does the moves of the clip, in its own scene.",
+    "default": "motion_ref"
+  },
+  {
+    "id": "upscale",
+    "name": "Make it bigger",
+    "words": [
+      "upscale",
+      "make it bigger",
+      "bigger picture",
+      "higher resolution",
+      "enlarge"
+    ],
+    "screen": "#upscale",
+    "capabilities": [
+      "browser_upscale",
+      "image_upscale"
+    ],
+    "default": "browser_upscale"
+  },
+  {
+    "id": "upscale_clip",
+    "name": "Make the clip bigger",
+    "words": [
+      "upscale the clip",
+      "make the clip bigger",
+      "bigger clip",
+      "higher resolution clip"
+    ],
+    "screen": "#edit-video",
+    "mode": "upscale",
+    "capabilities": [
+      "upscale"
+    ],
+    "how": "Edit video > More > Upscale clip: the clip is made bigger.",
+    "default": "upscale"
+  },
+  {
+    "id": "add_sound",
+    "name": "Add sound to a clip",
+    "words": [
+      "add sound",
+      "soundtrack",
+      "add music to a clip",
+      "put sound on a clip",
+      "mix sound into a clip"
+    ],
+    "screen": "#add-sound",
+    "capabilities": [
+      "add_sound"
+    ],
+    "default": "add_sound"
+  },
+  {
+    "id": "sound_for_clip",
+    "name": "Make a soundtrack for a clip",
+    "words": [
+      "make sound for the clip",
+      "soundtrack for this clip",
+      "generate sound for a clip",
+      "sound for the clip",
+      "make a soundtrack"
+    ],
+    "screen": "#edit-video",
+    "mode": "audio",
+    "capabilities": [
+      "audio"
+    ],
+    "how": "Edit video > More > Sound: the clip gets a soundtrack of its own.",
+    "default": "audio"
+  },
+  {
+    "id": "join",
+    "name": "Join clips into one",
+    "words": [
+      "join clips",
+      "join the clips",
+      "put clips together",
+      "stitch clips"
+    ],
+    "screen": "#edit-video",
+    "mode": "join",
+    "capabilities": [
+      "join"
+    ],
+    "default": "join"
+  },
+  {
+    "id": "frame_from_clip",
+    "name": "Take a picture from a clip",
+    "words": [
+      "take a frame",
+      "frame from a clip",
+      "picture from a clip",
+      "grab a frame",
+      "still from a clip"
+    ],
+    "screen": "#frame",
+    "capabilities": [
+      "frame"
+    ],
+    "default": "frame"
+  },
+  {
+    "id": "cut_out",
+    "name": "Cut out the background",
+    "words": [
+      "cut out",
+      "cut the background out",
+      "remove the background",
+      "transparent picture",
+      "cut out the person"
+    ],
+    "screen": "#cutout",
+    "capabilities": [
+      "cutout"
+    ],
+    "default": "cutout"
+  },
+  {
+    "id": "describe",
+    "name": "Describe a picture",
+    "words": [
+      "describe a picture",
+      "describe the picture",
+      "what is in this picture",
+      "words about a picture"
+    ],
+    "screen": "#describe",
+    "capabilities": [
+      "describe"
+    ],
+    "default": "describe"
+  },
+  {
+    "id": "reference_card",
+    "name": "Make a reference card",
+    "words": [
+      "reference card",
+      "character sheet",
+      "pose sheet",
+      "new poses of one person"
+    ],
+    "screen": "#ref-card",
+    "capabilities": [
+      "edit"
+    ],
+    "how": "Reference card: pick the picture, choose the template, then it is ready.",
+    "default": "edit"
+  }
+]

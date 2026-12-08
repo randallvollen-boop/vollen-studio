@@ -1,0 +1,25 @@
+{
+  "name": "Vollen Studio",
+  "short_name": "Vollen",
+  "description": "Your private image studio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0E1113",
+  "theme_color": "#0E1113",
+  "icons": [
+    {
+      "src": "/web/img/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web/img/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

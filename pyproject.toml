@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "studio-mac"
+version = "0.1.0"
+description = "Studio Mac - the Mac-local picture studio"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.115.12",
+  "uvicorn==0.34.3",
+  "httpx==0.28.1",
+  "pydantic==2.11.7",
+  "pillow==11.3.0",
+  # The keystore of Windows: the Credential Manager, under the same
+  # service name and the same key names as the macOS keychain. A Mac
+  # keeps its keys in the keychain and never needs this.
+  "keyring==25.6.0; sys_platform != 'darwin'",
+  # The memory of a machine that is not a Mac. A Mac reads hw.memsize
+  # from its own sysctl and never needs this.
+  "psutil==7.0.0; sys_platform != 'darwin'",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest==8.4.1",
+  "pytest-asyncio==1.1.0",
+  "playwright==1.53.0",
+]
+
+[project.scripts]
+# The MCP server of the studio: an agent drives the studio over stdio.
+vollen-studio-mcp = "studio_mac.mcp_server:main"
+
+[tool.setuptools]
+packages = [
+  "studio_mac",
+  "studio_mac.api",
+  "studio_mac.connectors",
+  "studio_mac.providers",
+]
+include-package-data = true
+
+[tool.setuptools.package-data]
+studio_mac = [
+  "web/*",
+  "web/**/*",
+  "third_party/*/*",
+  "vendor/*",
+  "vendor/**/*",
+  "catalog/*.json",
+  "catalog/editions/*.json",
+  "examples_old_studio.json",
+]
+"studio_mac.providers" = [
+  "manifests/*.json",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+  "ignore::DeprecationWarning:pytest_asyncio.*",
+]

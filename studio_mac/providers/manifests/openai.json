@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "id": "openai",
+  "display_name": "OpenAI",
+  "base_url": "https://api.openai.com/v1",
+  "key_account": "OPENAI_API_KEY",
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer ",
+  "key_check_path": "/models",
+  "static_headers": {},
+  "enabled": false,
+  "allow_private_network": false,
+  "timeout_s": 1800,
+  "poll_interval_s": 5,
+  "max_request_body_bytes": 36700160,
+  "cost_unknown": false,
+  "max_parallel": 2,
+  "error_map": {
+    "400": {
+      "code": "connector_declined",
+      "message": "OpenAI could not use that request or those pictures. Change the words or pictures and try again."
+    },
+    "429": {
+      "code": "connector_busy",
+      "message": "OpenAI is busy or the account is out of credit. Try again later."
+    }
+  },
+  "operations": [
+    {
+      "operation": "t2i",
+      "media_type": "image",
+      "submission_mode": "sync",
+      "models": [
+        {
+          "id": "gpt-image-1-mini-low",
+          "engine_id": "openai_mini_low",
+          "label": "GPT Image mini · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1-mini",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-1-mini-medium",
+          "engine_id": "openai_mini_medium",
+          "label": "GPT Image mini · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1-mini",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-1-mini-high",
+          "engine_id": "openai_mini_high",
+          "label": "GPT Image mini · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1-mini",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.6-sunburst-low",
+          "engine_id": "openai_26s_low",
+          "label": "GPT Image 2.6 Sunburst · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.6-sunburst-medium",
+          "engine_id": "openai_26s_medium",
+          "label": "GPT Image 2.6 Sunburst · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.6-sunburst-high",
+          "engine_id": "openai_26s_high",
+          "label": "GPT Image 2.6 Sunburst · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare-low",
+          "engine_id": "openai_26f_low",
+          "label": "GPT Image 2.6 Flare · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare-medium",
+          "engine_id": "openai_26f_medium",
+          "label": "GPT Image 2.6 Flare · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare-high",
+          "engine_id": "openai_26f_high",
+          "label": "GPT Image 2.6 Flare · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-low",
+          "engine_id": "openai_25s_low",
+          "label": "GPT Image 2.5 Sunburst · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-medium",
+          "engine_id": "openai_25s_medium",
+          "label": "GPT Image 2.5 Sunburst · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-high",
+          "engine_id": "openai_25s_high",
+          "label": "GPT Image 2.5 Sunburst · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.5-flare-low",
+          "engine_id": "openai_25f_low",
+          "label": "GPT Image 2.5 Flare · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.5-flare-medium",
+          "engine_id": "openai_25f_medium",
+          "label": "GPT Image 2.5 Flare · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2.5-flare-high",
+          "engine_id": "openai_25f_high",
+          "label": "GPT Image 2.5 Flare · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2-low",
+          "engine_id": "openai_2_low",
+          "label": "GPT Image 2 · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2-medium",
+          "engine_id": "openai_2_medium",
+          "label": "GPT Image 2 · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-2-high",
+          "engine_id": "openai_2_high",
+          "label": "GPT Image 2 · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-1.5-low",
+          "engine_id": "openai_15_low",
+          "label": "GPT Image 1.5 · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1.5",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-1.5-medium",
+          "engine_id": "openai_15_medium",
+          "label": "GPT Image 1.5 · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1.5",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1
+          }
+        },
+        {
+          "id": "gpt-image-1.5-high",
+          "engine_id": "openai_15_high",
+          "label": "GPT Image 1.5 · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1.5",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1
+          }
+        }
+      ],
+      "inputs": [],
+      "submit_method": "POST",
+      "submit_path": "/images/generations",
+      "request_template": {
+        "model": "gpt-image-1-mini",
+        "prompt": "{prompt}",
+        "size": "{resolution}",
+        "n": 1
+      },
+      "inline_base64_selector": "data.0.b64_json",
+      "result_selectors": {},
+      "usage_cost_selector": null,
+      "download_policy": {
+        "allowed_hosts": [
+          "api.openai.com"
+        ],
+        "max_bytes": 20971520,
+        "media_types": [
+          "image/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {
+          "gpt-image-1-mini-low": 100000000,
+          "gpt-image-1-mini-medium": 200000000,
+          "gpt-image-1-mini-high": 600000000,
+          "gpt-image-2.6-sunburst-low": 400000000,
+          "gpt-image-2.6-sunburst-medium": 600000000,
+          "gpt-image-2.6-sunburst-high": 800000000,
+          "gpt-image-2.6-flare-low": 400000000,
+          "gpt-image-2.6-flare-medium": 600000000,
+          "gpt-image-2.6-flare-high": 800000000,
+          "gpt-image-2.5-sunburst-low": 200000000,
+          "gpt-image-2.5-sunburst-medium": 400000000,
+          "gpt-image-2.5-sunburst-high": 800000000,
+          "gpt-image-2.5-flare-low": 200000000,
+          "gpt-image-2.5-flare-medium": 400000000,
+          "gpt-image-2.5-flare-high": 800000000,
+          "gpt-image-2-low": 200000000,
+          "gpt-image-2-medium": 600000000,
+          "gpt-image-2-high": 2500000000,
+          "gpt-image-1.5-low": 200000000,
+          "gpt-image-1.5-medium": 600000000,
+          "gpt-image-1.5-high": 2000000000
+        },
+        "ticks_per_second_by_model_resolution": {},
+        "min_billable_ticks": 0
+      }
+    },
+    {
+      "operation": "edit",
+      "media_type": "image",
+      "submission_mode": "sync",
+      "models": [
+        {
+          "id": "gpt-image-1-mini-low",
+          "engine_id": "openai_mini_low",
+          "label": "GPT Image mini · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1-mini",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-1-mini-medium",
+          "engine_id": "openai_mini_medium",
+          "label": "GPT Image mini · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1-mini",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-1-mini-high",
+          "engine_id": "openai_mini_high",
+          "label": "GPT Image mini · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1-mini",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.6-sunburst-low",
+          "engine_id": "openai_26s_low",
+          "label": "GPT Image 2.6 Sunburst · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.6-sunburst-medium",
+          "engine_id": "openai_26s_medium",
+          "label": "GPT Image 2.6 Sunburst · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.6-sunburst-high",
+          "engine_id": "openai_26s_high",
+          "label": "GPT Image 2.6 Sunburst · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare-low",
+          "engine_id": "openai_26f_low",
+          "label": "GPT Image 2.6 Flare · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare-medium",
+          "engine_id": "openai_26f_medium",
+          "label": "GPT Image 2.6 Flare · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.6-flare-high",
+          "engine_id": "openai_26f_high",
+          "label": "GPT Image 2.6 Flare · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.6-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-low",
+          "engine_id": "openai_25s_low",
+          "label": "GPT Image 2.5 Sunburst · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-medium",
+          "engine_id": "openai_25s_medium",
+          "label": "GPT Image 2.5 Sunburst · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.5-sunburst-high",
+          "engine_id": "openai_25s_high",
+          "label": "GPT Image 2.5 Sunburst · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-sunburst",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.5-flare-low",
+          "engine_id": "openai_25f_low",
+          "label": "GPT Image 2.5 Flare · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.5-flare-medium",
+          "engine_id": "openai_25f_medium",
+          "label": "GPT Image 2.5 Flare · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2.5-flare-high",
+          "engine_id": "openai_25f_high",
+          "label": "GPT Image 2.5 Flare · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2.5-flare",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2-low",
+          "engine_id": "openai_2_low",
+          "label": "GPT Image 2 · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2-medium",
+          "engine_id": "openai_2_medium",
+          "label": "GPT Image 2 · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-2-high",
+          "engine_id": "openai_2_high",
+          "label": "GPT Image 2 · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-2",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-1.5-low",
+          "engine_id": "openai_15_low",
+          "label": "GPT Image 1.5 · Low",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1.5",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "low",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-1.5-medium",
+          "engine_id": "openai_15_medium",
+          "label": "GPT Image 1.5 · Medium",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1.5",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "medium",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        },
+        {
+          "id": "gpt-image-1.5-high",
+          "engine_id": "openai_15_high",
+          "label": "GPT Image 1.5 · High",
+          "resolutions": [
+            "1024x1024",
+            "1024x1536",
+            "1536x1024"
+          ],
+          "request_template": {
+            "model": "gpt-image-1.5",
+            "prompt": "{prompt}",
+            "size": "{resolution}",
+            "quality": "high",
+            "n": 1,
+            "images": "{input.reference_image.data_urls}"
+          }
+        }
+      ],
+      "inputs": [
+        {
+          "role": "reference_image",
+          "required": true,
+          "max_count": 16,
+          "normalize_image": "png",
+          "as_object_list_key": "image_url"
+        }
+      ],
+      "submit_method": "POST",
+      "submit_path": "/images/edits",
+      "request_template": {
+        "model": "gpt-image-1-mini",
+        "prompt": "{prompt}",
+        "size": "{resolution}",
+        "n": 1,
+        "images": "{input.reference_image.data_urls}"
+      },
+      "inline_base64_selector": "data.0.b64_json",
+      "result_selectors": {},
+      "usage_cost_selector": null,
+      "download_policy": {
+        "allowed_hosts": [
+          "api.openai.com"
+        ],
+        "max_bytes": 20971520,
+        "media_types": [
+          "image/*"
+        ]
+      },
+      "cost_model": {
+        "currency": "USD",
+        "fixed_ticks_by_model": {
+          "gpt-image-1-mini-low": 100000000,
+          "gpt-image-1-mini-medium": 200000000,
+          "gpt-image-1-mini-high": 600000000,
+          "gpt-image-2.6-sunburst-low": 400000000,
+          "gpt-image-2.6-sunburst-medium": 600000000,
+          "gpt-image-2.6-sunburst-high": 800000000,
+          "gpt-image-2.6-flare-low": 400000000,
+          "gpt-image-2.6-flare-medium": 600000000,
+          "gpt-image-2.6-flare-high": 800000000,
+          "gpt-image-2.5-sunburst-low": 200000000,
+          "gpt-image-2.5-sunburst-medium": 400000000,
+          "gpt-image-2.5-sunburst-high": 800000000,
+          "gpt-image-2.5-flare-low": 200000000,
+          "gpt-image-2.5-flare-medium": 400000000,
+          "gpt-image-2.5-flare-high": 800000000,
+          "gpt-image-2-low": 200000000,
+          "gpt-image-2-medium": 600000000,
+          "gpt-image-2-high": 2500000000,
+          "gpt-image-1.5-low": 200000000,
+          "gpt-image-1.5-medium": 600000000,
+          "gpt-image-1.5-high": 2000000000
+        },
+        "ticks_per_second_by_model_resolution": {},
+        "min_billable_ticks": 0
+      }
+    }
+  ]
+}

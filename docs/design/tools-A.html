@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tools - Vollen Studio</title>
+<style>
+:root{color-scheme:dark;
+--s0:#0E1113;--s1:#151A1E;--s2:#1C2227;--s3:#252C32;--t1:#EDEBE6;--t2:#A3A29A;--t3:#8C8B84;
+--bd:rgba(180,184,190,.16);--bds:#7A7E84;--acc:#2F6F6B;--acct:#4F9A94;--accs:#102B29;
+--h-picture:#4F9A94;--h-picture-s:#102B29;--h-video:#b9a3f5;--h-video-s:#2a2142;--h-people:#88baff;--h-people-s:#172e4d;--h-sound:#ffaa8a;--h-sound-s:#3d2018;
+--ok:#77dba5;--warn:#f7c56b;--r-sm:8px;--r-md:12px;--r-lg:16px;
+--sh1:0 2px 8px rgba(0,0,0,.28);--sh2:0 8px 24px rgba(0,0,0,.40);
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+--ease:cubic-bezier(.16,1,.3,1);--rail:88px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--s0)}
+body{font:400 1rem/1.5 var(--font);color:var(--t1);background:var(--s0);min-height:100dvh;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#fff}
+*{scrollbar-color:var(--s3) transparent;scrollbar-width:thin}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--acct);outline-offset:2px;border-radius:var(--r-sm)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--s1);border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;padding:20px 8px;gap:4px;z-index:5}
+.mark{width:30px;height:30px;color:var(--acct);margin:0 0 20px}
+.nv{width:100%;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:var(--r-md);color:var(--t2);font-size:12px;font-weight:500;transition:background .2s,color .2s}
+.nv:hover{background:var(--s2);color:var(--t1)}
+.nv.on{background:var(--accs);color:var(--t1)}
+.nv.on .ic{color:var(--acct)}
+main{margin-left:var(--rail);padding:40px clamp(24px,4vw,56px) 72px;max-width:calc(1180px + var(--rail))}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:40px}
+h1{font-size:2rem;line-height:2.5rem;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--t2);font-size:1rem}
+.gear{width:44px;height:44px;border-radius:var(--r-md);border:1px solid var(--bd);background:var(--s1);display:grid;place-items:center;color:var(--t2);transition:background .2s,color .2s}
+.gear:hover{background:var(--s2);color:var(--t1)}
+h2{font-size:1.25rem;line-height:1.75rem;font-weight:600;letter-spacing:-.005em}
+.recent h2{margin-bottom:16px}
+.recent ul{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rc{display:block;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s}
+.rc:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--bds)}
+.rthumb{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--s3)}
+.th-art{position:absolute;inset:0}
+.th-art b{position:absolute;display:block}
+.a1{background:linear-gradient(160deg,#30506a 0%,#6a5a7c 55%,#c98a6a 100%)}
+.a1 b:nth-child(1){left:-5%;right:-5%;bottom:-12%;height:46%;background:#1d3b3a;border-radius:50% 50% 0 0/100% 100% 0 0}
+.a1 b:nth-child(2){left:30%;right:-10%;bottom:-10%;height:62%;background:#274f4b;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.9}
+.a1 b:nth-child(3){width:18%;aspect-ratio:1;right:16%;top:14%;border-radius:50%;background:#f3d9a4}
+.a2{background:linear-gradient(120deg,#16313a 0%,#2f4f8a 50%,#7b5bb0 100%)}
+.a2 b:nth-child(1){width:46%;aspect-ratio:1;left:8%;top:18%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd9a0,#e0765a 70%)}
+.a2 b:nth-child(2){width:46%;aspect-ratio:1;left:30%;top:28%;border-radius:50%;background:rgba(255,217,160,.28)}
+.a2 b:nth-child(3){width:46%;aspect-ratio:1;left:52%;top:38%;border-radius:50%;background:rgba(255,217,160,.12)}
+.a3{background:linear-gradient(200deg,#3b3f2c 0%,#7c8a52 45%,#c9b46a 100%)}
+.a3 b:nth-child(1){left:12%;top:22%;width:40%;height:56%;background:#2b3a22;transform:skewX(-8deg);border-radius:6px}
+.a3 b:nth-child(2){left:44%;top:12%;width:34%;height:46%;background:#e8dca8;opacity:.8;border-radius:6px}
+.a3 b:nth-child(3){left:56%;top:48%;width:26%;height:38%;background:#4d5f38;border-radius:6px}
+.rbadge{position:absolute;left:12px;top:12px;width:36px;height:36px;border-radius:var(--r-sm);background:rgba(14,17,19,.78);backdrop-filter:blur(8px);display:grid;place-items:center;color:var(--t1)}
+.rbody{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 16px 16px}
+.rn{font-weight:600;font-size:1.0625rem}
+.rt{color:var(--t2);font-size:.875rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.groups{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.grp h2{margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.tool{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 12px;margin:0 -12px;border-radius:var(--r-md);transition:background .2s}
+.tool:hover{background:var(--s1)}
+.tool:active{background:var(--s2)}
+.ti{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
+.g-picture .ti{background:var(--h-picture-s);color:var(--h-picture)}
+.g-video .ti{background:var(--h-video-s);color:var(--h-video)}
+.g-people .ti{background:var(--h-people-s);color:var(--h-people)}
+.g-sound .ti{background:var(--h-sound-s);color:var(--h-sound)}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.tn{font-weight:600}
+.th{color:var(--t2);font-size:.875rem;line-height:1.25rem}
+.pl{display:inline-flex;align-items:center;gap:7px;font-size:.8125rem;font-weight:500;white-space:nowrap;color:var(--t2);padding:3px 10px;border-radius:999px;background:var(--s2)}
+.pl i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.pl-mac{color:var(--ok)}.pl-key{color:var(--h-people)}.pl-pay{color:var(--warn)}
+.legend{margin-top:48px;color:var(--t2);font-size:.875rem;max-width:68ch}
+@media (max-width:1100px){.groups{grid-template-columns:1fr}}
+@media (max-width:760px){
+ :root{--rail:0px}
+ .rail{inset:auto 0 0 0;width:auto;height:calc(64px + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-around;padding:6px 8px env(safe-area-inset-bottom);border-right:0;border-top:1px solid var(--bd)}
+ .rail .mark{display:none}
+ .nv{min-height:52px;flex:1}
+ main{padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
+ header.top{margin-bottom:24px}
+ h1{font-size:1.75rem;line-height:2.25rem}
+ .recent ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;gap:12px;margin:0 -16px;padding:0 16px 8px}
+ .recent li{flex:0 0 78%;scroll-snap-align:start}
+ .groups{margin-top:36px;gap:32px}
+ .tool{flex-wrap:wrap;row-gap:6px;min-height:60px}
+ .tt{flex:1 1 calc(100% - 60px)}
+ .pl{margin-left:54px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Main"><svg class="mark" viewBox="0 0 446 445" role="img" aria-label="Vollen Studio"><g fill="currentColor"><path fill-rule="evenodd" d="M0 0H446L224 445Z M82 0H366L224 284Z"/><path d="M104 0H148L246 196L224 240Z"/></g></svg><a href="#create" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM12 9v6M9 12h6"/></svg><span>Create</span></a><a href="#gallery" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg><span>Gallery</span></a><a href="#libraries" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10v14H4zM14 9l5 1.5-3 10"/></svg><span>Libraries</span></a><a href="#tools" class="nv on" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg><span>Tools</span></a><a href="#agent" class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H11l-4 4v-4H5z"/><path d="M9 9h6M9 12h3"/></svg><span>Agent</span></a></nav>
+<main>
+<header class="top">
+ <div><h1>Tools</h1><p class="sub">Change pictures, clips and sound.</p></div>
+ <a class="gear" href="#settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M15 5v4M4 12h3M11 12h9M9 10v4M4 17h11M19 17h1M17 15v4"/></svg></a>
+</header>
+<section class="recent" aria-labelledby="rec"><h2 id="rec">Pick up where you left off</h2><ul><li><a class="rc" href="#photo"><span class="rthumb"><div class="th-art a1"><b></b><b></b><b></b></div><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M15 5v4M4 12h3M11 12h9M9 10v4M4 17h11M19 17h1M17 15v4"/></svg></span></span><span class="rbody"><span class="rn">Photo edits</span><span class="rt">2 h ago</span></span></a></li><li><a class="rc" href="#animate"><span class="rthumb"><div class="th-art a2"><b></b><b></b><b></b></div><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg></span></span><span class="rbody"><span class="rn">Animate</span><span class="rt">5 h ago</span></span></a></li><li><a class="rc" href="#upscale"><span class="rthumb"><div class="th-art a3"><b></b><b></b><b></b></div><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span></span><span class="rbody"><span class="rn">Upscale picture</span><span class="rt">Yesterday</span></span></a></li></ul></section>
+<div class="groups"><section class="grp g-picture" aria-labelledby="g-picture"><h2 id="g-picture">Pictures</h2><ul><li><a class="tool" href="#photo"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M15 5v4M4 12h3M11 12h9M9 10v4M4 17h11M19 17h1M17 15v4"/></svg></span><span class="tt"><span class="tn">Photo edits</span><span class="th">Change a picture</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li><li><a class="tool" href="#cutout"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></svg></span><span class="tt"><span class="tn">Cut out</span><span class="th">Keep one thing and clear the rest</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li><li><a class="tool" href="#describe"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h10M4 16h6"/><path d="M16 14l1.2 2.3L19.5 17.5 17.2 18.7 16 21l-1.2-2.3-2.3-1.2 2.3-1.2z"/></svg></span><span class="tt"><span class="tn">Describe a picture</span><span class="th">Turn a picture into words</span></span><span class="pl pl-key"><i></i>Uses your key</span></a></li><li><a class="tool" href="#upscale"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span><span class="tt"><span class="tn">Upscale picture</span><span class="th">Make a picture larger on this device</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li><li><a class="tool" href="#crop"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v14h14M3 7h14v14"/></svg></span><span class="tt"><span class="tn">Crop and resize</span><span class="th">Crop a picture on this device</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li></ul></section><section class="grp g-video" aria-labelledby="g-video"><h2 id="g-video">Video</h2><ul><li><a class="tool" href="#animate"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg></span><span class="tt"><span class="tn">Animate</span><span class="th">Make a short clip from words or pictures</span></span><span class="pl pl-key"><i></i>Uses your key</span></a></li><li><a class="tool" href="#editvideo"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10H4zM4 9l2.5-5 3 1.2L7 10M10.5 5.2L13.5 4 16 9"/></svg></span><span class="tt"><span class="tn">Edit video</span><span class="th">Change a clip you have</span></span><span class="pl pl-pay"><i></i>Costs money</span></a></li><li><a class="tool" href="#frame"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span><span class="tt"><span class="tn">Frame from a video</span><span class="th">Save one frame of a clip as a picture</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li></ul></section><section class="grp g-people" aria-labelledby="g-people"><h2 id="g-people">People and cards</h2><ul><li><a class="tool" href="#refcard"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M15 10h3M15 14h3"/></svg></span><span class="tt"><span class="tn">Reference card</span><span class="th">New poses of one person</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li><li><a class="tool" href="#cardbuilder"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg></span><span class="tt"><span class="tn">Card builder</span><span class="th">Arrange your pictures on a card</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li><li><a class="tool" href="#recipes"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.6 1.6L8.5 4.5M4 13l1.6 1.6L8.5 11.5M4 20h.01M12 6h8M12 13h8M12 20h8"/></svg></span><span class="tt"><span class="tn">Recipes</span><span class="th">Plan several shots and make them in order</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li></ul></section><section class="grp g-sound" aria-labelledby="g-sound"><h2 id="g-sound">Sound</h2><ul><li><a class="tool" href="#voice"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg></span><span class="tt"><span class="tn">Clean voice</span><span class="th">Keep the voice and take the noise away</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li><li><a class="tool" href="#sfx"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.5 10zM15.5 9a4 4 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg></span><span class="tt"><span class="tn">Sound effects</span><span class="th">A sound or short music from words</span></span><span class="pl pl-pay"><i></i>Costs money</span></a></li><li><a class="tool" href="#addsound"><span class="ti"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="tt"><span class="tn">Add sound</span><span class="th">Add or mix sound into a finished clip</span></span><span class="pl pl-mac"><i></i>On this Mac</span></a></li></ul></section></div>
+<p class="legend">On this Mac is free and nothing leaves it. Uses your key sends the work to a service you turned on. Costs money is billed by that service.</p>
+</main>
+</body>
+</html>

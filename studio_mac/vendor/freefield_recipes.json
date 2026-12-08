@@ -1,0 +1,6635 @@
+{
+ "source": "neuregex/freefield (MIT) app manifests, read 2026-11-26",
+ "note": "Prompt recipes only. <ref_image_N> = the Nth input picture. {field} = user input. Engines: photo recipes target Qwen-Image 2.1 Edit (Freefield used FLUX 3 Klein); video recipes are clip prompts for the clip services, with a first frame made by Qwen 2.1 Edit or Krea2. Untested on our engines.",
+ "photo": [
+  {
+   "id": "ai-influencer-photo",
+   "name": "AI Influencer \u00b7 Your Photo",
+   "summary": "Your own face as the influencer: change hair, style, extras and scene, the face stays (FLUX 3 Klein, one reference).",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "hair",
+     "type": "select",
+     "label": "Hairstyle",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Long curly hair.",
+       "label": "Long curly"
+      },
+      {
+       "value": "Long straight hair.",
+       "label": "Long straight"
+      },
+      {
+       "value": "Short hair.",
+       "label": "Short"
+      },
+      {
+       "value": "A bob haircut.",
+       "label": "Bob"
+      },
+      {
+       "value": "A bald head.",
+       "label": "Bald"
+      },
+      {
+       "value": "A buzz cut.",
+       "label": "Buzz cut"
+      },
+      {
+       "value": "A bowl cut.",
+       "label": "Bowl cut"
+      },
+      {
+       "value": "A mullet.",
+       "label": "Mullet"
+      },
+      {
+       "value": "Long braids.",
+       "label": "Braids"
+      },
+      {
+       "value": "Two pigtails.",
+       "label": "Pigtails"
+      },
+      {
+       "value": "A big afro.",
+       "label": "Afro"
+      },
+      {
+       "value": "A mohawk.",
+       "label": "Mohawk"
+      },
+      {
+       "value": "Big voluminous waves.",
+       "label": "Voluminous waves"
+      },
+      {
+       "value": "A tall beehive hairdo.",
+       "label": "Beehive"
+      },
+      {
+       "value": "A tight perm.",
+       "label": "Perm"
+      },
+      {
+       "value": "A layered cut.",
+       "label": "Layered"
+      },
+      {
+       "value": "Long ringlets.",
+       "label": "Ringlets"
+      },
+      {
+       "value": "A mushroom cut.",
+       "label": "Mushroom cut"
+      },
+      {
+       "value": "Hair styled into two horns.",
+       "label": "Hair horns"
+      },
+      {
+       "value": "Hair piled up in a soft-serve swirl.",
+       "label": "Soft-serve swirl"
+      },
+      {
+       "value": "A round ball of curls.",
+       "label": "Ball of curls"
+      },
+      {
+       "value": "Two round buns on top of the head.",
+       "label": "Two buns"
+      },
+      {
+       "value": "Hair swept out to the sides like wings.",
+       "label": "Hair wings"
+      },
+      {
+       "value": "Spiky hair.",
+       "label": "Spikes"
+      },
+      {
+       "value": "One big spiral curl on the side.",
+       "label": "Side spiral"
+      }
+     ]
+    },
+    {
+     "id": "haircolor",
+     "type": "select",
+     "label": "Hair color",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Jet-black hair.",
+       "label": "Jet black"
+      },
+      {
+       "value": "Dark brown hair.",
+       "label": "Dark brown"
+      },
+      {
+       "value": "Brown hair.",
+       "label": "Brown"
+      },
+      {
+       "value": "Auburn hair.",
+       "label": "Auburn"
+      },
+      {
+       "value": "Bright red hair.",
+       "label": "Red"
+      },
+      {
+       "value": "Blonde hair.",
+       "label": "Blonde"
+      },
+      {
+       "value": "Platinum hair.",
+       "label": "Platinum"
+      },
+      {
+       "value": "Gray hair.",
+       "label": "Gray"
+      },
+      {
+       "value": "White hair.",
+       "label": "White"
+      },
+      {
+       "value": "Pastel pink hair.",
+       "label": "Pastel pink"
+      },
+      {
+       "value": "Lilac hair.",
+       "label": "Lilac"
+      },
+      {
+       "value": "Blue hair.",
+       "label": "Blue"
+      },
+      {
+       "value": "Green hair.",
+       "label": "Green"
+      }
+     ]
+    },
+    {
+     "id": "build",
+     "type": "select",
+     "label": "Build",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Slim build.",
+       "label": "Slim"
+      },
+      {
+       "value": "Athletic build.",
+       "label": "Athletic"
+      },
+      {
+       "value": "Muscular build.",
+       "label": "Muscular"
+      },
+      {
+       "value": "Curvy build.",
+       "label": "Curvy"
+      },
+      {
+       "value": "Heavyset build.",
+       "label": "Heavyset"
+      },
+      {
+       "value": "A huge bodybuilder build.",
+       "label": "Bodybuilder"
+      }
+     ]
+    },
+    {
+     "id": "facialhair",
+     "type": "select",
+     "label": "Facial hair",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Clean-shaven.",
+       "label": "Clean-shaven"
+      },
+      {
+       "value": "Stubble.",
+       "label": "Stubble"
+      },
+      {
+       "value": "A full beard.",
+       "label": "Full beard"
+      },
+      {
+       "value": "A goatee.",
+       "label": "Goatee"
+      },
+      {
+       "value": "A mustache.",
+       "label": "Mustache"
+      },
+      {
+       "value": "A thin pencil mustache.",
+       "label": "Pencil mustache"
+      },
+      {
+       "value": "A thick push-broom mustache.",
+       "label": "Push-broom"
+      },
+      {
+       "value": "A braided beard.",
+       "label": "Braided beard"
+      }
+     ]
+    },
+    {
+     "id": "feature",
+     "type": "select",
+     "label": "Facial features",
+     "options": [
+      {
+       "value": "Freckles.",
+       "label": "Freckles"
+      },
+      {
+       "value": "Dimples.",
+       "label": "Dimples"
+      },
+      {
+       "value": "Dark circles under the eyes.",
+       "label": "Dark circles"
+      },
+      {
+       "value": "Rosy cheeks.",
+       "label": "Rosy cheeks"
+      },
+      {
+       "value": "High cheekbones.",
+       "label": "High cheekbones"
+      },
+      {
+       "value": "Full lips.",
+       "label": "Full lips"
+      },
+      {
+       "value": "Thick eyebrows.",
+       "label": "Thick eyebrows"
+      },
+      {
+       "value": "A beauty mark.",
+       "label": "Beauty mark"
+      },
+      {
+       "value": "A round nose.",
+       "label": "Round nose"
+      },
+      {
+       "value": "A button nose.",
+       "label": "Button nose"
+      },
+      {
+       "value": "A pointed nose.",
+       "label": "Pointed nose"
+      },
+      {
+       "value": "A tiny nose.",
+       "label": "Tiny nose"
+      },
+      {
+       "value": "Pouty lips.",
+       "label": "Pouty lips"
+      },
+      {
+       "value": "A small pursed mouth.",
+       "label": "Small mouth"
+      },
+      {
+       "value": "A wide mouth.",
+       "label": "Wide mouth"
+      },
+      {
+       "value": "A unibrow.",
+       "label": "Unibrow"
+      },
+      {
+       "value": "Thin, high arched eyebrows.",
+       "label": "Thin arched brows"
+      },
+      {
+       "value": "Bushy eyebrows.",
+       "label": "Bushy brows"
+      },
+      {
+       "value": "Ears that stick out.",
+       "label": "Protruding ears"
+      },
+      {
+       "value": "A gap between the front teeth.",
+       "label": "Gap teeth"
+      },
+      {
+       "value": "Slight buck teeth.",
+       "label": "Buck teeth"
+      },
+      {
+       "value": "A pointed chin.",
+       "label": "Pointed chin"
+      },
+      {
+       "value": "A receding chin.",
+       "label": "Receding chin"
+      },
+      {
+       "value": "A big forehead.",
+       "label": "Big forehead"
+      }
+     ],
+     "help": "Up to 3."
+    },
+    {
+     "id": "trait",
+     "type": "select",
+     "label": "Distinctive traits",
+     "options": [
+      {
+       "value": "Each eye a different color.",
+       "label": "Different eye colors"
+      },
+      {
+       "value": "A small face tattoo.",
+       "label": "Small face tattoo"
+      },
+      {
+       "value": "A nose piercing.",
+       "label": "Nose piercing"
+      },
+      {
+       "value": "Several ear piercings.",
+       "label": "Ear piercings"
+      },
+      {
+       "value": "Shaved slits in one eyebrow.",
+       "label": "Eyebrow slits"
+      },
+      {
+       "value": "Bleached eyebrows.",
+       "label": "Bleached brows"
+      },
+      {
+       "value": "No eyebrows.",
+       "label": "No eyebrows"
+      },
+      {
+       "value": "A gold grill on the teeth.",
+       "label": "Gold grill"
+      },
+      {
+       "value": "Braces on the teeth.",
+       "label": "Braces"
+      },
+      {
+       "value": "A small scar through one eyebrow.",
+       "label": "Eyebrow scar"
+      },
+      {
+       "value": "Small gems stuck on the cheekbones.",
+       "label": "Face gems"
+      },
+      {
+       "value": "Pointed elf ears.",
+       "label": "Elf ears"
+      },
+      {
+       "value": "Very long eyelashes.",
+       "label": "Long lashes"
+      },
+      {
+       "value": "A strip across the nose.",
+       "label": "Nose strip"
+      }
+     ],
+     "help": "Up to 3."
+    },
+    {
+     "id": "style",
+     "type": "select",
+     "label": "Style",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Wearing casual everyday clothes.",
+       "label": "Casual"
+      },
+      {
+       "value": "Wearing streetwear.",
+       "label": "Streetwear"
+      },
+      {
+       "value": "Wearing 1970s retro clothes.",
+       "label": "Retro"
+      },
+      {
+       "value": "Wearing sporty athletic clothes.",
+       "label": "Sporty"
+      },
+      {
+       "value": "Wearing early-2000s Y2K fashion.",
+       "label": "Y2K"
+      },
+      {
+       "value": "Wearing a bold theatrical costume.",
+       "label": "Theatrical"
+      },
+      {
+       "value": "Wearing gothic black clothes.",
+       "label": "Gothic"
+      },
+      {
+       "value": "Wearing a tailored suit.",
+       "label": "Suit"
+      }
+     ]
+    },
+    {
+     "id": "accessory",
+     "type": "select",
+     "label": "Accessories",
+     "options": [
+      {
+       "value": "Glasses.",
+       "label": "Glasses"
+      },
+      {
+       "value": "Headphones around the neck.",
+       "label": "Headphones"
+      },
+      {
+       "value": "Jewelry.",
+       "label": "Jewelry"
+      },
+      {
+       "value": "A hat.",
+       "label": "Hat"
+      },
+      {
+       "value": "A bag over one shoulder.",
+       "label": "Bag"
+      }
+     ],
+     "help": "Up to 3."
+    },
+    {
+     "id": "scene",
+     "type": "select",
+     "label": "Scene",
+     "default": "Standing in a plain light-gray photo studio, full body, soft even light.",
+     "options": [
+      {
+       "value": "Standing in a plain light-gray photo studio, full body, soft even light.",
+       "label": "Studio"
+      },
+      {
+       "value": "Stretching on a rooftop at sunrise, full body.",
+       "label": "Fitness"
+      },
+      {
+       "value": "With a backpack at a viewpoint above a coastal town.",
+       "label": "Travel"
+      },
+      {
+       "value": "Posing on a city street, full body.",
+       "label": "Fashion"
+      },
+      {
+       "value": "Tasting a dish at a busy street food stall at night.",
+       "label": "Food"
+      },
+      {
+       "value": "At a desk with a laptop and a camera on a tripod, warm desk lamp.",
+       "label": "Tech"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "text",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A vertical photo for social media of the same person as in <ref_image_0>, as an influencer. {hair} {haircolor} {build} {facialhair} {feature} {trait} {style} {accessory} {scene} Everything the lines above do not change stays as in the photo: the same face (its shape, eyes, nose, mouth and marks), skin tone and age, and the same hairstyle and hair length unless a new hairstyle is given. Natural skin texture with visible pores, a believable photo. The clothes and shoes are plain, with no letters, prints, labels or logos anywhere. {details}"
+    }
+   ]
+  },
+  {
+   "id": "ai-influencer",
+   "name": "AI Influencer",
+   "summary": "Build a made-up influencer trait by trait: type, body, hair, face, style and scene (FLUX 3 Klein).",
+   "inputs": [
+    {
+     "id": "kind",
+     "type": "select",
+     "label": "Character type",
+     "default": "an ordinary, believable person",
+     "options": [
+      {
+       "value": "an ordinary, believable person",
+       "label": "Human"
+      },
+      {
+       "value": "a person with bold, striking, slightly exaggerated features",
+       "label": "Bold"
+      },
+      {
+       "value": "a person with extremely exaggerated, cartoonish features and proportions, still photographed for real",
+       "label": "Extreme"
+      },
+      {
+       "value": "a character whose whole head is a grasshopper's head, with large compound eyes and long antennae, on a human body: no human face",
+       "label": "Insect"
+      },
+      {
+       "value": "a character whose whole head is a green frog's head, with a wide mouth and big round eyes, on a human body: no human face",
+       "label": "Frog"
+      },
+      {
+       "value": "an anthropomorphic cat character: a furry cat head on a human body",
+       "label": "Cat"
+      },
+      {
+       "value": "an anthropomorphic dog character: a dog head with floppy ears on a human body",
+       "label": "Dog"
+      },
+      {
+       "value": "an anthropomorphic capybara character: a capybara head on a human body",
+       "label": "Rodent"
+      },
+      {
+       "value": "a character whose whole head is a puffin's head, black and white feathers and a bright orange beak, on a human body: no human face",
+       "label": "Bird"
+      }
+     ],
+     "help": "Shown with an example of each type."
+    },
+    {
+     "id": "gender",
+     "type": "select",
+     "label": "Gender",
+     "default": "A woman",
+     "options": [
+      {
+       "value": "A woman",
+       "label": "Woman"
+      },
+      {
+       "value": "A man",
+       "label": "Man"
+      },
+      {
+       "value": "A trans man",
+       "label": "Trans man"
+      },
+      {
+       "value": "A trans woman",
+       "label": "Trans woman"
+      },
+      {
+       "value": "A non-binary person",
+       "label": "Non-binary"
+      }
+     ]
+    },
+    {
+     "id": "age",
+     "type": "select",
+     "label": "Age",
+     "default": " aged around 28",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": " aged around 28",
+       "label": "Adult"
+      },
+      {
+       "value": " aged around 45",
+       "label": "Mature"
+      },
+      {
+       "value": " aged around 70",
+       "label": "Older"
+      }
+     ]
+    },
+    {
+     "id": "origin",
+     "type": "select",
+     "label": "Origin",
+     "default": " of Latin American descent",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": " of African descent",
+       "label": "African"
+      },
+      {
+       "value": " of East Asian descent",
+       "label": "East Asian"
+      },
+      {
+       "value": " of European descent",
+       "label": "European"
+      },
+      {
+       "value": " of South Asian descent",
+       "label": "South Asian"
+      },
+      {
+       "value": " of Middle Eastern descent",
+       "label": "Middle Eastern"
+      },
+      {
+       "value": " of Latin American descent",
+       "label": "Latin American"
+      },
+      {
+       "value": " of mixed heritage",
+       "label": "Mixed"
+      }
+     ]
+    },
+    {
+     "id": "skin",
+     "type": "select",
+     "label": "Skin tone",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Porcelain skin.",
+       "label": "Porcelain"
+      },
+      {
+       "value": "Fair skin.",
+       "label": "Fair"
+      },
+      {
+       "value": "Olive skin.",
+       "label": "Olive"
+      },
+      {
+       "value": "Tan skin.",
+       "label": "Tan"
+      },
+      {
+       "value": "Brown skin.",
+       "label": "Brown"
+      },
+      {
+       "value": "Deep brown skin.",
+       "label": "Deep brown"
+      },
+      {
+       "value": "Very dark skin.",
+       "label": "Ebony"
+      }
+     ]
+    },
+    {
+     "id": "build",
+     "type": "select",
+     "label": "Build",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Slim build.",
+       "label": "Slim"
+      },
+      {
+       "value": "Athletic build.",
+       "label": "Athletic"
+      },
+      {
+       "value": "Muscular build.",
+       "label": "Muscular"
+      },
+      {
+       "value": "Curvy build.",
+       "label": "Curvy"
+      },
+      {
+       "value": "Heavyset build.",
+       "label": "Heavyset"
+      },
+      {
+       "value": "A huge bodybuilder build.",
+       "label": "Bodybuilder"
+      }
+     ]
+    },
+    {
+     "id": "stature",
+     "type": "select",
+     "label": "Height",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Average height.",
+       "label": "Average"
+      },
+      {
+       "value": "Tall.",
+       "label": "Tall"
+      },
+      {
+       "value": "Very tall.",
+       "label": "Very tall"
+      }
+     ]
+    },
+    {
+     "id": "proportions",
+     "type": "select",
+     "label": "Proportions",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Long arms and legs.",
+       "label": "Long limbs"
+      },
+      {
+       "value": "Short legs.",
+       "label": "Short legs"
+      },
+      {
+       "value": "Broad shoulders.",
+       "label": "Broad shoulders"
+      },
+      {
+       "value": "A narrow waist.",
+       "label": "Narrow waist"
+      },
+      {
+       "value": "A round, egg-shaped body.",
+       "label": "Egg-shaped"
+      }
+     ]
+    },
+    {
+     "id": "hair",
+     "type": "select",
+     "label": "Hairstyle",
+     "default": "Long curly hair.",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Long curly hair.",
+       "label": "Long curly"
+      },
+      {
+       "value": "Long straight hair.",
+       "label": "Long straight"
+      },
+      {
+       "value": "Short hair.",
+       "label": "Short"
+      },
+      {
+       "value": "A bob haircut.",
+       "label": "Bob"
+      },
+      {
+       "value": "A bald head.",
+       "label": "Bald"
+      },
+      {
+       "value": "A buzz cut.",
+       "label": "Buzz cut"
+      },
+      {
+       "value": "A bowl cut.",
+       "label": "Bowl cut"
+      },
+      {
+       "value": "A mullet.",
+       "label": "Mullet"
+      },
+      {
+       "value": "Long braids.",
+       "label": "Braids"
+      },
+      {
+       "value": "Two pigtails.",
+       "label": "Pigtails"
+      },
+      {
+       "value": "A big afro.",
+       "label": "Afro"
+      },
+      {
+       "value": "A mohawk.",
+       "label": "Mohawk"
+      },
+      {
+       "value": "Big voluminous waves.",
+       "label": "Voluminous waves"
+      },
+      {
+       "value": "A tall beehive hairdo.",
+       "label": "Beehive"
+      },
+      {
+       "value": "A tight perm.",
+       "label": "Perm"
+      },
+      {
+       "value": "A layered cut.",
+       "label": "Layered"
+      },
+      {
+       "value": "Long ringlets.",
+       "label": "Ringlets"
+      },
+      {
+       "value": "A mushroom cut.",
+       "label": "Mushroom cut"
+      },
+      {
+       "value": "Hair styled into two horns.",
+       "label": "Hair horns"
+      },
+      {
+       "value": "Hair piled up in a soft-serve swirl.",
+       "label": "Soft-serve swirl"
+      },
+      {
+       "value": "A round ball of curls.",
+       "label": "Ball of curls"
+      },
+      {
+       "value": "Two round buns on top of the head.",
+       "label": "Two buns"
+      },
+      {
+       "value": "Hair swept out to the sides like wings.",
+       "label": "Hair wings"
+      },
+      {
+       "value": "Spiky hair.",
+       "label": "Spikes"
+      },
+      {
+       "value": "One big spiral curl on the side.",
+       "label": "Side spiral"
+      }
+     ]
+    },
+    {
+     "id": "haircolor",
+     "type": "select",
+     "label": "Hair color",
+     "default": "Dark brown hair.",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Jet-black hair.",
+       "label": "Jet black"
+      },
+      {
+       "value": "Dark brown hair.",
+       "label": "Dark brown"
+      },
+      {
+       "value": "Brown hair.",
+       "label": "Brown"
+      },
+      {
+       "value": "Auburn hair.",
+       "label": "Auburn"
+      },
+      {
+       "value": "Bright red hair.",
+       "label": "Red"
+      },
+      {
+       "value": "Blonde hair.",
+       "label": "Blonde"
+      },
+      {
+       "value": "Platinum hair.",
+       "label": "Platinum"
+      },
+      {
+       "value": "Gray hair.",
+       "label": "Gray"
+      },
+      {
+       "value": "White hair.",
+       "label": "White"
+      },
+      {
+       "value": "Pastel pink hair.",
+       "label": "Pastel pink"
+      },
+      {
+       "value": "Lilac hair.",
+       "label": "Lilac"
+      },
+      {
+       "value": "Blue hair.",
+       "label": "Blue"
+      },
+      {
+       "value": "Green hair.",
+       "label": "Green"
+      }
+     ]
+    },
+    {
+     "id": "head",
+     "type": "select",
+     "label": "Head shape",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "A long face.",
+       "label": "Long"
+      },
+      {
+       "value": "A very small head.",
+       "label": "Small"
+      },
+      {
+       "value": "A high forehead.",
+       "label": "High forehead"
+      },
+      {
+       "value": "A heavy brow ridge.",
+       "label": "Heavy brow"
+      },
+      {
+       "value": "A sharply chiseled jawline.",
+       "label": "Chiseled jaw"
+      },
+      {
+       "value": "A huge jaw.",
+       "label": "Huge jaw"
+      },
+      {
+       "value": "A round face.",
+       "label": "Round"
+      },
+      {
+       "value": "A square face.",
+       "label": "Square"
+      },
+      {
+       "value": "A heart-shaped face.",
+       "label": "Heart"
+      }
+     ]
+    },
+    {
+     "id": "neck",
+     "type": "select",
+     "label": "Neck",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "A thick neck.",
+       "label": "Thick"
+      },
+      {
+       "value": "A long neck.",
+       "label": "Long"
+      },
+      {
+       "value": "A short neck.",
+       "label": "Short"
+      }
+     ]
+    },
+    {
+     "id": "eyes",
+     "type": "select",
+     "label": "Eye shape",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Almond-shaped eyes.",
+       "label": "Almond"
+      },
+      {
+       "value": "Round eyes.",
+       "label": "Round"
+      },
+      {
+       "value": "Monolid eyes.",
+       "label": "Monolid"
+      },
+      {
+       "value": "Close-set eyes.",
+       "label": "Close-set"
+      },
+      {
+       "value": "Wide-set eyes.",
+       "label": "Wide-set"
+      },
+      {
+       "value": "Slightly uneven eyes.",
+       "label": "Uneven"
+      },
+      {
+       "value": "Big eyes.",
+       "label": "Big"
+      },
+      {
+       "value": "Huge eyes.",
+       "label": "Huge"
+      },
+      {
+       "value": "Hooded eyes.",
+       "label": "Hooded"
+      },
+      {
+       "value": "Upturned eyes.",
+       "label": "Upturned"
+      },
+      {
+       "value": "Downturned eyes.",
+       "label": "Downturned"
+      }
+     ]
+    },
+    {
+     "id": "eyecolor",
+     "type": "select",
+     "label": "Eye color",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Black eyes.",
+       "label": "Black"
+      },
+      {
+       "value": "Brown eyes.",
+       "label": "Brown"
+      },
+      {
+       "value": "Hazel eyes.",
+       "label": "Hazel"
+      },
+      {
+       "value": "Green eyes.",
+       "label": "Green"
+      },
+      {
+       "value": "Blue eyes.",
+       "label": "Blue"
+      },
+      {
+       "value": "Ice-blue eyes.",
+       "label": "Ice blue"
+      },
+      {
+       "value": "Amber eyes.",
+       "label": "Amber"
+      },
+      {
+       "value": "Gray eyes.",
+       "label": "Gray"
+      }
+     ]
+    },
+    {
+     "id": "feature",
+     "type": "select",
+     "label": "Facial features",
+     "default": [
+      "Freckles."
+     ],
+     "options": [
+      {
+       "value": "Freckles.",
+       "label": "Freckles"
+      },
+      {
+       "value": "Dimples.",
+       "label": "Dimples"
+      },
+      {
+       "value": "Dark circles under the eyes.",
+       "label": "Dark circles"
+      },
+      {
+       "value": "Rosy cheeks.",
+       "label": "Rosy cheeks"
+      },
+      {
+       "value": "High cheekbones.",
+       "label": "High cheekbones"
+      },
+      {
+       "value": "Full lips.",
+       "label": "Full lips"
+      },
+      {
+       "value": "Thick eyebrows.",
+       "label": "Thick eyebrows"
+      },
+      {
+       "value": "A beauty mark.",
+       "label": "Beauty mark"
+      },
+      {
+       "value": "A round nose.",
+       "label": "Round nose"
+      },
+      {
+       "value": "A button nose.",
+       "label": "Button nose"
+      },
+      {
+       "value": "A pointed nose.",
+       "label": "Pointed nose"
+      },
+      {
+       "value": "A tiny nose.",
+       "label": "Tiny nose"
+      },
+      {
+       "value": "Pouty lips.",
+       "label": "Pouty lips"
+      },
+      {
+       "value": "A small pursed mouth.",
+       "label": "Small mouth"
+      },
+      {
+       "value": "A wide mouth.",
+       "label": "Wide mouth"
+      },
+      {
+       "value": "A unibrow.",
+       "label": "Unibrow"
+      },
+      {
+       "value": "Thin, high arched eyebrows.",
+       "label": "Thin arched brows"
+      },
+      {
+       "value": "Bushy eyebrows.",
+       "label": "Bushy brows"
+      },
+      {
+       "value": "Ears that stick out.",
+       "label": "Protruding ears"
+      },
+      {
+       "value": "A gap between the front teeth.",
+       "label": "Gap teeth"
+      },
+      {
+       "value": "Slight buck teeth.",
+       "label": "Buck teeth"
+      },
+      {
+       "value": "A pointed chin.",
+       "label": "Pointed chin"
+      },
+      {
+       "value": "A receding chin.",
+       "label": "Receding chin"
+      },
+      {
+       "value": "A big forehead.",
+       "label": "Big forehead"
+      }
+     ],
+     "help": "Up to 3."
+    },
+    {
+     "id": "facialhair",
+     "type": "select",
+     "label": "Facial hair",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Clean-shaven.",
+       "label": "Clean-shaven"
+      },
+      {
+       "value": "Stubble.",
+       "label": "Stubble"
+      },
+      {
+       "value": "A full beard.",
+       "label": "Full beard"
+      },
+      {
+       "value": "A goatee.",
+       "label": "Goatee"
+      },
+      {
+       "value": "A mustache.",
+       "label": "Mustache"
+      },
+      {
+       "value": "A thin pencil mustache.",
+       "label": "Pencil mustache"
+      },
+      {
+       "value": "A thick push-broom mustache.",
+       "label": "Push-broom"
+      },
+      {
+       "value": "A braided beard.",
+       "label": "Braided beard"
+      }
+     ]
+    },
+    {
+     "id": "trait",
+     "type": "select",
+     "label": "Distinctive traits",
+     "options": [
+      {
+       "value": "Each eye a different color.",
+       "label": "Different eye colors"
+      },
+      {
+       "value": "A small face tattoo.",
+       "label": "Small face tattoo"
+      },
+      {
+       "value": "A nose piercing.",
+       "label": "Nose piercing"
+      },
+      {
+       "value": "Several ear piercings.",
+       "label": "Ear piercings"
+      },
+      {
+       "value": "Shaved slits in one eyebrow.",
+       "label": "Eyebrow slits"
+      },
+      {
+       "value": "Bleached eyebrows.",
+       "label": "Bleached brows"
+      },
+      {
+       "value": "No eyebrows.",
+       "label": "No eyebrows"
+      },
+      {
+       "value": "A gold grill on the teeth.",
+       "label": "Gold grill"
+      },
+      {
+       "value": "Braces on the teeth.",
+       "label": "Braces"
+      },
+      {
+       "value": "A small scar through one eyebrow.",
+       "label": "Eyebrow scar"
+      },
+      {
+       "value": "Small gems stuck on the cheekbones.",
+       "label": "Face gems"
+      },
+      {
+       "value": "Pointed elf ears.",
+       "label": "Elf ears"
+      },
+      {
+       "value": "Very long eyelashes.",
+       "label": "Long lashes"
+      },
+      {
+       "value": "A strip across the nose.",
+       "label": "Nose strip"
+      }
+     ],
+     "help": "Up to 3."
+    },
+    {
+     "id": "style",
+     "type": "select",
+     "label": "Style",
+     "default": "Wearing casual everyday clothes.",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": "Wearing casual everyday clothes.",
+       "label": "Casual"
+      },
+      {
+       "value": "Wearing streetwear.",
+       "label": "Streetwear"
+      },
+      {
+       "value": "Wearing 1970s retro clothes.",
+       "label": "Retro"
+      },
+      {
+       "value": "Wearing sporty athletic clothes.",
+       "label": "Sporty"
+      },
+      {
+       "value": "Wearing early-2000s Y2K fashion.",
+       "label": "Y2K"
+      },
+      {
+       "value": "Wearing a bold theatrical costume.",
+       "label": "Theatrical"
+      },
+      {
+       "value": "Wearing gothic black clothes.",
+       "label": "Gothic"
+      },
+      {
+       "value": "Wearing a tailored suit.",
+       "label": "Suit"
+      }
+     ]
+    },
+    {
+     "id": "accessory",
+     "type": "select",
+     "label": "Accessories",
+     "options": [
+      {
+       "value": "Glasses.",
+       "label": "Glasses"
+      },
+      {
+       "value": "Headphones around the neck.",
+       "label": "Headphones"
+      },
+      {
+       "value": "Jewelry.",
+       "label": "Jewelry"
+      },
+      {
+       "value": "A hat.",
+       "label": "Hat"
+      },
+      {
+       "value": "A bag over one shoulder.",
+       "label": "Bag"
+      }
+     ],
+     "help": "Up to 3."
+    },
+    {
+     "id": "scene",
+     "type": "select",
+     "label": "Scene",
+     "default": "Standing in a plain light-gray photo studio, full body, soft even light.",
+     "options": [
+      {
+       "value": "Standing in a plain light-gray photo studio, full body, soft even light.",
+       "label": "Studio"
+      },
+      {
+       "value": "Stretching on a rooftop at sunrise, full body.",
+       "label": "Fitness"
+      },
+      {
+       "value": "With a backpack at a viewpoint above a coastal town.",
+       "label": "Travel"
+      },
+      {
+       "value": "Posing on a city street, full body.",
+       "label": "Fashion"
+      },
+      {
+       "value": "Tasting a dish at a busy street food stall at night.",
+       "label": "Food"
+      },
+      {
+       "value": "At a desk with a laptop and a camera on a tripod, warm desk lamp.",
+       "label": "Tech"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "text",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "2:3",
+     "options": [
+      {
+       "value": "1:1",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1024
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1024
+        }
+       ]
+      },
+      {
+       "value": "4:3",
+       "label": "4:3",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1152
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 864
+        }
+       ]
+      },
+      {
+       "value": "3:4",
+       "label": "3:4",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 864
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1152
+        }
+       ]
+      },
+      {
+       "value": "3:2",
+       "label": "3:2",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1248
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 832
+        }
+       ]
+      },
+      {
+       "value": "2:3",
+       "label": "2:3",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 832
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1248
+        }
+       ]
+      },
+      {
+       "value": "5:4",
+       "label": "5:4",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1120
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 896
+        }
+       ]
+      },
+      {
+       "value": "4:5",
+       "label": "4:5",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 896
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1120
+        }
+       ]
+      },
+      {
+       "value": "16:9",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1344
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 768
+        }
+       ]
+      },
+      {
+       "value": "9:16",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 768
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1344
+        }
+       ]
+      },
+      {
+       "value": "21:9",
+       "label": "21:9",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1536
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 640
+        }
+       ]
+      }
+     ],
+     "help": "At 1K the image has about 1 megapixel in this shape; Resolution scales it."
+    },
+    {
+     "id": "resolution",
+     "type": "select",
+     "label": "Resolution",
+     "default": 1,
+     "options": [
+      {
+       "value": 1,
+       "label": "1K"
+      },
+      {
+       "value": 1.5,
+       "label": "1.5K"
+      },
+      {
+       "value": 2,
+       "label": "2K"
+      }
+     ],
+     "help": "1K is about 1 megapixel; 2K is four times the pixels and takes about four times as long."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A vertical photo for social media of a made-up character: {kind}. {gender}{age}{origin}. {skin} {build} {stature} {proportions} {hair} {haircolor} {head} {neck} {eyes} {eyecolor} {feature} {facialhair} {trait} {style} {accessory} {scene} Natural skin texture with visible pores, a believable photo. The clothes and shoes are plain, with no letters, prints, labels or logos anywhere. {details}"
+    }
+   ]
+  },
+  {
+   "id": "billboard",
+   "name": "Billboard",
+   "summary": "Your photo on a giant lit billboard over a city street.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "where",
+     "type": "select",
+     "label": "Where",
+     "default": "on a skyscraper at night",
+     "options": [
+      {
+       "value": "on a skyscraper at night",
+       "label": "Skyscraper at night"
+      },
+      {
+       "value": "over a busy highway at dusk",
+       "label": "Highway at dusk"
+      },
+      {
+       "value": "in a rainy city square",
+       "label": "Rainy city square"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The photo from <ref_image_0> displayed on a giant billboard {where}, the billboard lit up, pedestrians and traffic below, realistic. {details}"
+    }
+   ]
+  },
+  {
+   "id": "breakdown",
+   "name": "Breakdown",
+   "summary": "The subject of your photo taken apart into labeled components, knolling style.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The subject of <ref_image_0> taken apart into its components, laid out neatly on a grid with small labels, knolling photography, top-down, white background. {details}"
+    }
+   ]
+  },
+  {
+   "id": "brick-toy",
+   "name": "Brick Toy",
+   "summary": "The subject of your photo rebuilt from interlocking plastic bricks.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The subject of <ref_image_0> rebuilt as a toy made of interlocking plastic bricks, blocky shapes, studs visible, on a white table. {details}"
+    }
+   ]
+  },
+  {
+   "id": "burning-sunset",
+   "name": "Burning Sunset",
+   "summary": "Your scene under a blazing sunset sky.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The scene from <ref_image_0> under a blazing sunset: the sky on fire with orange and crimson clouds, long shadows, warm light on everything, composition unchanged. {details}"
+    }
+   ]
+  },
+  {
+   "id": "cafe-60s",
+   "name": "60s Cafe",
+   "summary": "You in a 1960s cafe: period clothes, chrome counter, film grain.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> sitting in a 1960s cafe: period clothes and hairstyle, chrome counter, pastel colors, Kodachrome film grain, warm light. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "cinema-studio",
+   "name": "Cinema Studio",
+   "summary": "Pick genre, era, camera body, lens, focal length, aperture, lighting and color palette; they become part of the prompt.",
+   "inputs": [
+    {
+     "id": "prompt",
+     "type": "textarea",
+     "label": "Scene",
+     "required": true,
+     "default": "A detective in a trench coat lights a cigarette under a streetlamp on a rainy night"
+    },
+    {
+     "id": "genre",
+     "type": "select",
+     "label": "Genre",
+     "options": [
+      {
+       "value": "",
+       "label": "General"
+      },
+      {
+       "value": " from a drama",
+       "label": "Drama"
+      },
+      {
+       "value": " from a film noir",
+       "label": "Noir"
+      },
+      {
+       "value": " from a comedy",
+       "label": "Comedy"
+      },
+      {
+       "value": " from a horror film",
+       "label": "Horror"
+      },
+      {
+       "value": " from an action film",
+       "label": "Action"
+      },
+      {
+       "value": " from an epic",
+       "label": "Epic"
+      },
+      {
+       "value": " from a science-fiction film",
+       "label": "Sci-fi"
+      },
+      {
+       "value": " from a western",
+       "label": "Western"
+      }
+     ],
+     "help": "The kind of film the still comes from."
+    },
+    {
+     "id": "era",
+     "type": "select",
+     "label": "Era",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": " set in the 1920s",
+       "label": "1920s"
+      },
+      {
+       "value": " set in the 1950s",
+       "label": "1950s"
+      },
+      {
+       "value": " set in the 1960s",
+       "label": "1960s"
+      },
+      {
+       "value": " set in the 1970s",
+       "label": "1970s"
+      },
+      {
+       "value": " set in the 1980s",
+       "label": "1980s"
+      },
+      {
+       "value": " set in the 1990s",
+       "label": "1990s"
+      },
+      {
+       "value": " set in the 2000s",
+       "label": "2000s"
+      },
+      {
+       "value": " set in the present day",
+       "label": "Present day"
+      },
+      {
+       "value": " set in the near future",
+       "label": "Future"
+      }
+     ]
+    },
+    {
+     "id": "camera",
+     "type": "select",
+     "label": "Camera",
+     "default": "the full-frame digital cinema look, natural and smooth",
+     "options": [
+      {
+       "value": "the crisp, clean detail of 8K digital cinema",
+       "label": "Modular 8K Digital"
+      },
+      {
+       "value": "the full-frame digital cinema look, natural and smooth",
+       "label": "Full-Frame Cine Digital"
+      },
+      {
+       "value": "the rich detail and fine grain of large-format 70mm film",
+       "label": "Grand Format 70mm Film"
+      },
+      {
+       "value": "the polished Super 35 digital studio look",
+       "label": "Studio Digital S35"
+      },
+      {
+       "value": "the soft, grainy texture of 16mm film",
+       "label": "Classic 16mm Film"
+      },
+      {
+       "value": "the smooth, wide-latitude large-format digital look",
+       "label": "Premium Large Format Digital"
+      }
+     ]
+    },
+    {
+     "id": "lens",
+     "type": "select",
+     "label": "Lens",
+     "default": "a classic anamorphic widescreen look with oval bokeh and blue streak flares",
+     "options": [
+      {
+       "value": "tilt-shift selective focus",
+       "label": "Creative Tilt Lens"
+      },
+      {
+       "value": "subtle anamorphic oval bokeh and horizontal flares",
+       "label": "Compact Anamorphic"
+      },
+      {
+       "value": "extreme macro detail",
+       "label": "Extreme Macro"
+      },
+      {
+       "value": "the warm, slightly soft rendering of 1970s cinema glass",
+       "label": "70s Cinema Prime"
+      },
+      {
+       "value": "a classic anamorphic widescreen look with oval bokeh and blue streak flares",
+       "label": "Classic Anamorphic"
+      },
+      {
+       "value": "clean, sharp modern rendering",
+       "label": "Premium Modern Prime"
+      },
+      {
+       "value": "warm-toned cinematic rendering",
+       "label": "Warm Cinema Prime"
+      },
+      {
+       "value": "swirling vintage bokeh",
+       "label": "Swirl Bokeh Portrait"
+      },
+      {
+       "value": "soft vintage rendering with gentle flare",
+       "label": "Vintage Prime"
+      },
+      {
+       "value": "a halation glow around the highlights",
+       "label": "Halation Diffusion"
+      },
+      {
+       "value": "ultra-sharp clinical detail",
+       "label": "Clinical Sharp Prime"
+      }
+     ]
+    },
+    {
+     "id": "focal",
+     "type": "select",
+     "label": "Focal length",
+     "default": "a natural 35mm perspective",
+     "options": [
+      {
+       "value": "an ultra-wide 8mm perspective",
+       "label": "8 mm"
+      },
+      {
+       "value": "a wide-angle 14mm perspective",
+       "label": "14 mm"
+      },
+      {
+       "value": "a dynamic wide 24mm perspective",
+       "label": "24 mm"
+      },
+      {
+       "value": "a natural 35mm perspective",
+       "label": "35 mm"
+      },
+      {
+       "value": "a standard 50mm perspective",
+       "label": "50 mm"
+      },
+      {
+       "value": "a classic 85mm portrait perspective",
+       "label": "85 mm"
+      }
+     ]
+    },
+    {
+     "id": "aperture",
+     "type": "select",
+     "label": "Aperture",
+     "default": "aperture f/1.4, shallow depth of field, creamy bokeh",
+     "options": [
+      {
+       "value": "aperture f/1.4, shallow depth of field, creamy bokeh",
+       "label": "f/1.4"
+      },
+      {
+       "value": "aperture f/4, balanced depth of field",
+       "label": "f/4"
+      },
+      {
+       "value": "aperture f/11, deep focus clarity, sharp foreground to background",
+       "label": "f/11"
+      }
+     ]
+    },
+    {
+     "id": "lighting",
+     "type": "select",
+     "label": "Lighting",
+     "default": "cinematic lighting",
+     "options": [
+      {
+       "value": "cinematic lighting",
+       "label": "Auto"
+      },
+      {
+       "value": "the subject in silhouette against a bright background",
+       "label": "Silhouette"
+      },
+      {
+       "value": "lit only by practical lamps visible in the scene",
+       "label": "Practicals"
+      },
+      {
+       "value": "soft daylight from a single window at the side",
+       "label": "Window"
+      },
+      {
+       "value": "a hard light falling from straight above, deep shadows under the brow",
+       "label": "Overhead"
+      },
+      {
+       "value": "a strong light behind the subject, a glowing rim and flare",
+       "label": "Backlight"
+      },
+      {
+       "value": "two soft lights crossing from opposite sides",
+       "label": "Soft cross"
+      },
+      {
+       "value": "low-key lighting, mostly shadow, one small key light",
+       "label": "Low key"
+      },
+      {
+       "value": "colored light from neon signs, magenta and cyan",
+       "label": "Neon"
+      }
+     ]
+    },
+    {
+     "id": "palette",
+     "type": "select",
+     "label": "Color palette",
+     "default": "natural color science",
+     "options": [
+      {
+       "value": "natural color science",
+       "label": "Auto"
+      },
+      {
+       "value": "teal shadows and warm orange skin tones",
+       "label": "Teal and orange"
+      },
+      {
+       "value": "desaturated, high-contrast bleach-bypass color",
+       "label": "Bleach bypass"
+      },
+      {
+       "value": "warm amber and brown tones",
+       "label": "Warm amber"
+      },
+      {
+       "value": "cold blue and steel-gray tones",
+       "label": "Cold blue"
+      },
+      {
+       "value": "deep emerald greens with gold highlights",
+       "label": "Emerald and gold"
+      },
+      {
+       "value": "soft pastel colors, low contrast",
+       "label": "Pastel"
+      },
+      {
+       "value": "saturated magenta, cyan and violet",
+       "label": "Neon night"
+      },
+      {
+       "value": "faded film colors with lifted blacks",
+       "label": "Faded film"
+      },
+      {
+       "value": "black and white",
+       "label": "Monochrome"
+      },
+      {
+       "value": "sepia-toned",
+       "label": "Sepia"
+      },
+      {
+       "value": "deep crimson reds against black",
+       "label": "Crimson"
+      },
+      {
+       "value": "earthy ochre, olive and rust tones",
+       "label": "Earth tones"
+      }
+     ]
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9",
+     "options": [
+      {
+       "value": "16:9",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1344
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 768
+        }
+       ]
+      },
+      {
+       "value": "21:9",
+       "label": "21:9",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1536
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 640
+        }
+       ]
+      },
+      {
+       "value": "4:3",
+       "label": "4:3",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1152
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 864
+        }
+       ]
+      },
+      {
+       "value": "1:1",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1024
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1024
+        }
+       ]
+      },
+      {
+       "value": "4:5",
+       "label": "4:5",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 896
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1120
+        }
+       ]
+      },
+      {
+       "value": "9:16",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 768
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1344
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "resolution",
+     "type": "select",
+     "label": "Resolution",
+     "default": 1,
+     "options": [
+      {
+       "value": 1,
+       "label": "1K"
+      },
+      {
+       "value": 1.5,
+       "label": "1.5K"
+      },
+      {
+       "value": 2,
+       "label": "2K"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "prompt",
+     "template": "A cinematic film still{genre}{era}: {prompt}. The look: {camera}; {lens}; {focal}; {aperture}. Lighting: {lighting}. Color: {palette}. High dynamic range, ultra-detailed"
+    }
+   ]
+  },
+  {
+   "id": "color-grade",
+   "name": "Color Grade",
+   "summary": "Six color grades for a photo: teal and orange, vintage film, noir, pastel, B&W, golden hour.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "look",
+     "type": "select",
+     "label": "Look",
+     "default": "a strong teal and orange cinematic grade, shadows pushed to deep teal, skin tones and highlights warm orange, high contrast, slightly lifted blacks, fine film grain, like a blockbuster movie still",
+     "options": [
+      {
+       "value": "a strong teal and orange cinematic grade, shadows pushed to deep teal, skin tones and highlights warm orange, high contrast, slightly lifted blacks, fine film grain, like a blockbuster movie still",
+       "label": "Teal and orange"
+      },
+      {
+       "value": "a warm vintage film grade, golden-brown midtones, faded blacks, soft contrast, a slight green in the shadows and fine grain",
+       "label": "Warm vintage film"
+      },
+      {
+       "value": "a cold noir grade, heavily desaturated, blue-black shadows, pale cool skin, crushed blacks, hard contrast, a faint cyan tint in the highlights",
+       "label": "Cold noir"
+      },
+      {
+       "value": "a soft pastel grade, low contrast, lifted shadows, pale pink, mint and lavender tints, bright airy highlights",
+       "label": "Pastel"
+      },
+      {
+       "value": "a high-contrast black and white grade, no color at all, deep blacks, bright whites, strong local contrast and visible grain",
+       "label": "High-contrast B&W"
+      },
+      {
+       "value": "a golden hour grade, warm amber light over everything, warm highlights on the skin, a soft orange glow, gentle contrast",
+       "label": "Golden hour"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Color grade this photo with {look}; keep every detail and the composition. {details}"
+    }
+   ]
+  },
+  {
+   "id": "comic-book",
+   "name": "Comic Book",
+   "summary": "Your photo as a comic book panel: ink lines, halftone, a caption box.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The photo from <ref_image_0> as a comic book panel: bold ink outlines, halftone dots, flat colors, an action caption box, dynamic framing. {details}"
+    }
+   ]
+  },
+  {
+   "id": "commercial-faces",
+   "name": "Commercial Faces",
+   "summary": "Campaign portraits of you: skincare, corporate, sportswear or editorial.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "use",
+     "type": "select",
+     "label": "Campaign",
+     "default": "a sportswear campaign shot: the same person in a black athletic top, a light sheen of sweat, dramatic low-key lighting with a rim light, dark concrete gym background, intense look at the camera, editorial composition.",
+     "options": [
+      {
+       "value": "a sportswear campaign shot: the same person in a black athletic top, a light sheen of sweat, dramatic low-key lighting with a rim light, dark concrete gym background, intense look at the camera, editorial composition.",
+       "label": "Sportswear"
+      },
+      {
+       "value": "a skincare advertisement: the same person in a soft white top with glowing dewy skin, holding a small white jar of face cream near the cheek, bright white studio with soft beauty-dish lighting, clean pastel backdrop, glossy magazine composition.",
+       "label": "Skincare advert"
+      },
+      {
+       "value": "a corporate brochure portrait: the same person in a tailored navy suit, standing in a bright glass office with a blurred city view behind, soft window light, confident friendly expression, crisp professional photography.",
+       "label": "Corporate brochure"
+      },
+      {
+       "value": "a fashion editorial shot: the same person in a structured designer coat, dramatic side light carving the face, a seamless colored paper backdrop, a strong pose, high-end magazine photography.",
+       "label": "Fashion editorial"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Turn this photo into {use} Keep the face identical. No text, letters or logos anywhere in the image. {details}"
+    }
+   ]
+  },
+  {
+   "id": "edit-text",
+   "name": "Edit Text",
+   "summary": "Replaces the text written in an image, keeping the font and perspective.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Image with text",
+     "required": true
+    },
+    {
+     "id": "old",
+     "type": "text",
+     "label": "Text to replace",
+     "required": true
+    },
+    {
+     "id": "new",
+     "type": "text",
+     "label": "New text",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Replace the text \"{old}\" with \"{new}\" in <ref_image_0>, keeping the same font, color, size and perspective; nothing else changes. {details}"
+    }
+   ]
+  },
+  {
+   "id": "fashion-factory",
+   "name": "Fashion Factory",
+   "summary": "A fashion catalog photo of you wearing a garment from a second photo.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "image2",
+     "type": "image",
+     "label": "Garment photo",
+     "required": true
+    },
+    {
+     "id": "scene",
+     "type": "select",
+     "label": "Scene",
+     "default": "in a white studio cyclorama",
+     "options": [
+      {
+       "value": "in a white studio cyclorama",
+       "label": "Studio cyclorama"
+      },
+      {
+       "value": "on a city street at golden hour",
+       "label": "City street, golden hour"
+      },
+      {
+       "value": "in a minimalist loft",
+       "label": "Minimalist loft"
+      },
+      {
+       "value": "walking a runway under spotlights",
+       "label": "Runway"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A fashion catalog photo: the person from <ref_image_0> wearing the garment from <ref_image_1>, full-length, {scene}. Keep the face identical and the garment's cut, color and pattern exactly as in its photo. {details}"
+    }
+   ]
+  },
+  {
+   "id": "figure-3d",
+   "name": "3D Figure",
+   "summary": "Your photo as a collectible figure in a blister pack on a shelf.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The subject of <ref_image_0> as a collectible 3D figure in a clear blister pack with a printed cardboard backing, on a shelf, product photography lighting. {details}"
+    }
+   ]
+  },
+  {
+   "id": "fridge-ad",
+   "name": "Fridge Ad",
+   "summary": "Your product inside an illuminated display fridge, condensation on the glass.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The product from <ref_image_0> standing inside an illuminated glass-door display fridge in a shop, cold light, condensation on the glass, rows of shelves. Keep the product identical: shape, label, text and colors. {details}"
+    }
+   ]
+  },
+  {
+   "id": "game-styles",
+   "name": "Game Styles",
+   "summary": "You as a character in 12 kinds of video game, from 16-bit pixel art to voxel worlds.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "style",
+     "type": "select",
+     "label": "Game style",
+     "default": "a 16-bit pixel art platformer",
+     "options": [
+      {
+       "value": "a 16-bit pixel art platformer",
+       "label": "16-bit platformer"
+      },
+      {
+       "value": "a low-poly 1990s console game",
+       "label": "Low-poly 90s console"
+      },
+      {
+       "value": "a cel-shaded action game",
+       "label": "Cel-shaded action"
+      },
+      {
+       "value": "an isometric role-playing game",
+       "label": "Isometric RPG"
+      },
+      {
+       "value": "a voxel block-building game",
+       "label": "Voxel builder"
+      },
+      {
+       "value": "a claymation adventure game",
+       "label": "Claymation adventure"
+      },
+      {
+       "value": "a 2D fighting game character select screen",
+       "label": "Fighting game select screen"
+      },
+      {
+       "value": "a visual novel portrait",
+       "label": "Visual novel"
+      },
+      {
+       "value": "a neon cyberpunk shooter",
+       "label": "Neon cyberpunk shooter"
+      },
+      {
+       "value": "a cozy farming simulator",
+       "label": "Cozy farming sim"
+      },
+      {
+       "value": "a kart racing game",
+       "label": "Kart racer"
+      },
+      {
+       "value": "a survival horror game, no gore",
+       "label": "Survival horror"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The same person as in <ref_image_0> as a character in {style}, keep the face recognizable. {details}"
+    }
+   ]
+  },
+  {
+   "id": "giallo",
+   "name": "Giallo Horror",
+   "summary": "A 1970s Italian giallo film still: red and blue gels, deep shadows, no blood.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> in a 1970s Italian giallo film still: saturated red and blue gel lighting, deep shadows, a gloved hand at the edge of the frame, film grain. No blood, no wounds. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "giant-product",
+   "name": "Giant Product",
+   "summary": "Your product as a giant monument over a city skyline, people tiny at its base.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "time",
+     "type": "select",
+     "label": "Time of day",
+     "default": "at sunset",
+     "options": [
+      {
+       "value": "at sunset",
+       "label": "Sunset"
+      },
+      {
+       "value": "at night with the city lights on",
+       "label": "Night, city lights"
+      },
+      {
+       "value": "on a foggy morning",
+       "label": "Foggy morning"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The product from <ref_image_0> as a giant monument standing over a city skyline {time}, people and cars tiny at its base, wide-angle shot, realistic scale and lighting. Keep the product identical: shape, label, text and colors. {details}"
+    }
+   ]
+  },
+  {
+   "id": "glitter-sticker",
+   "name": "Glitter Sticker",
+   "summary": "You as a glossy glitter sticker with a white die-cut border.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> as a glossy glitter sticker: simplified cute illustration, sparkling holographic texture, thick white die-cut border, on a plain white background. {details}"
+    }
+   ]
+  },
+  {
+   "id": "graffiti-ad",
+   "name": "Graffiti Ad",
+   "summary": "Your product as a spray-paint graffiti mural on a brick wall.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The product from <ref_image_0> painted as a large spray-paint graffiti mural on a brick wall in the street, paint drips and stencil edges, daylight. Keep its shape, label and colors recognizable. {details}"
+    }
+   ]
+  },
+  {
+   "id": "headshot",
+   "name": "Studio Headshot",
+   "summary": "A professional studio headshot from one selfie: backdrop and outfit of your choice.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your selfie",
+     "required": true
+    },
+    {
+     "id": "backdrop",
+     "type": "select",
+     "label": "Backdrop",
+     "default": "plain light grey backdrop",
+     "options": [
+      {
+       "value": "plain light grey backdrop",
+       "label": "Light grey"
+      },
+      {
+       "value": "dark charcoal backdrop",
+       "label": "Dark charcoal"
+      },
+      {
+       "value": "in a bright office with blurred windows",
+       "label": "Office, blurred"
+      },
+      {
+       "value": "outdoors with golden-hour bokeh",
+       "label": "Outdoor bokeh"
+      }
+     ]
+    },
+    {
+     "id": "outfit",
+     "type": "select",
+     "label": "Outfit",
+     "default": "a navy blazer over a white shirt",
+     "options": [
+      {
+       "value": "a navy blazer over a white shirt",
+       "label": "Navy blazer"
+      },
+      {
+       "value": "a black turtleneck",
+       "label": "Black turtleneck"
+      },
+      {
+       "value": "a light linen shirt",
+       "label": "Linen shirt"
+      },
+      {
+       "value": "the same clothes as in the photo",
+       "label": "As in the photo"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A professional studio headshot of the same person as in <ref_image_0>, {backdrop}, wearing {outfit}, soft three-point lighting, sharp focus on the eyes, shoulders-up framing. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "image-effects",
+   "name": "Image Effects",
+   "summary": "Ten effects for a photo: glitch, double exposure, neon, sketch, watercolor and more.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "effect",
+     "type": "select",
+     "label": "Effect",
+     "default": "a heavy digital glitch effect: strong horizontal displacement bands, red and cyan RGB channel split, blocky pixel corruption, scan lines and data-mosh smears across the frame",
+     "options": [
+      {
+       "value": "a heavy digital glitch effect: strong horizontal displacement bands, red and cyan RGB channel split, blocky pixel corruption, scan lines and data-mosh smears across the frame",
+       "label": "Glitch"
+      },
+      {
+       "value": "a double exposure: the silhouette of the main subject filled with a pine forest and mountains at dusk, the background faded to white, a soft fine-art blend",
+       "label": "Double exposure"
+      },
+      {
+       "value": "glowing neon outlines: bright pink and cyan neon tubes trace the edges of the subject and the main shapes, the rest of the photo darkened to near black",
+       "label": "Neon outline"
+      },
+      {
+       "value": "a graphite pencil sketch look: the whole photo redrawn as a detailed pencil drawing on white paper, hatching for the shadows, no color",
+       "label": "Pencil sketch"
+      },
+      {
+       "value": "a watercolor painting look: soft washes of color bleeding into each other, visible paper texture, loose brush edges, white paper showing through",
+       "label": "Watercolor"
+      },
+      {
+       "value": "a pop art look: bold flat colors, thick black outlines and halftone dots, like a 1960s comic print",
+       "label": "Pop art"
+      },
+      {
+       "value": "a vintage 1970s film photo look: faded warm colors, lifted blacks, heavy film grain, light leaks and a slight blur",
+       "label": "Vintage film"
+      },
+      {
+       "value": "an infrared photo look: foliage and skin turned pale white and pink, dark skies, high contrast, a dreamy glow",
+       "label": "Infrared"
+      },
+      {
+       "value": "a red-cyan anaglyph 3D look: the image doubled, a red copy shifted left and a cyan copy shifted right, like an old 3D-glasses print",
+       "label": "Anaglyph 3D"
+      },
+      {
+       "value": "a thermal camera look: false colors from deep blue for cold to yellow and white for warm, people glowing orange and yellow, no fine texture",
+       "label": "Thermal camera"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Apply {effect} to this photo; the scene stays recognizable. {details}"
+    }
+   ]
+  },
+  {
+   "id": "j-magazine",
+   "name": "J-Magazine",
+   "summary": "You on the cover of a Japanese fashion magazine.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> on the cover of a Japanese fashion magazine: bold vertical Japanese headlines, a masthead at the top, colorful text blocks, glossy print look. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "j-poster",
+   "name": "J-Poster",
+   "summary": "A Japanese-style graphic poster of you.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A Japanese-style poster featuring the person from <ref_image_0>: bold red and black graphic design, vertical typography, rising-sun rays, print texture. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "japanese-show",
+   "name": "Japanese Show",
+   "summary": "You on a retro Japanese TV variety show, 4-panel screen.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> on a retro Japanese TV variety show: a 4-panel screen layout, bright studio set, colorful caption text overlays, 1990s broadcast look. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "macro-product",
+   "name": "Macro Product",
+   "summary": "A macro photograph of one detail of your product: texture, edges and label filling the frame.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Extreme macro photograph of a detail of the product from <ref_image_0>: its texture, edges and label fill the frame, 100mm macro lens, soft diffused light. Keep the product identical: shape, label, text and colors. {details}"
+    }
+   ]
+  },
+  {
+   "id": "macro-scene",
+   "name": "Macro Scene",
+   "summary": "An extreme macro close-up of your product in a natural setting: stone, leaves, sand or ice.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "setting",
+     "type": "select",
+     "label": "Setting",
+     "default": "on wet black stone with mist",
+     "options": [
+      {
+       "value": "on wet black stone with mist",
+       "label": "Wet black stone"
+      },
+      {
+       "value": "among fresh green leaves",
+       "label": "Green leaves"
+      },
+      {
+       "value": "on sand at golden hour",
+       "label": "Sand at golden hour"
+      },
+      {
+       "value": "on ice with frost crystals",
+       "label": "Ice and frost"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Extreme macro close-up of the product from <ref_image_0> {setting}, shallow depth of field, tiny water droplets, crisp texture. Keep the product identical: shape, label, text and colors. {details}"
+    }
+   ]
+  },
+  {
+   "id": "mascot",
+   "name": "Mascot",
+   "summary": "You in a football club mascot costume on the pitch.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "animal",
+     "type": "select",
+     "label": "Mascot",
+     "default": "lion",
+     "options": [
+      {
+       "value": "lion",
+       "label": "Lion"
+      },
+      {
+       "value": "eagle",
+       "label": "Eagle"
+      },
+      {
+       "value": "bulldog",
+       "label": "Bulldog"
+      },
+      {
+       "value": "bear",
+       "label": "Bear"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> in a full football club mascot costume: an oversized foam head of a {animal} held under one arm, team colors, standing on a stadium pitch, the crowd behind. The kit is a plain unbranded club kit with only a simple club crest: no sportswear brand logos, stripes or marks. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "meme",
+   "name": "Meme Generator",
+   "summary": "A meme image from a scene and two captions (FLUX 3 Klein).",
+   "inputs": [
+    {
+     "id": "scene",
+     "type": "textarea",
+     "label": "Scene",
+     "required": true,
+     "default": "a cat staring at a laptop screen with a worried face"
+    },
+    {
+     "id": "top",
+     "type": "text",
+     "label": "Top text",
+     "required": true,
+     "default": "WHEN THE BUILD"
+    },
+    {
+     "id": "bottom",
+     "type": "text",
+     "label": "Bottom text",
+     "required": true,
+     "default": "PASSES ON FRIDAY"
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "1:1",
+     "options": [
+      {
+       "value": "1:1",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1024
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1024
+        }
+       ]
+      },
+      {
+       "value": "4:3",
+       "label": "4:3",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1152
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 864
+        }
+       ]
+      },
+      {
+       "value": "3:4",
+       "label": "3:4",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 864
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1152
+        }
+       ]
+      },
+      {
+       "value": "3:2",
+       "label": "3:2",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1248
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 832
+        }
+       ]
+      },
+      {
+       "value": "2:3",
+       "label": "2:3",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 832
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1248
+        }
+       ]
+      },
+      {
+       "value": "5:4",
+       "label": "5:4",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1120
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 896
+        }
+       ]
+      },
+      {
+       "value": "4:5",
+       "label": "4:5",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 896
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1120
+        }
+       ]
+      },
+      {
+       "value": "16:9",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1344
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 768
+        }
+       ]
+      },
+      {
+       "value": "9:16",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 768
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 1344
+        }
+       ]
+      },
+      {
+       "value": "21:9",
+       "label": "21:9",
+       "sets": [
+        {
+         "node": "18:6",
+         "field": "width",
+         "value": 1536
+        },
+        {
+         "node": "18:6",
+         "field": "height",
+         "value": 640
+        }
+       ]
+      }
+     ],
+     "help": "At 1K the image has about 1 megapixel in this shape; Resolution scales it."
+    },
+    {
+     "id": "resolution",
+     "type": "select",
+     "label": "Resolution",
+     "default": 1,
+     "options": [
+      {
+       "value": 1,
+       "label": "1K"
+      },
+      {
+       "value": 1.5,
+       "label": "1.5K"
+      },
+      {
+       "value": 2,
+       "label": "2K"
+      }
+     ],
+     "help": "1K is about 1 megapixel; 2K is four times the pixels and takes about four times as long."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A meme image: {scene}. Bold white capital letters in a thick Impact-style font with a black outline read \"{top}\" at the top and \"{bottom}\" at the bottom of the image. {details}"
+    }
+   ]
+  },
+  {
+   "id": "micro-beasts",
+   "name": "Micro-Beasts",
+   "summary": "You surrounded by tiny cute animals.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "animals",
+     "type": "select",
+     "label": "Animals",
+     "default": "hamsters and kittens",
+     "options": [
+      {
+       "value": "hamsters and kittens",
+       "label": "Hamsters and kittens"
+      },
+      {
+       "value": "ducklings and bunnies",
+       "label": "Ducklings and bunnies"
+      },
+      {
+       "value": "tiny puppies",
+       "label": "Tiny puppies"
+      },
+      {
+       "value": "baby otters",
+       "label": "Baby otters"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> surrounded by tiny cute animals: {animals} climbing on their shoulders and hands, sharp detail, soft daylight. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "moodboard",
+   "name": "Moodboard",
+   "summary": "Anything you describe, in the look three reference images share: palette, light, texture and mood, like a moodboard (FLUX 3 Image Klein).",
+   "inputs": [
+    {
+     "id": "style1",
+     "type": "image",
+     "label": "Reference 1",
+     "required": true,
+     "help": "Three images with the look you want; their subjects are not copied."
+    },
+    {
+     "id": "style2",
+     "type": "image",
+     "label": "Reference 2",
+     "required": true
+    },
+    {
+     "id": "style3",
+     "type": "image",
+     "label": "Reference 3",
+     "required": true
+    },
+    {
+     "id": "prompt",
+     "type": "textarea",
+     "label": "Prompt",
+     "required": true,
+     "default": "a young man reading a newspaper on a park bench"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "3:2",
+     "options": [
+      {
+       "value": "1:1",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 1024
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 1024
+        }
+       ]
+      },
+      {
+       "value": "4:3",
+       "label": "4:3",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 1152
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 864
+        }
+       ]
+      },
+      {
+       "value": "3:4",
+       "label": "3:4",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 864
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 1152
+        }
+       ]
+      },
+      {
+       "value": "3:2",
+       "label": "3:2",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 1248
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 832
+        }
+       ]
+      },
+      {
+       "value": "2:3",
+       "label": "2:3",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 832
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 1248
+        }
+       ]
+      },
+      {
+       "value": "5:4",
+       "label": "5:4",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 1120
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 896
+        }
+       ]
+      },
+      {
+       "value": "4:5",
+       "label": "4:5",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 896
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 1120
+        }
+       ]
+      },
+      {
+       "value": "16:9",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 1344
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 768
+        }
+       ]
+      },
+      {
+       "value": "9:16",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 768
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 1344
+        }
+       ]
+      },
+      {
+       "value": "21:9",
+       "label": "21:9",
+       "sets": [
+        {
+         "node": "ff_size",
+         "field": "width",
+         "value": 1536
+        },
+        {
+         "node": "ff_size",
+         "field": "height",
+         "value": 640
+        }
+       ]
+      }
+     ],
+     "help": "At 1K the image has about 1 megapixel in this shape; Resolution scales it."
+    },
+    {
+     "id": "resolution",
+     "type": "select",
+     "label": "Resolution",
+     "default": 1,
+     "options": [
+      {
+       "value": 1,
+       "label": "1K"
+      },
+      {
+       "value": 1.5,
+       "label": "1.5K"
+      },
+      {
+       "value": 2,
+       "label": "2K"
+      }
+     ],
+     "help": "1K is about 1 megapixel; 2K is four times the pixels and takes about four times as long."
+    }
+   ],
+   "templates": [
+    {
+     "input": "prompt",
+     "template": "A new photo with exactly the look of <ref_image_0>, <ref_image_1> and <ref_image_2>: their color palette, color cast, grain, softness, contrast and light. It shows {prompt}. Use only their look: do not copy their subjects, objects or composition."
+    }
+   ]
+  },
+  {
+   "id": "mural",
+   "name": "Street Mural",
+   "summary": "You hand-painted on a large street mural.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> hand-painted on a large street mural on the side of a building, visible brush strokes, weathered paint, pedestrians passing below. {details}"
+    }
+   ]
+  },
+  {
+   "id": "outfit-shot",
+   "name": "Outfit Shot",
+   "summary": "A studio fashion shot of a garment on a model from your photo.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Model photo",
+     "required": true
+    },
+    {
+     "id": "image2",
+     "type": "image",
+     "label": "Garment photo",
+     "required": true
+    },
+    {
+     "id": "pose",
+     "type": "select",
+     "label": "Pose",
+     "default": "standing straight, hands relaxed",
+     "options": [
+      {
+       "value": "standing straight, hands relaxed",
+       "label": "Standing"
+      },
+      {
+       "value": "mid-step, walking toward the camera",
+       "label": "Walking"
+      },
+      {
+       "value": "sitting on a wooden stool",
+       "label": "On a stool"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A studio fashion photo of the person from <ref_image_0> modeling the garment from <ref_image_1>, {pose}, clean studio backdrop, soft light. Keep the face identical and the garment exactly as in its photo. {details}"
+    }
+   ]
+  },
+  {
+   "id": "outfit-swap",
+   "name": "Outfit Swap",
+   "summary": "Wear the whole outfit of the person in another photo.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "image2",
+     "type": "image",
+     "label": "Photo of the outfit",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> now dressed in the complete outfit worn by the person in <ref_image_1>, same pose, framing and background as <ref_image_0>. Keep the face identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "outfit-vending",
+   "name": "Outfit Vending",
+   "summary": "The clothes you are wearing, displayed item by item inside a lit vending machine.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The clothes and accessories worn in <ref_image_0> displayed as separate items inside an illuminated glass vending machine at night, each in its own slot with a price tag, neon glow. {details}"
+    }
+   ]
+  },
+  {
+   "id": "packshot",
+   "name": "Packshot",
+   "summary": "The closing frame of an ad: your product centered on a clean gradient with room for a tagline.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "backdrop",
+     "type": "select",
+     "label": "Backdrop",
+     "default": "dark charcoal",
+     "options": [
+      {
+       "value": "dark charcoal",
+       "label": "Dark charcoal"
+      },
+      {
+       "value": "clean white",
+       "label": "Clean white"
+      },
+      {
+       "value": "deep blue",
+       "label": "Deep blue"
+      },
+      {
+       "value": "warm beige",
+       "label": "Warm beige"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The closing packshot of a commercial: the product from <ref_image_0> centered on a smooth {backdrop} gradient background, a soft shadow under it, generous empty space above it. Keep the product identical: shape, label, text and colors. {details}"
+    }
+   ]
+  },
+  {
+   "id": "paint-app",
+   "name": "Paint App",
+   "summary": "Your photo redrawn in a 1990s computer paint program.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The photo from <ref_image_0> redrawn as a crude drawing made in a 1990s computer paint program: aliased lines, flat fill colors, a spray-can texture, white canvas with the program's toolbar at the edge. {details}"
+    }
+   ]
+  },
+  {
+   "id": "photodump",
+   "name": "Photodump",
+   "summary": "Four photos of you from one photo, in four scenes of an aesthetic, like a feed photo dump, in one run (FLUX 3 Image Klein).",
+   "inputs": [
+    {
+     "id": "photo",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "aesthetic",
+     "type": "select",
+     "label": "Aesthetic",
+     "default": "City nights",
+     "options": [
+      {
+       "value": "City nights",
+       "label": "City nights",
+       "sets": [
+        {
+         "node": "4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a neon-lit street at night, rain on the pavement, full body, walking toward the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t2",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, at a rooftop bar at dusk with the city lights behind, half body, sitting and laughing, looking away from the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t3",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a subway platform at night, a train arriving with motion blur, seen from the side, looking at something out of frame, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, in a diner restroom mirror late at night, direct flash, taking a mirror selfie, the phone partly covering the chin, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        }
+       ]
+      },
+      {
+       "value": "Beach trip",
+       "label": "Beach trip",
+       "sets": [
+        {
+         "node": "4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on the shoreline at golden hour, holding sandals, full body, walking toward the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t2",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, at a beach bar table with a fresh coconut drink, half body, sitting and laughing, looking away from the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t3",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a small boat with the sea behind, wind in the hair, seen from the side, looking at something out of frame, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, in a beach house mirror, sun-bleached light, taking a mirror selfie, the phone partly covering the chin, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        }
+       ]
+      },
+      {
+       "value": "Cozy home",
+       "label": "Cozy home",
+       "sets": [
+        {
+         "node": "4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, in a small kitchen, carrying a pot of pasta, full body, walking toward the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t2",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a couch under a knitted blanket with a book, half body, sitting and laughing, looking away from the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t3",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, by a rainy window in the morning, holding a coffee mug, seen from the side, looking at something out of frame, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, in a bathroom mirror in the morning light, taking a mirror selfie, the phone partly covering the chin, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        }
+       ]
+      },
+      {
+       "value": "Weekend outdoors",
+       "label": "Weekend outdoors",
+       "sets": [
+        {
+         "node": "4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a forest hiking trail with a backpack, full body, walking toward the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t2",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, at a picnic on the grass in a park, friends out of focus, half body, sitting and laughing, looking away from the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t3",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a lakeside path next to a bicycle, seen from the side, looking at something out of frame, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, in a cabin mirror, a flannel shirt on, taking a mirror selfie, the phone partly covering the chin, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        }
+       ]
+      },
+      {
+       "value": "Mexico City",
+       "label": "Mexico City",
+       "sets": [
+        {
+         "node": "4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a colorful street in Coyoac\u00e1n with papel picado overhead, full body, walking toward the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t2",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a trajinera boat in Xochimilco, flowers on its arch, half body, sitting and laughing, looking away from the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t3",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, at a market stall full of fruit, holding a mango on a stick, seen from the side, looking at something out of frame, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, in an elevator mirror of an old Roma Norte building, taking a mirror selfie, the phone partly covering the chin, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        }
+       ]
+      },
+      {
+       "value": "Flash editorial",
+       "label": "Flash editorial",
+       "sets": [
+        {
+         "node": "4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, against a white wall, direct flash, full body, walking toward the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t2",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, on a stool, direct flash and a hard shadow behind, half body, sitting and laughing, looking away from the camera, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t3",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, against a red wall, direct flash, seen from the side, looking at something out of frame, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        },
+        {
+         "node": "pd_t4",
+         "field": "text",
+         "value": "The same person as in <ref_image_0>, in a studio mirror, direct flash, taking a mirror selfie, the phone partly covering the chin, in clothes that suit the scene: a candid vertical phone snapshot. Keep the face, hairstyle and build identical. No text, no logos. {details}"
+        }
+       ]
+      }
+     ],
+     "help": "Four photos, one per scene of the aesthetic, all with the person from your photo."
+    },
+    {
+     "id": "details",
+     "type": "text",
+     "label": "Extra direction",
+     "help": "Added at the end of each of the four prompts."
+    }
+   ],
+   "templates": []
+  },
+  {
+   "id": "pixel-game",
+   "name": "Pixel Game",
+   "summary": "Your scene redrawn as 16-bit pixel art with a game HUD.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The scene from <ref_image_0> redrawn as 16-bit pixel art from a retro video game, limited palette, visible pixels, a side-view game HUD at the top. {details}"
+    }
+   ]
+  },
+  {
+   "id": "plushie",
+   "name": "Plushie",
+   "summary": "The subject of your photo remade as a soft plush toy.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The subject of <ref_image_0> remade as a soft plush toy: fleece fabric, stitched seams, embroidered eyes, sitting on a child's bed, soft daylight. {details}"
+    }
+   ]
+  },
+  {
+   "id": "poster",
+   "name": "Poster",
+   "summary": "Turns a product photo into a printed advertising poster with your headline (FLUX 3 Image Klein).",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "headline",
+     "type": "text",
+     "label": "Headline",
+     "required": true,
+     "default": "NEW SEASON"
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A printed advertising poster for the product from <ref_image_0>: the product large in the center, a bold headline reading \"{headline}\" at the top, a clean typographic layout, studio lighting, vivid colors. Keep the product identical: shape, label, text and colors. {details}"
+    }
+   ]
+  },
+  {
+   "id": "product-shot",
+   "name": "Product Shot",
+   "summary": "Turns a plain photo of a product into a styled product shot: pedestal, splash, beach and more.",
+   "inputs": [
+    {
+     "id": "product",
+     "type": "image",
+     "label": "Product photo",
+     "required": true,
+     "help": "Any clear photo of the product; the background does not matter"
+    },
+    {
+     "id": "scene",
+     "type": "select",
+     "label": "Scene",
+     "default": "on a white marble pedestal, soft studio light, clean light grey background, a gentle shadow",
+     "options": [
+      {
+       "value": "on a white marble pedestal, soft studio light, clean light grey background, a gentle shadow",
+       "label": "Marble pedestal"
+      },
+      {
+       "value": "on wet black stone with water droplets, dramatic rim light, dark background",
+       "label": "Wet stone, dramatic"
+      },
+      {
+       "value": "on a sunlit wooden table by a window, morning light, plants softly blurred behind",
+       "label": "Morning table"
+      },
+      {
+       "value": "floating in mid-air with water splashing around it, high-speed photo, blue gradient background",
+       "label": "Splash"
+      },
+      {
+       "value": "on a towel in the sand, bright summer sun, the ocean softly blurred behind",
+       "label": "Beach"
+      },
+      {
+       "value": "in a minimalist pastel set with geometric shapes, soft even light",
+       "label": "Pastel set"
+      },
+      {
+       "value": "held in a hand on a city street at golden hour, shallow depth of field",
+       "label": "In hand, street"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Anything else (optional)",
+     "help": "e.g. add fresh lemons around it, top-down view"
+    }
+   ],
+   "templates": [
+    {
+     "input": "scene",
+     "template": "Product photography: the product from <ref_image_0> {scene}. Keep the product identical: shape, label, text and colors. {details}"
+    }
+   ]
+  },
+  {
+   "id": "renaissance",
+   "name": "Renaissance",
+   "summary": "You as a Renaissance oil painting in a gilded museum frame.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> as a Renaissance oil painting: chiaroscuro light, period clothing, cracked varnish, in an ornate gilded frame on a museum wall. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "render-3d",
+   "name": "3D Render",
+   "summary": "A stylized 3D render of your photo: clay-like materials, soft studio light.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Turn this photo into a stylized 3D character render like a still from a modern animated film: the same person as a 3D cartoon character with smooth skin, large expressive eyes, exaggerated proportions, matte clay-like materials, soft studio lighting with subsurface scattering, clean gradient background; same hairstyle and clothes. {details}"
+    }
+   ]
+  },
+  {
+   "id": "sketch-to-real",
+   "name": "Sketch to Real",
+   "summary": "Turns a sketch into a photorealistic photo of the same scene.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your sketch",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Turn the sketch from <ref_image_0> into a photorealistic photograph of the same scene: same composition and subjects, real materials, natural light. {details}"
+    }
+   ]
+  },
+  {
+   "id": "skin-enhancer",
+   "name": "Skin Enhancer",
+   "summary": "A beauty-editor retouch: even tone, natural pores kept, no plastic smoothing.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Retouch the photo from <ref_image_0> like a beauty editor: even skin tone, natural pores and fine texture kept, blemishes reduced, no plastic smoothing. Everything else stays exactly the same. {details}"
+    }
+   ]
+  },
+  {
+   "id": "style-snap",
+   "name": "Style Snap",
+   "summary": "You in a complete new outfit: streetwear, business, gala, athleisure, 70s or monochrome.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "style",
+     "type": "select",
+     "label": "Style",
+     "default": "streetwear",
+     "options": [
+      {
+       "value": "streetwear",
+       "label": "Streetwear"
+      },
+      {
+       "value": "business formal",
+       "label": "Business formal"
+      },
+      {
+       "value": "evening gala",
+       "label": "Evening gala"
+      },
+      {
+       "value": "sporty athleisure",
+       "label": "Athleisure"
+      },
+      {
+       "value": "vintage 1970s",
+       "label": "Vintage 70s"
+      },
+      {
+       "value": "minimalist monochrome",
+       "label": "Minimal monochrome"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The same person as in <ref_image_0> wearing a complete {style} outfit, full-length shot in a matching setting, natural pose. Every piece of clothing and both shoes are unbranded, plain designs with no logos or brand marks. Keep the face, hairstyle and build identical. {details}"
+    }
+   ]
+  },
+  {
+   "id": "try-on",
+   "name": "Virtual Try-On",
+   "summary": "Try a garment on your own photo: same pose, same background, new clothes.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "image2",
+     "type": "image",
+     "label": "Garment photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person from <ref_image_0> wearing the clothing item from <ref_image_1>, same pose, framing and background as <ref_image_0>, natural fit and folds. Keep the face and everything else identical; keep the garment's color and pattern. {details}"
+    }
+   ]
+  },
+  {
+   "id": "ugc-shot",
+   "name": "UGC Shot",
+   "summary": "A casual phone photo of a hand holding your product, like a social media post.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "where",
+     "type": "select",
+     "label": "Where",
+     "default": "a bright kitchen",
+     "options": [
+      {
+       "value": "a bright kitchen",
+       "label": "Bright kitchen"
+      },
+      {
+       "value": "a busy cafe",
+       "label": "Cafe table"
+      },
+      {
+       "value": "a sunny park",
+       "label": "Outdoors in a park"
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Add a hand holding this product from below and replace the background with {where}, as a casual phone snapshot with slightly tilted framing and natural light. The product itself does not change: same angle, same size, and the label text stays sharp and perfectly legible, exactly as written in the photo. {details}"
+    }
+   ]
+  },
+  {
+   "id": "victory-card",
+   "name": "Victory Card",
+   "summary": "Your face on a playing card in a winning poker hand.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Make one large ornate playing card, the queen of hearts, lying on green casino felt next to a stack of poker chips. The card's portrait is this person's face, large and clearly recognizable, drawn in the classic playing-card illustration style with gold foil borders and the Q and heart symbols in the corners. {details}"
+    }
+   ]
+  }
+ ],
+ "video": [
+  {
+   "id": "asmr-host",
+   "name": "ASMR Host",
+   "summary": "You hosting an ASMR studio with a big microphone and fairy lights.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The person sits in a cozy ASMR studio with a large microphone in front of them, fairy lights behind, and whispers into the mic while gently handling a soft brush; close whispering sound. {details}"
+    }
+   ]
+  },
+  {
+   "id": "asmr-product",
+   "name": "ASMR Product",
+   "summary": "Your product in an ASMR clip: tapping, scratching, no music.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "An ASMR video: hands with manicured nails slowly tap and scratch the product, turning it under soft light, extreme close-up; crisp tapping and scratching sounds, no music, no voice. {details}"
+    }
+   ]
+  },
+  {
+   "id": "asmr-whisper",
+   "name": "ASMR Whisper",
+   "summary": "You whispering and tapping in a classic ASMR clip.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "An ASMR video: the person whispers softly toward the camera and taps their fingers on the table, slow gentle movements, warm low light; soft whispering and tapping sounds, no music. {details}"
+    }
+   ]
+  },
+  {
+   "id": "behind-the-scenes",
+   "name": "Behind the Scenes",
+   "summary": "The camera pulls back from your photo to reveal the film set around it.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The camera pulls back from the photo to reveal a film set around it: crew members, a boom microphone, softbox lights and a clapperboard, people moving about; the sound of a busy set, a director calling \"rolling\". {details}"
+    }
+   ]
+  },
+  {
+   "id": "chameleon",
+   "name": "Chameleon",
+   "summary": "A chameleon in your product's colors appears on it; the product stays as it is.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "colors",
+     "type": "text",
+     "label": "Product colors",
+     "required": true,
+     "default": "bright white with bold red patches",
+     "help": "The product's main colors; the chameleon takes them on, so it blends into the product."
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Format",
+     "default": "landscape",
+     "options": [
+      {
+       "value": "portrait",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 720
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 1280
+        }
+       ]
+      },
+      {
+       "value": "landscape",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 1280
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 720
+        }
+       ]
+      },
+      {
+       "value": "square",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 960
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 960
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 4
+    },
+    {
+     "id": "strength",
+     "type": "slider",
+     "label": "Transition strength",
+     "default": 1.0
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A chameleon climbs up onto the product and its skin shifts to the product's own colors and pattern, it blinks and rolls one eye; soft jungle ambience. {details}"
+    },
+    {
+     "input": "details",
+     "template": "Add a chameleon perched on top of this exact product. The chameleon is {colors} on its head, back and tail, the same colors as the product, so it blends into it. The product itself unchanged, same background, macro product photo."
+    }
+   ]
+  },
+  {
+   "id": "cinema-video",
+   "name": "Cinema Studio Video",
+   "summary": "Cinema Studio in motion: the same film look as the still, then up to three camera moves, a tempo and sound, on LTX-2.5.",
+   "inputs": [
+    {
+     "id": "prompt",
+     "type": "textarea",
+     "label": "Scene",
+     "required": true,
+     "default": "A detective in a trench coat lights a cigarette under a streetlamp on a rainy night, then looks up as headlights sweep across his face",
+     "help": "What happens in the shot. The first frame is drawn from it with the look below, then the shot moves."
+    },
+    {
+     "id": "moves",
+     "type": "select",
+     "label": "Camera move",
+     "default": [
+      "slowly dollies in toward the subject"
+     ],
+     "options": [
+      {
+       "value": "stays locked off on a tripod, perfectly still",
+       "label": "Static shot"
+      },
+      {
+       "value": "slowly dollies in toward the subject",
+       "label": "Dolly in"
+      },
+      {
+       "value": "slowly dollies back away from the subject",
+       "label": "Dolly out"
+      },
+      {
+       "value": "zooms in slowly",
+       "label": "Slow zoom in"
+      },
+      {
+       "value": "zooms out slowly",
+       "label": "Slow zoom out"
+      },
+      {
+       "value": "crash-zooms in fast on the subject",
+       "label": "Crash zoom"
+      },
+      {
+       "value": "dolly-zooms, moving in while zooming out so the background stretches behind the subject",
+       "label": "Dolly zoom"
+      },
+      {
+       "value": "pans left",
+       "label": "Pan left"
+      },
+      {
+       "value": "pans right",
+       "label": "Pan right"
+      },
+      {
+       "value": "whip-pans fast to the side with motion blur",
+       "label": "Whip pan"
+      },
+      {
+       "value": "tilts up",
+       "label": "Tilt up"
+      },
+      {
+       "value": "tilts down",
+       "label": "Tilt down"
+      },
+      {
+       "value": "trucks left, sliding sideways",
+       "label": "Truck left"
+      },
+      {
+       "value": "trucks right, sliding sideways",
+       "label": "Truck right"
+      },
+      {
+       "value": "glides left on a slider, close to the subject",
+       "label": "Slider left"
+      },
+      {
+       "value": "glides right on a slider, close to the subject",
+       "label": "Slider right"
+      },
+      {
+       "value": "arcs left around the subject",
+       "label": "Arc left"
+      },
+      {
+       "value": "arcs right around the subject",
+       "label": "Arc right"
+      },
+      {
+       "value": "rises straight up, staying level",
+       "label": "Pedestal up"
+      },
+      {
+       "value": "lowers straight down, staying level",
+       "label": "Pedestal down"
+      },
+      {
+       "value": "cranes up and back, rising over the scene",
+       "label": "Crane up"
+      },
+      {
+       "value": "cranes down from above toward the subject",
+       "label": "Crane down"
+      },
+      {
+       "value": "tracks behind the subject as they move",
+       "label": "Tracking"
+      },
+      {
+       "value": "tracks alongside the subject, moving sideways with them",
+       "label": "Side tracking"
+      },
+      {
+       "value": "is handheld, with a slight natural shake",
+       "label": "Handheld"
+      },
+      {
+       "value": "shows the character's point of view, moving as their eyes would",
+       "label": "POV"
+      },
+      {
+       "value": "is rigged to the actor's body, so their face stays fixed in the frame while the world sways behind them",
+       "label": "Snorricam"
+      },
+      {
+       "value": "sweeps around the subject in one fast, precise robotic-arm move",
+       "label": "Robot arm"
+      },
+      {
+       "value": "racks focus from the foreground to the background",
+       "label": "Rack focus"
+      },
+      {
+       "value": "orbits the scene from above like a drone",
+       "label": "Drone orbit"
+      },
+      {
+       "value": "pulls back and up into a high aerial view",
+       "label": "Aerial pullback"
+      },
+      {
+       "value": "flies over the scene from high above like a helicopter",
+       "label": "Helicopter shot"
+      },
+      {
+       "value": "circles around a frozen moment in slow motion, bullet-time style",
+       "label": "Bullet time"
+      }
+     ],
+     "help": "Up to 3, in the order picked. One move holds best: with two, the lab found the model does not always keep the order."
+    },
+    {
+     "id": "tempo",
+     "type": "select",
+     "label": "Tempo",
+     "options": [
+      {
+       "value": "",
+       "label": "Auto"
+      },
+      {
+       "value": " Calm pacing: slow, unhurried movement in one long take.",
+       "label": "Calm"
+      },
+      {
+       "value": " Dynamic pacing: brisk movement and a quick cut to a closer angle halfway through.",
+       "label": "Dynamic"
+      },
+      {
+       "value": " Chaotic pacing: frantic energy, fast action and several rapid cuts between angles.",
+       "label": "Chaotic"
+      },
+      {
+       "value": " One continuous shot, no cuts.",
+       "label": "Single shot"
+      }
+     ],
+     "help": "The editing rhythm. Single shot keeps one take; Dynamic and Chaotic ask for cuts."
+    },
+    {
+     "id": "genre",
+     "type": "select",
+     "label": "Genre",
+     "options": [
+      {
+       "value": "",
+       "label": "General"
+      },
+      {
+       "value": " from a drama",
+       "label": "Drama"
+      },
+      {
+       "value": " from a film noir",
+       "label": "Noir"
+      },
+      {
+       "value": " from a comedy",
+       "label": "Comedy"
+      },
+      {
+       "value": " from a horror film",
+       "label": "Horror"
+      },
+      {
+       "value": " from an action film",
+       "label": "Action"
+      },
+      {
+       "value": " from an epic",
+       "label": "Epic"
+      },
+      {
+       "value": " from a science-fiction film",
+       "label": "Sci-fi"
+      },
+      {
+       "value": " from a western",
+       "label": "Western"
+      }
+     ],
+     "help": "The kind of film the still comes from."
+    },
+    {
+     "id": "era",
+     "type": "select",
+     "label": "Era",
+     "options": [
+      {
+       "value": "",
+       "label": "Any"
+      },
+      {
+       "value": " set in the 1920s",
+       "label": "1920s"
+      },
+      {
+       "value": " set in the 1950s",
+       "label": "1950s"
+      },
+      {
+       "value": " set in the 1960s",
+       "label": "1960s"
+      },
+      {
+       "value": " set in the 1970s",
+       "label": "1970s"
+      },
+      {
+       "value": " set in the 1980s",
+       "label": "1980s"
+      },
+      {
+       "value": " set in the 1990s",
+       "label": "1990s"
+      },
+      {
+       "value": " set in the 2000s",
+       "label": "2000s"
+      },
+      {
+       "value": " set in the present day",
+       "label": "Present day"
+      },
+      {
+       "value": " set in the near future",
+       "label": "Future"
+      }
+     ]
+    },
+    {
+     "id": "camera",
+     "type": "select",
+     "label": "Camera",
+     "default": "the full-frame digital cinema look, natural and smooth",
+     "options": [
+      {
+       "value": "the crisp, clean detail of 8K digital cinema",
+       "label": "Modular 8K Digital"
+      },
+      {
+       "value": "the full-frame digital cinema look, natural and smooth",
+       "label": "Full-Frame Cine Digital"
+      },
+      {
+       "value": "the rich detail and fine grain of large-format 70mm film",
+       "label": "Grand Format 70mm Film"
+      },
+      {
+       "value": "the polished Super 35 digital studio look",
+       "label": "Studio Digital S35"
+      },
+      {
+       "value": "the soft, grainy texture of 16mm film",
+       "label": "Classic 16mm Film"
+      },
+      {
+       "value": "the smooth, wide-latitude large-format digital look",
+       "label": "Premium Large Format Digital"
+      }
+     ]
+    },
+    {
+     "id": "lens",
+     "type": "select",
+     "label": "Lens",
+     "default": "a classic anamorphic widescreen look with oval bokeh and blue streak flares",
+     "options": [
+      {
+       "value": "tilt-shift selective focus",
+       "label": "Creative Tilt Lens"
+      },
+      {
+       "value": "subtle anamorphic oval bokeh and horizontal flares",
+       "label": "Compact Anamorphic"
+      },
+      {
+       "value": "extreme macro detail",
+       "label": "Extreme Macro"
+      },
+      {
+       "value": "the warm, slightly soft rendering of 1970s cinema glass",
+       "label": "70s Cinema Prime"
+      },
+      {
+       "value": "a classic anamorphic widescreen look with oval bokeh and blue streak flares",
+       "label": "Classic Anamorphic"
+      },
+      {
+       "value": "clean, sharp modern rendering",
+       "label": "Premium Modern Prime"
+      },
+      {
+       "value": "warm-toned cinematic rendering",
+       "label": "Warm Cinema Prime"
+      },
+      {
+       "value": "swirling vintage bokeh",
+       "label": "Swirl Bokeh Portrait"
+      },
+      {
+       "value": "soft vintage rendering with gentle flare",
+       "label": "Vintage Prime"
+      },
+      {
+       "value": "a halation glow around the highlights",
+       "label": "Halation Diffusion"
+      },
+      {
+       "value": "ultra-sharp clinical detail",
+       "label": "Clinical Sharp Prime"
+      }
+     ]
+    },
+    {
+     "id": "focal",
+     "type": "select",
+     "label": "Focal length",
+     "default": "a natural 35mm perspective",
+     "options": [
+      {
+       "value": "an ultra-wide 8mm perspective",
+       "label": "8 mm"
+      },
+      {
+       "value": "a wide-angle 14mm perspective",
+       "label": "14 mm"
+      },
+      {
+       "value": "a dynamic wide 24mm perspective",
+       "label": "24 mm"
+      },
+      {
+       "value": "a natural 35mm perspective",
+       "label": "35 mm"
+      },
+      {
+       "value": "a standard 50mm perspective",
+       "label": "50 mm"
+      },
+      {
+       "value": "a classic 85mm portrait perspective",
+       "label": "85 mm"
+      }
+     ]
+    },
+    {
+     "id": "aperture",
+     "type": "select",
+     "label": "Aperture",
+     "default": "aperture f/1.4, shallow depth of field, creamy bokeh",
+     "options": [
+      {
+       "value": "aperture f/1.4, shallow depth of field, creamy bokeh",
+       "label": "f/1.4"
+      },
+      {
+       "value": "aperture f/4, balanced depth of field",
+       "label": "f/4"
+      },
+      {
+       "value": "aperture f/11, deep focus clarity, sharp foreground to background",
+       "label": "f/11"
+      }
+     ]
+    },
+    {
+     "id": "lighting",
+     "type": "select",
+     "label": "Lighting",
+     "default": "cinematic lighting",
+     "options": [
+      {
+       "value": "cinematic lighting",
+       "label": "Auto"
+      },
+      {
+       "value": "the subject in silhouette against a bright background",
+       "label": "Silhouette"
+      },
+      {
+       "value": "lit only by practical lamps visible in the scene",
+       "label": "Practicals"
+      },
+      {
+       "value": "soft daylight from a single window at the side",
+       "label": "Window"
+      },
+      {
+       "value": "a hard light falling from straight above, deep shadows under the brow",
+       "label": "Overhead"
+      },
+      {
+       "value": "a strong light behind the subject, a glowing rim and flare",
+       "label": "Backlight"
+      },
+      {
+       "value": "two soft lights crossing from opposite sides",
+       "label": "Soft cross"
+      },
+      {
+       "value": "low-key lighting, mostly shadow, one small key light",
+       "label": "Low key"
+      },
+      {
+       "value": "colored light from neon signs, magenta and cyan",
+       "label": "Neon"
+      }
+     ]
+    },
+    {
+     "id": "palette",
+     "type": "select",
+     "label": "Color palette",
+     "default": "natural color science",
+     "options": [
+      {
+       "value": "natural color science",
+       "label": "Auto"
+      },
+      {
+       "value": "teal shadows and warm orange skin tones",
+       "label": "Teal and orange"
+      },
+      {
+       "value": "desaturated, high-contrast bleach-bypass color",
+       "label": "Bleach bypass"
+      },
+      {
+       "value": "warm amber and brown tones",
+       "label": "Warm amber"
+      },
+      {
+       "value": "cold blue and steel-gray tones",
+       "label": "Cold blue"
+      },
+      {
+       "value": "deep emerald greens with gold highlights",
+       "label": "Emerald and gold"
+      },
+      {
+       "value": "soft pastel colors, low contrast",
+       "label": "Pastel"
+      },
+      {
+       "value": "saturated magenta, cyan and violet",
+       "label": "Neon night"
+      },
+      {
+       "value": "faded film colors with lifted blacks",
+       "label": "Faded film"
+      },
+      {
+       "value": "black and white",
+       "label": "Monochrome"
+      },
+      {
+       "value": "sepia-toned",
+       "label": "Sepia"
+      },
+      {
+       "value": "deep crimson reds against black",
+       "label": "Crimson"
+      },
+      {
+       "value": "earthy ochre, olive and rust tones",
+       "label": "Earth tones"
+      }
+     ]
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "still:18:6",
+         "field": "width",
+         "value": 1344
+        },
+        {
+         "node": "still:18:6",
+         "field": "height",
+         "value": 768
+        }
+       ]
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9",
+       "sets": [
+        {
+         "node": "still:18:6",
+         "field": "width",
+         "value": 1536
+        },
+        {
+         "node": "still:18:6",
+         "field": "height",
+         "value": 640
+        }
+       ]
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3",
+       "sets": [
+        {
+         "node": "still:18:6",
+         "field": "width",
+         "value": 1152
+        },
+        {
+         "node": "still:18:6",
+         "field": "height",
+         "value": 864
+        }
+       ]
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "still:18:6",
+         "field": "width",
+         "value": 1024
+        },
+        {
+         "node": "still:18:6",
+         "field": "height",
+         "value": 1024
+        }
+       ]
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4",
+       "sets": [
+        {
+         "node": "still:18:6",
+         "field": "width",
+         "value": 864
+        },
+        {
+         "node": "still:18:6",
+         "field": "height",
+         "value": 1152
+        }
+       ]
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "still:18:6",
+         "field": "width",
+         "value": 768
+        },
+        {
+         "node": "still:18:6",
+         "field": "height",
+         "value": 1344
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites the motion prompt with a small Gemma 4 model first (on by default: in the lab the face held better with it); off, the prompt goes in word for word"
+    }
+   ],
+   "templates": [
+    {
+     "input": "prompt",
+     "template": "A cinematic film still{genre}{era}: {prompt}. The look: {camera}; {lens}; {focal}; {aperture}. Lighting: {lighting}. Color: {palette}. High dynamic range, ultra-detailed"
+    },
+    {
+     "input": "prompt",
+     "template": "{moves}{prompt}.{tempo} The look of a film{genre}{era}: {camera}; {lens}. Lighting: {lighting}. Color: {palette}."
+    }
+   ]
+  },
+  {
+   "id": "cloud-surf",
+   "name": "Cloud Surf",
+   "summary": "You surfing across pink clouds at sunset, same face.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Format",
+     "default": "portrait",
+     "options": [
+      {
+       "value": "portrait",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 720
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 1280
+        }
+       ]
+      },
+      {
+       "value": "landscape",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 1280
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 720
+        }
+       ]
+      },
+      {
+       "value": "square",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 960
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 960
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 4
+    },
+    {
+     "id": "strength",
+     "type": "slider",
+     "label": "Transition strength",
+     "default": 1.0
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The scene turns into a ride across pink clouds at sunset: the person carves over the cloud tops on the surfboard, mist spraying, a dynamic tracking shot staying close to them; wind and a cheerful whoosh. {details}"
+    }
+   ]
+  },
+  {
+   "id": "idol",
+   "name": "Idol",
+   "summary": "Your K-pop idol moment: spotlights, wind, confetti, a pose.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A pop idol stage moment: the person stands center stage under spotlights, hair blown by a fan, confetti falling, strikes a pose and smiles at the camera; crowd cheering and a pop beat. {details}"
+    }
+   ]
+  },
+  {
+   "id": "kick-ad",
+   "name": "Kick Ad",
+   "summary": "Plain grey boxes slide at your product and get knocked off screen while it stands still.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": false,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The product stands in the exact center of the frame and does not move at all for the whole shot; the camera is locked. Plain grey cardboard boxes slide in from the left and from the right and are knocked away the moment they touch it, flying off and tumbling out of the frame, while the product stays still and upright in the center until the last frame. Cartoon whoosh and thud sounds. {details}"
+    }
+   ]
+  },
+  {
+   "id": "magic-button",
+   "name": "Magic Button",
+   "summary": "A glowing button turns the scene around your product magical.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A hand presses a big glowing button next to the product; the scene transforms into a magical world with floating sparks and soft light, the product levitating and turning slowly; a magical chime. {details}"
+    }
+   ]
+  },
+  {
+   "id": "melting-doodle",
+   "name": "Melting Doodle",
+   "summary": "Cartoon doodles appear over your photo and melt down the frame.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "Colorful cartoon doodles appear drawn over the scene, then begin to melt and drip down the frame like wet paint, dripping and merging; a soft squelching sound. {details}"
+    }
+   ]
+  },
+  {
+   "id": "morph",
+   "name": "Transformations",
+   "summary": "Fifteen transformations that keep the face: FLUX 3 Klein redraws the photo (statue, bride, cartoon, clones\u2026) and LTX-2.5 morphs the photo into it.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "effect",
+     "type": "select",
+     "label": "Transformation",
+     "default": "renaissance",
+     "options": [
+      {
+       "value": "renaissance",
+       "label": "Renaissance portrait",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Repaint this exact person as a Renaissance oil portrait in the pose and setting of the Mona Lisa: seated, hands folded, a misty landscape behind, dark period dress, keeping their own face and features."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "The photo slowly turns into an old oil painting: brushstrokes spread across the frame, the background becomes a misty landscape and they settle into a seated pose with hands folded, smiling faintly. {details}"
+        }
+       ]
+      },
+      {
+       "value": "red-carpet",
+       "label": "Red carpet",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Dress this exact person in elegant black evening wear with gold jewellery, standing on a red carpet at a gala with photographers behind a barricade, keeping their own face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "Camera flashes go off as the scene becomes a red carpet gala; they stand tall and pose for the photographers. {details}"
+        }
+       ]
+      },
+      {
+       "value": "younger-self",
+       "label": "Selfie with younger self",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "This exact person holding up a phone to take a selfie next to a ten-year-old child version of themselves with the same facial features and hair, both smiling, keeping their own face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "They raise a phone to take a selfie and a child version of themselves appears beside them; both smile at the phone. {details}"
+        }
+       ]
+      },
+      {
+       "value": "clones",
+       "label": "Clones",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Three identical copies of this exact person standing side by side in a row in martial-arts fighting poses, same clothes, same face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "The camera pulls back as they split into three identical copies standing in a row, striking fighting poses. {details}"
+        }
+       ]
+      },
+      {
+       "value": "cartoon",
+       "label": "Cartoon self",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Redraw this exact person as a classic 2D animated cartoon character with bold outlines and big expressive eyes, keeping their recognisable features and clothes."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "The photo turns into a cartoon drawing: outlines appear first, flat colours fill in, then the cartoon blinks and grins. {details}"
+        }
+       ]
+      },
+      {
+       "value": "statue",
+       "label": "Marble statue",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Turn this exact person into a white marble statue on a stone pedestal in a museum hall: the statue has their exact face, hairstyle, beard if any, pose and clothes, all carved in white marble."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "Their skin and clothes slowly turn to white marble from the feet up until they stand still as a statue in a museum hall. {details}"
+        }
+       ]
+      },
+      {
+       "value": "old-age",
+       "label": "Eighty years old",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Show this exact person at eighty years old: the same face, gender, hairstyle, expression and clothes, now with grey hair and deep wrinkles."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "Time passes: their hair greys and lines deepen as they age gracefully, still smiling at the camera. {details}"
+        }
+       ]
+      },
+      {
+       "value": "astronaut",
+       "label": "Astronaut",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Put this exact person in a white spacesuit with the helmet visor open, floating inside a space station with Earth visible through a window, keeping their face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "The room dissolves into a space station; they float gently in a spacesuit while Earth turns outside the window. {details}"
+        }
+       ]
+      },
+      {
+       "value": "assassin",
+       "label": "Assassin",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Dress this exact person as a stealthy assassin in a dark hooded outfit with leather straps, standing in a misty alley at night, keeping their own face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "A dark hood and leather gear materialise on them as the room fades into a misty night alley; they look up at the camera. {details}"
+        }
+       ]
+      },
+      {
+       "value": "baby",
+       "label": "Baby",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Show this exact person as a one-year-old baby version of themselves with the same facial features and hair colour, sitting in front of a crib surrounded by soft toys."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "They shrink and soften into a baby version of themselves in front of a crib, soft toys all around, and giggle. {details}"
+        }
+       ]
+      },
+      {
+       "value": "bride",
+       "label": "Bride",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Dress this exact person in a white lace wedding dress with a veil, holding a bouquet of white flowers, in a flower-filled garden, keeping their own face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "White petals swirl around them as a lace wedding dress and veil appear and a bouquet settles in their hands. {details}"
+        }
+       ]
+      },
+      {
+       "value": "classy",
+       "label": "Classy",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Dress this exact person in elegant light-blue formal wear, holding a small white envelope and a single flower, against a warm gold-brown studio backdrop, keeping their own face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "Warm studio light rises as elegant light-blue formal wear appears on them; they hold up a small envelope and a flower. {details}"
+        }
+       ]
+      },
+      {
+       "value": "princess",
+       "label": "Princess",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Dress this exact person as a fairytale princess with a tiara, a long silver beaded gown and long silver gloves, seated at a table with gifts and candles in a room with white curtains, keeping their own face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "White sparkling light swirls around them; a tiara and a silver gown appear and they sit at a candle-lit table with gifts. {details}"
+        }
+       ]
+      },
+      {
+       "value": "robot-face",
+       "label": "Robot face reveal",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "This exact person with the left half of their face opened like a panel to reveal a chrome robot face underneath with a glowing blue eye; the right half is still their own face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "Their face splits down the middle and the left half slides open to reveal a chrome robot face with a glowing blue eye. {details}"
+        }
+       ]
+      },
+      {
+       "value": "knight",
+       "label": "Knight in armour",
+       "sets": [
+        {
+         "node": "edit:4",
+         "field": "text",
+         "value": "Dress this exact person in shining medieval plate armour with the helmet under one arm, standing in a castle courtyard, keeping their face."
+        },
+        {
+         "node": "251:252",
+         "field": "value",
+         "value": "Armour assembles around them piece by piece until they stand as a knight in a castle courtyard. {details}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the transformation's motion prompt"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Format",
+     "default": "portrait",
+     "options": [
+      {
+       "value": "portrait",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 720
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 1280
+        }
+       ]
+      },
+      {
+       "value": "landscape",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 1280
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 720
+        }
+       ]
+      },
+      {
+       "value": "square",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 960
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 960
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 4
+    },
+    {
+     "id": "strength",
+     "type": "slider",
+     "label": "Transition strength",
+     "default": 1.0
+    }
+   ],
+   "templates": []
+  },
+  {
+   "id": "mukbang",
+   "name": "Mukbang",
+   "summary": "You at a table full of food, eating for the camera.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A mukbang video: the person sits at a table loaded with food in front of a microphone, picks up a piece and eats with relish, nodding at the camera; crunching and chewing sounds, a short delighted hum. {details}"
+    }
+   ]
+  },
+  {
+   "id": "rap-video",
+   "name": "Rap Video",
+   "summary": "A rap music video of you: low angle, stage lights, smoke, a beat.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": true,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "A rap music video: the person performs toward the camera with confident hand gestures, low-angle shot, flashing stage lights and smoke, quick push-ins; a punchy hip-hop beat. {details}"
+    }
+   ]
+  },
+  {
+   "id": "roller-coaster",
+   "name": "Roller Coaster",
+   "summary": "You on a roller coaster: the photo turns into the ride, same face.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Format",
+     "default": "portrait",
+     "options": [
+      {
+       "value": "portrait",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 720
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 1280
+        }
+       ]
+      },
+      {
+       "value": "landscape",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 1280
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 720
+        }
+       ]
+      },
+      {
+       "value": "square",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 960
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 960
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 4
+    },
+    {
+     "id": "strength",
+     "type": "slider",
+     "label": "Transition strength",
+     "default": 1.0
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The scene turns into a roller coaster ride: the car crests the top and drops, the person screams with joy, hands up, hair whipping, the track rushing behind; clattering track and wind. {details}"
+    }
+   ]
+  },
+  {
+   "id": "storm-creature",
+   "name": "Storm Creature",
+   "summary": "A giant made of storm clouds and lightning rises behind your scene.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Your photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": false,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The storm clouds over the scene gather into the shape of a colossal cloud giant standing behind it: a face, broad shoulders, two arms spreading wide, lightning flashing inside its chest, the scene small in front of it; rain starts. Thunder and wind. {details}"
+    }
+   ]
+  },
+  {
+   "id": "truck-ad",
+   "name": "Truck Ad",
+   "summary": "A toy delivery truck with your product printed on its side drives up and parks beside it.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 5
+    },
+    {
+     "id": "enhance",
+     "type": "toggle",
+     "label": "Enhance prompt",
+     "default": false,
+     "help": "Rewrites your prompt with a small Gemma 4 model first"
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Aspect ratio",
+     "default": "16:9 (Widescreen)",
+     "options": [
+      {
+       "value": "16:9 (Widescreen)",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16 (Portrait Widescreen)",
+       "label": "9:16"
+      },
+      {
+       "value": "1:1 (Square)",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3 (Standard)",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4 (Portrait Standard)",
+       "label": "3:4"
+      },
+      {
+       "value": "21:9 (Ultrawide)",
+       "label": "21:9"
+      }
+     ]
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The product stays in the center of the frame, in sharp focus, camera locked. A toy-sized white delivery truck drives into the frame along the surface, this exact product printed on its side panel, and parks beside the product. Soft toy engine sound. {details}"
+    }
+   ]
+  },
+  {
+   "id": "volcano-ad",
+   "name": "Volcano Ad",
+   "summary": "The background turns into an erupting volcano behind your product.",
+   "inputs": [
+    {
+     "id": "image",
+     "type": "image",
+     "label": "Product photo",
+     "required": true
+    },
+    {
+     "id": "details",
+     "type": "textarea",
+     "label": "Extra direction",
+     "help": "Added at the end of the app's prompt."
+    },
+    {
+     "id": "aspect",
+     "type": "select",
+     "label": "Format",
+     "default": "landscape",
+     "options": [
+      {
+       "value": "portrait",
+       "label": "9:16",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 720
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 1280
+        }
+       ]
+      },
+      {
+       "value": "landscape",
+       "label": "16:9",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 1280
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 720
+        }
+       ]
+      },
+      {
+       "value": "square",
+       "label": "1:1",
+       "sets": [
+        {
+         "node": "251:215",
+         "field": "value",
+         "value": 960
+        },
+        {
+         "node": "251:216",
+         "field": "value",
+         "value": 960
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "duration",
+     "type": "slider",
+     "label": "Seconds",
+     "default": 4
+    },
+    {
+     "id": "strength",
+     "type": "slider",
+     "label": "Transition strength",
+     "default": 1.0
+    }
+   ],
+   "templates": [
+    {
+     "input": "details",
+     "template": "The background behind the product dissolves into an erupting volcano: lava fountains and glowing ash rise behind it while the product stays in the center, a red glow spreading over it; a deep rumble. {details}"
+    }
+   ]
+  }
+ ]
+}

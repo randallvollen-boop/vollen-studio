@@ -1,0 +1,5 @@
+{
+  "services": ["xai_grok"],
+  "screens": ["create", "photo-edits", "animate", "edit-video", "gallery", "settings"],
+  "start_screen": "create"
+}

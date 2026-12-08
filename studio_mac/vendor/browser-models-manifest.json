@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "id": "upscale-websr-balanced",
+      "name": "Balanced",
+      "mode": "balanced",
+      "network_name": "websr/gan-s",
+      "path": "upscale-websr/gan-s.bin",
+      "sha256": "94982de53a6e958fa85922ff68e63c47e57a40d9ebf383abaeb1740d4a7090f1",
+      "scale": 2,
+      "output_long_side_cap": 4096
+    },
+    {
+      "id": "upscale-websr-best",
+      "name": "Best",
+      "mode": "best",
+      "network_name": "websr/gan-m",
+      "path": "upscale-websr/gan-m.bin",
+      "sha256": "5cf3548391bac234df20a5fe130d27295c48c982c5b910a12eba2a0d42ffb865",
+      "scale": 2,
+      "output_long_side_cap": 4096
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "websr-0.1.1",
+      "path": "websr-0.1.1/websr.js",
+      "sha256": "0398ae6b154e341abc26dae983cde3afcc8394fe1966d1857424873ad519347f"
+    },
+    {
+      "id": "mediabunny-1.65.2",
+      "path": "mediabunny-1.65.2/mediabunny.min.mjs",
+      "sha256": "08149edcc8cf980da65d94a0a54a8fc0fa85a65f89b66f55c906f33618363919"
+    }
+  ]
+}

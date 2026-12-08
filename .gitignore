@@ -1,0 +1,26 @@
+# The virtual environment the installer creates
+.venv/
+venv/
+
+# The data of the studio: the database, the pictures, the libraries
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# The editor and the system
+.DS_Store
+.idea/
+.vscode/

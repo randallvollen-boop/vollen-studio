@@ -1,0 +1,5 @@
+{
+  "services": ["openai"],
+  "screens": ["photo-edits", "gallery", "settings"],
+  "start_screen": "photo-edits"
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools - Vollen Studio (Ask first)</title>
+<style>
+:root{color-scheme:dark;--s0:#0E1113;--s1:#151A1E;--s2:#1C2227;--s3:#252C32;--t1:#EDEBE6;--t2:#A3A29A;--t3:#8C8B84;--bd:rgba(180,184,190,.16);--bds:#7A7E84;--ac:#2F6F6B;--act:#4F9A94;--acs:#102B29;--warn:#f7c56b;--warns:#3b2b11;
+--picture:#4F9A94;--video:#b9a3f5;--people:#88baff;--sound:#ffaa8a;--ease:cubic-bezier(.22,1,.36,1);
+--font:-apple-system,BlinkMacSystemFont,"Segoe UI","SF Pro Text","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--s3) var(--s0)}
+body{margin:0;background:var(--s0);color:var(--t1);font:400 16px/1.5 var(--font);min-height:100dvh}
+::selection{background:var(--ac);color:#fff}
+::placeholder{color:var(--t2);opacity:1}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px;border-radius:8px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:88px 1fr;min-height:100dvh}
+.rail{position:sticky;top:0;height:100dvh;background:var(--s1);border-right:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 8px}
+.mark{width:34px;margin-bottom:20px;display:block}.mark svg{width:34px;height:34px;stroke:none}
+.rail nav{display:flex;flex-direction:column;gap:4px;width:100%}
+.rail nav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;font-size:12px;color:var(--t2);min-height:44px;transition:background .18s,color .18s}
+.rail nav a:hover{background:var(--s2);color:var(--t1)}
+.rail nav a[aria-current]{background:var(--acs);color:var(--act);font-weight:600}
+main{padding:56px clamp(24px,5vw,72px) 72px;max-width:1120px;width:100%}
+h1{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.15;letter-spacing:-.02em;font-weight:650;margin:0 0 20px;text-wrap:balance}
+.ask{margin-bottom:44px;max-width:720px}
+.askbox{display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--bds);border-radius:16px;padding:6px 6px 6px 18px;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:border-color .18s,box-shadow .18s}
+.askbox:focus-within{border-color:var(--act);box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 3px rgba(79,154,148,.28)}
+.askbox input{flex:1;min-width:0;background:none;border:0;color:var(--t1);font:inherit;font-size:1.0625rem;height:48px;outline:0}
+.askbox button{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:600 15px var(--font);cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .18s,transform .12s}
+.askbox button:hover{background:var(--act);color:#0E1113}.askbox button:active{transform:scale(.97)}
+.askbox button:disabled{background:var(--s3);color:var(--t2);cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.chips button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--t1);font:500 14px var(--font);cursor:pointer;transition:background .18s,border-color .18s}
+.chips button:hover{background:var(--s2);border-color:var(--bds)}
+.reply{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--acs);border:1px solid rgba(79,154,148,.4);color:var(--t1);font-size:15px;animation:in .32s var(--ease)}
+.reply[hidden]{display:none}
+.reply a{color:var(--act);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.index{display:grid;grid-template-columns:1fr;gap:36px 56px}
+.group h2{font-size:.8125rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--gc);margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.g-picture{--gc:var(--picture)}.g-video{--gc:var(--video)}.g-people{--gc:var(--people)}.g-sound{--gc:var(--sound)}
+.group ul{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:14px;padding:11px 8px;margin:0 -8px;border-radius:12px;min-height:56px;transition:background .18s}
+.row:hover{background:var(--s1)}
+.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--s2);color:var(--gc)}
+.txt{display:flex;flex-direction:column;min-width:0}
+.name{font-weight:600;font-size:1rem;line-height:1.3}
+.hint{color:var(--t2);font-size:.875rem;line-height:1.35}
+.place{font-size:.75rem;font-weight:600;white-space:nowrap;padding:3px 9px;border-radius:999px;border:1px solid var(--bd);color:var(--t2)}
+.place-mac{color:#8fd3cc;background:var(--acs);border-color:rgba(79,154,148,.35)}
+.place-cost{color:var(--warn);background:var(--warns);border-color:rgba(247,197,107,.35)}
+.place-key{color:var(--t1);background:var(--s2)}
+@media (min-width:1100px){.index{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+.app{display:block}
+.rail{position:fixed;inset:auto 0 0 0;height:auto;width:100%;flex-direction:row;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--bd);z-index:20}
+.mark{display:none}
+.rail nav{flex-direction:row;justify-content:space-around}
+.rail nav a{flex:1;padding:6px 2px}
+main{padding:28px 16px 230px}
+h1{font-size:1.625rem;margin-bottom:24px}
+.ask{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));margin:0;max-width:none;padding:12px 16px 12px;background:rgba(21,26,30,.96);border-top:1px solid var(--bd);z-index:15;display:flex;flex-direction:column-reverse}
+.ask .reply{margin:0 0 10px}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none}
+.chips button{white-space:nowrap}
+.askbox{box-shadow:none}
+.row{gap:12px}.place{font-size:.6875rem;padding:3px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<aside class="rail"><a class="mark" href="#create" aria-label="Vollen Studio"><svg viewBox="0 0 446 445" aria-hidden="true"><g fill="#4F9A94"><path fill-rule="evenodd" d="M0 0H446L224 445Z M82 0H366L224 284Z"/><path d="M104 0H148L246 196L224 240Z"/></g></svg></a><nav aria-label="Main"><a href="#create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/><path d="M18 3v3M16.5 4.5h3"/></svg><span>Create</span></a><a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 4.5-4.5 3.5 3.5 3-3 5 5"/></svg><span>Gallery</span></a><a href="#libraries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16"/><path d="m14.5 5.5 4-1 2 14.5-4 1z"/></svg><span>Libraries</span></a><a href="#tools" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Tools</span></a><a href="#agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span>Agent</span></a></nav></aside>
+<main>
+<h1 id="q">What do you want to make or change?</h1>
+<form class="ask" id="ask" aria-labelledby="q">
+<div class="askbox"><input id="in" type="text" autocomplete="off" aria-labelledby="q" placeholder="Tell the Agent in your own words"><button type="submit" id="go">Ask</button></div>
+<ul class="chips" aria-label="Ideas to start with"><li><button type="button">Make a picture</button></li><li><button type="button">Change a picture</button></li><li><button type="button">Make a clip</button></li><li><button type="button">Clean up a sound</button></li></ul>
+<p class="reply" id="reply" role="status" hidden></p>
+</form>
+<div class="index"><section class="group g-picture" aria-labelledby="h-picture"><h2 id="h-picture">Pictures</h2><ul><li><a class="row" href="#photo-edits" data-tool="Photo edits"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="m14.5 6.5 3 3"/></svg></span><span class="txt"><span class="name">Photo edits</span><span class="hint">Change a picture</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li><li><a class="row" href="#cutout" data-tool="Cut out"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 9M8 16 20 7"/></svg></span><span class="txt"><span class="name">Cut out</span><span class="hint">Keep one thing and clear the rest</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li><li><a class="row" href="#describe" data-tool="Describe a picture"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h9"/><path d="m17 15 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg></span><span class="txt"><span class="name">Describe a picture</span><span class="hint">Turn a picture into words</span></span><span class="place place-key" title="Sends to a service with your own key">Uses your key</span></a></li><li><a class="row" href="#upscale" data-tool="Upscale picture"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="txt"><span class="name">Upscale picture</span><span class="hint">Make a picture larger on this device</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li><li><a class="row" href="#crop" data-tool="Crop and resize"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v14h14M3 7h14v14"/></svg></span><span class="txt"><span class="name">Crop and resize</span><span class="hint">Crop a picture on this device</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li></ul></section><section class="group g-video" aria-labelledby="h-video"><h2 id="h-video">Video</h2><ul><li><a class="row" href="#animate" data-tool="Animate"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m10.5 8.5 5 3.5-5 3.5z"/></svg></span><span class="txt"><span class="name">Animate</span><span class="hint">Make a short clip from words or pictures</span></span><span class="place place-key" title="Sends to a service with your own key">Uses your key</span></a></li><li><a class="row" href="#edit-video" data-tool="Edit video"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="m4 10-.8-4.2 15.600-2.300.7 4.200M8.500 7.800l2 2.400M13.500 7l2 2.400"/></svg></span><span class="txt"><span class="name">Edit video</span><span class="hint">Change a clip you have</span></span><span class="place place-cost" title="Paid service">Costs money</span></a></li><li><a class="row" href="#frame" data-tool="Frame from a video"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg></span><span class="txt"><span class="name">Frame from a video</span><span class="hint">Save one frame of a clip as a picture</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li></ul></section><section class="group g-people" aria-labelledby="h-people"><h2 id="h-people">People and cards</h2><ul><li><a class="row" href="#ref-card" data-tool="Reference card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.5-4 3.300-6 7-6s6.500 2 7 6"/></svg></span><span class="txt"><span class="name">Reference card</span><span class="hint">New poses of one person</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li><li><a class="row" href="#card-builder" data-tool="Card builder"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="1.5"/><rect x="15" y="4" width="5" height="9" rx="1.5"/><rect x="4" y="15" width="5" height="5" rx="1.5"/><rect x="11" y="15" width="9" height="5" rx="1.5"/></svg></span><span class="txt"><span class="name">Card builder</span><span class="hint">Arrange your pictures on a card</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li><li><a class="row" href="#recipes" data-tool="Recipes"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="6" r="2"/><circle cx="18.500" cy="12" r="2"/><circle cx="5.500" cy="18" r="2"/><path d="M7.500 6h4a3 3 0 0 1 3 3v0M7.500 18h4a3 3 0 0 0 3-3v0"/></svg></span><span class="txt"><span class="name">Recipes</span><span class="hint">Plan several shots and make them in order</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li></ul></section><section class="group g-sound" aria-labelledby="h-sound"><h2 id="h-sound">Sound</h2><ul><li><a class="row" href="#clean-voice" data-tool="Clean voice"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></span><span class="txt"><span class="name">Clean voice</span><span class="hint">Keep the voice and take the noise away</span></span><span class="place place-mac" title="Free, stays on this Mac">On this Mac</span></a></li><li><a class="row" href="#sound-effects" data-tool="Sound effects"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg></span><span class="txt"><span class="name">Sound effects</span><span class="hint">A sound or short music from words</span></span><span class="place place-cost" title="Paid service">Costs money</span></a></li><li><a class="row" href="#add-sound" data-tool="Add sound"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4z"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></svg></span><span class="txt"><span class="name">Add sound</span><span class="hint">Add or mix sound into a finished clip</span></span><span class="place place-key" title="Sends to a service with your own key">Uses your key</span></a></li></ul></section></div>
+</main></div>
+<script>
+(function(){
+var f=document.getElementById('ask'),i=document.getElementById('in'),r=document.getElementById('reply');
+var map=[[/clip|video|animat|movie/i,'Animate'],[/sound|voice|noise|audio|music/i,'Clean voice'],[/crop|resize|smaller/i,'Crop and resize'],[/larger|bigger|upscale|sharper/i,'Upscale picture'],[/cut ?out|background|remove/i,'Cut out'],[/change|edit|fix|retouch/i,'Photo edits'],[/make|new|create|picture|photo|image/i,'Quick Create']];
+function pick(t){for(var k=0;k<map.length;k++)if(map[k][0].test(t))return map[k][1];return 'Quick Create'}
+function show(t){var n=pick(t);r.textContent='';r.append('The Agent will set up '+n+' for you \u2014 ');var a=document.createElement('a');a.href='#agent';a.textContent='Open';r.appendChild(a);r.hidden=false;r.style.animation='none';r.offsetWidth;r.style.animation=''}
+f.addEventListener('submit',function(e){e.preventDefault();var t=i.value.trim();if(!t){i.focus();return}show(t)});
+document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){i.value=b.textContent;i.focus();show(b.textContent)})});
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+})();
+</script></body></html>
